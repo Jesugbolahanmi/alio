@@ -1,0 +1,176 @@
+{
+  "at": "2026-12-26T21:58:26.228Z",
+  "origin": "https://alio-bhws04813-jesugbolahanmis-projects.vercel.app",
+  "status": "pass",
+  "checks": [
+    {
+      "cohort": "new",
+      "sku": "focus",
+      "amount": "1.0000000",
+      "hash": "43b81b6db5b90874cdd0595d460376e092519f7e1b5b3c17d68507b951c663a1",
+      "verified": true
+    },
+    {
+      "cohort": "new",
+      "sku": "signal",
+      "amount": "2.0000000",
+      "hash": "4dbc5e3ed221a3b0ddb7894f299be05453e04d59175be272db1cf961128db61c",
+      "verified": true
+    },
+    {
+      "cohort": "new",
+      "sku": "invoice",
+      "amount": "3.0000000",
+      "hash": "a147d83b7a858c1aac86eb00fc710492a40d3e30468c91a0f38e391e02825706",
+      "verified": true
+    },
+    {
+      "cohort": "new",
+      "sku": "qr-studio",
+      "amount": "5.0000000",
+      "hash": "95ce02ab81fd523eea3d31d36bc92951f27fe58b89956937a4db23c5f098e3d6",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "qr-studio",
+      "amount": "1.0000000",
+      "hash": "d1165c0024ff8e5bab0db97880069fc0d6aea05fb137b33b9afcb406539e2585",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "signal",
+      "amount": "1.0000000",
+      "hash": "385fdc30e7ba10cde20c1496f3e1f742ab961ff77764d0ed9b035b91f8b314c9",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "outline",
+      "amount": "1.0000000",
+      "hash": "3daad41a23081595060680446b153a3713ffd3469a00a8e82f437469fff7eddf",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "wave",
+      "amount": "1.0000000",
+      "hash": "0e32456e5c3b6cd007e108fa998d84e6f5e22a884f2a87b8ef93219b5cd4b960",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "invoice",
+      "amount": "1.0000000",
+      "hash": "42e05909d1b2cbe5f3e14f29df44683403b524f061f5476da54726e94d621b94",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "focus",
+      "amount": "1.0000000",
+      "hash": "5e1e56f851a1a4a4c04a24a5a085722cae71b288d26f29cb421b136363121f07",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "deck",
+      "amount": "1.0000000",
+      "hash": "fd6b576cc8f04bd304d15ec280fd62a7747ee6bcc88175c2d69da6a59c5b70c4",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "json",
+      "amount": "1.0000000",
+      "hash": "42591c9832bb112f7a3b3c12f80528a1b7c2c4e95ec74909325f10f726fd1198",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "folio",
+      "amount": "1.0000000",
+      "hash": "5b89d1434559644eb73f9d6161058379f51250ae275657d132eebbd9ab0c01fa",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "launch",
+      "amount": "1.0000000",
+      "hash": "97f029b4a44812a831ae3e63f8e10a0e6d9ae4b616d47c72175a7aedc856374f",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "pride-and-prejudice",
+      "amount": "1.0000000",
+      "hash": "8f53982653a460c6fbc969aa468cafadf7eb9d76a8161c160fd8c17c39432b5f",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "frankenstein",
+      "amount": "1.0000000",
+      "hash": "f75402c2b5d9efc37efbc7a1a6398a1c32af2031a4fbe111ed9c61d2e189a963",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "the-picture-of-dorian-gray",
+      "amount": "1.0000000",
+      "hash": "34910c676f100a147b9b29b845263557c4e7c2cfe3917fc264b7cd8ee2284e9e",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "the-adventures-of-sherlock-holmes",
+      "amount": "1.0000000",
+      "hash": "0b32279a0864477265167363a1e1115a7ce55f527ae2b63e096f4c9a7b3a22a1",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "dracula",
+      "amount": "1.0000000",
+      "hash": "abc6100114a255fb42ba7c38c622abc524a5f5b740aa09341956ec09f2c4d57a",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "treasure-island",
+      "amount": "1.0000000",
+      "hash": "b1b11dd6a967ddbb2e2ca01aa54753ca4d8e2f0afa1e9d1166f263dd2a39b619",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "jane-eyre",
+      "amount": "1.0000000",
+      "hash": "2d2c39af328d1f3e2c3c503c231923a55635d0daee188fa4b896b1f11cffca02",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "emma",
+      "amount": "1.0000000",
+      "hash": "e42b221de196fe21b7c8e2d84fd16f26e617572b225ccb0b8a713388113b96f8",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "a-christmas-carol",
+      "amount": "1.0000000",
+      "hash": "0242a369a32645e880adc898315139b3cd5f967cc5ef7ac99e81c85edd2771b4",
+      "verified": true
+    },
+    {
+      "cohort": "historical",
+      "sku": "moby-dick",
+      "amount": "1.0000000",
+      "hash": "3cfacb2ee4ad74b4d4fc3d2add9e2c2a1032e021e8c8d54c02fcd05cc8af9a74",
+      "verified": true
+    }
+  ],
+  "newPayments": 0
+}

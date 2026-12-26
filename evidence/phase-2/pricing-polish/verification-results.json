@@ -4,8 +4,8 @@
   "baseBranch": "codex/fortune-wallet-test",
   "baseCommit": "c39482d",
   "workingTreeSaved": true,
-  "committed": false,
-  "pushed": false,
+  "committed": true,
+  "pushed": true,
   "productionModified": false,
   "pricing": {
     "products": 20,
@@ -40,6 +40,21 @@
       "status": "pass",
       "checks": 92,
       "javascriptErrors": 0
+    },
+    "preview": {
+      "status": "pass",
+      "checks": 92,
+      "javascriptErrors": 0
+    },
+    "preview-final": {
+      "status": "pass",
+      "checks": 92,
+      "javascriptErrors": 0
+    },
+    "preview-artwork": {
+      "status": "pass",
+      "checks": 13,
+      "javascriptErrors": 0
     }
   },
   "syntheticWalletUi": {
@@ -54,17 +69,59 @@
     "newTransactionHashes": [
       "66c7e9efa93c6e16962f9c50552f8242a36ba29ae37d21b5ba280ba3d8229f6a"
     ],
-    "failedAtomicAttempt": "2dd7503d25d70540aeb712c1b23a9c9f7f4b7110faa786a1ddc156abce8733de"
+    "failedAtomicAttempt": "2dd7503d25d70540aeb712c1b23a9c9f7f4b7110faa786a1ddc156abce8733de",
+    "hostedStatus": "pass",
+    "hostedPayments": [
+      {
+        "sku": "focus",
+        "amount": "1.0000000",
+        "hash": "43b81b6db5b90874cdd0595d460376e092519f7e1b5b3c17d68507b951c663a1"
+      },
+      {
+        "sku": "signal",
+        "amount": "2.0000000",
+        "hash": "4dbc5e3ed221a3b0ddb7894f299be05453e04d59175be272db1cf961128db61c"
+      },
+      {
+        "sku": "invoice",
+        "amount": "3.0000000",
+        "hash": "a147d83b7a858c1aac86eb00fc710492a40d3e30468c91a0f38e391e02825706"
+      },
+      {
+        "sku": "qr-studio",
+        "amount": "5.0000000",
+        "hash": "95ce02ab81fd523eea3d31d36bc92951f27fe58b89956937a4db23c5f098e3d6"
+      }
+    ]
   },
   "deployment": {
-    "previewUrl": null,
+    "previewUrl": "https://alio-bhws04813-jesugbolahanmis-projects.vercel.app",
     "productionUrl": "https://alio-sage.vercel.app",
-    "promoted": false
+    "promoted": false,
+    "liveAcceptanceUrl": "https://alio-hgyx70rtp-jesugbolahanmis-projects.vercel.app",
+    "unchangedProductionCommit": "0666aef5b7bc0e216ce4e51eab996ca45d9bd1fe",
+    "temporaryAutomationBypassRevoked": true,
+    "previewProtectionPreserved": true
   },
   "limitations": [
-    "New prices are local only until protected preview/live payment acceptance",
     "Personal browser attachment requires desktop app network policy/update",
     "EURC Testnet liquidity is economically unrealistic; operator independence unknown",
-    "Controlled INK demonstration must be explicitly labelled"
-  ]
+    "Controlled INK demonstration must be explicitly labelled",
+    "Personal wallet acceptance remains unverified; production promotion withheld"
+  ],
+  "runtimeCommit": "a09e817f81ef8646020487232470bca270acebcb",
+  "historicalRecovery": {
+    "status": "pass",
+    "checks": 60,
+    "products": 20,
+    "originalAmounts": [
+      "1.0000000"
+    ],
+    "newPurchases": 0
+  },
+  "finalPreviewRecovery": {
+    "status": "pass",
+    "verifiedReceipts": 24,
+    "newPayments": 0
+  }
 }

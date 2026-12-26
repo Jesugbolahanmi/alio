@@ -1,0 +1,348 @@
+{
+  "origin": "https://alio-hgyx70rtp-jesugbolahanmis-projects.vercel.app",
+  "at": "2026-12-26T21:45:19.859Z",
+  "network": "stellar:testnet",
+  "signer": "Dedicated ephemeral automated signer; no private key stored; not a Freighter acceptance",
+  "checks": [
+    {
+      "name": "Zero USDC; neither capped non-USDC source can fund the product alone",
+      "status": "pass"
+    },
+    {
+      "name": "Client-supplied Store price fields refused",
+      "status": "pass"
+    },
+    {
+      "name": "Actual 1.0000000 USDC settlement, protected delivery and replay refusal: focus",
+      "status": "pass"
+    },
+    {
+      "name": "Actual 2.0000000 USDC settlement, protected delivery and replay refusal: signal",
+      "status": "pass"
+    },
+    {
+      "name": "Actual 3.0000000 USDC settlement, protected delivery and replay refusal: invoice",
+      "status": "pass"
+    },
+    {
+      "name": "Actual 5.0000000 USDC settlement, protected delivery and replay refusal: qr-studio",
+      "status": "pass"
+    },
+    {
+      "name": "Fresh status request restores unique orders and original paid amounts",
+      "status": "pass"
+    }
+  ],
+  "payments": [
+    {
+      "sku": "focus",
+      "amount": "1.0000000",
+      "hash": "43b81b6db5b90874cdd0595d460376e092519f7e1b5b3c17d68507b951c663a1",
+      "ledger": 6459576,
+      "proof": {
+        "network": "testnet",
+        "paymentId": "4a632b32-4c83-48f3-9006-c219c5b08ba3",
+        "buyer": "GDOO6OW6JBTOWZPCHAVMYF5HPJ75GTWU24P7QHHGRXKLVBWV2IMPWHUE",
+        "merchant": "GDEQVRFIR2SWDNZWQGAS2UKMI3QPCEHKI4EITUWPTCIMC346V72EO27M",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "1.0000000",
+        "spent": [
+          {
+            "asset": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "amount": "0.3681593",
+            "maximum": "0.3700000",
+            "delivered": "0.6132369",
+            "claims": [
+              {
+                "venue": "pool",
+                "source": {
+                  "type": "native",
+                  "code": "XLM"
+                },
+                "destination": {
+                  "type": "credit_alphanum4",
+                  "code": "USDC",
+                  "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+                },
+                "sourceAmount": "0.3681593",
+                "destinationAmount": "0.6132369",
+                "poolId": "4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f"
+              }
+            ],
+            "path": []
+          },
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "INK",
+              "issuer": "GB3OSZOCDLDAV5ZUGLBQHQYOCBXGVJ2GP3BUO3TT7PBKGEROXQDKTFHL"
+            },
+            "amount": "0.3867631",
+            "maximum": "0.3867631",
+            "delivered": "0.3867631",
+            "claims": [
+              {
+                "venue": "order_book",
+                "source": {
+                  "type": "credit_alphanum4",
+                  "code": "INK",
+                  "issuer": "GB3OSZOCDLDAV5ZUGLBQHQYOCBXGVJ2GP3BUO3TT7PBKGEROXQDKTFHL"
+                },
+                "destination": {
+                  "type": "credit_alphanum4",
+                  "code": "USDC",
+                  "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+                },
+                "sourceAmount": "0.3867631",
+                "destinationAmount": "0.3867631",
+                "offerId": "1457912"
+              }
+            ],
+            "path": []
+          }
+        ],
+        "hash": "43b81b6db5b90874cdd0595d460376e092519f7e1b5b3c17d68507b951c663a1",
+        "innerHash": "6aba0473432d80a4004c2d78249f6bfdf8d1e19f7af0a8caea43cd861088931f",
+        "ledger": 6459576,
+        "at": "2026-12-26T21:45:40Z",
+        "fee": "300",
+        "feePayer": "GAIJU643MLCGXYHZXX7YAOPO4OR763RJNCEA2RKQM3FV3HNGLKVXKWPZ",
+        "verified": true,
+        "settled": true
+      },
+      "digest": "cf9aeaa81ff84f82e69115b318fc5ca6c85d95484c0e8f0194e401917a69ae32"
+    },
+    {
+      "sku": "signal",
+      "amount": "2.0000000",
+      "hash": "4dbc5e3ed221a3b0ddb7894f299be05453e04d59175be272db1cf961128db61c",
+      "ledger": 6459579,
+      "proof": {
+        "network": "testnet",
+        "paymentId": "5543707f-d854-4118-b53d-5407f0d440dc",
+        "buyer": "GDOO6OW6JBTOWZPCHAVMYF5HPJ75GTWU24P7QHHGRXKLVBWV2IMPWHUE",
+        "merchant": "GDEQVRFIR2SWDNZWQGAS2UKMI3QPCEHKI4EITUWPTCIMC346V72EO27M",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "2.0000000",
+        "spent": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "amount": "2.0000000",
+            "maximum": "2.0000000",
+            "delivered": "2.0000000"
+          }
+        ],
+        "hash": "4dbc5e3ed221a3b0ddb7894f299be05453e04d59175be272db1cf961128db61c",
+        "innerHash": "a33a51e06ed4e3848c8ac122565664e36cd3917eec85b076500f2ecfda0d566e",
+        "ledger": 6459579,
+        "at": "2026-12-26T21:45:55Z",
+        "fee": "200",
+        "feePayer": "GAIJU643MLCGXYHZXX7YAOPO4OR763RJNCEA2RKQM3FV3HNGLKVXKWPZ",
+        "verified": true,
+        "settled": true
+      },
+      "digest": "c49a2ce60c216ec4146c473bca63e8331254cfed9879483c8fdf4f6b0dd1de90"
+    },
+    {
+      "sku": "invoice",
+      "amount": "3.0000000",
+      "hash": "a147d83b7a858c1aac86eb00fc710492a40d3e30468c91a0f38e391e02825706",
+      "ledger": 6459581,
+      "proof": {
+        "network": "testnet",
+        "paymentId": "1a7ffb78-ba21-4ee3-b52d-788659639bf1",
+        "buyer": "GDOO6OW6JBTOWZPCHAVMYF5HPJ75GTWU24P7QHHGRXKLVBWV2IMPWHUE",
+        "merchant": "GDEQVRFIR2SWDNZWQGAS2UKMI3QPCEHKI4EITUWPTCIMC346V72EO27M",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "3.0000000",
+        "spent": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "amount": "3.0000000",
+            "maximum": "3.0000000",
+            "delivered": "3.0000000"
+          }
+        ],
+        "hash": "a147d83b7a858c1aac86eb00fc710492a40d3e30468c91a0f38e391e02825706",
+        "innerHash": "b59c00f66eddbc146746cf1cf8593ed3f4671e62a63163e234f081e12a4aad95",
+        "ledger": 6459581,
+        "at": "2026-12-26T21:46:05Z",
+        "fee": "200",
+        "feePayer": "GAIJU643MLCGXYHZXX7YAOPO4OR763RJNCEA2RKQM3FV3HNGLKVXKWPZ",
+        "verified": true,
+        "settled": true
+      },
+      "digest": "da8429fc1851e05cf576849e77faa225f06e4d0e2223914058df207ec2f7cb97"
+    },
+    {
+      "sku": "qr-studio",
+      "amount": "5.0000000",
+      "hash": "95ce02ab81fd523eea3d31d36bc92951f27fe58b89956937a4db23c5f098e3d6",
+      "ledger": 6459583,
+      "proof": {
+        "network": "testnet",
+        "paymentId": "f52052e1-6ffc-46a7-a892-cd95a079e53c",
+        "buyer": "GDOO6OW6JBTOWZPCHAVMYF5HPJ75GTWU24P7QHHGRXKLVBWV2IMPWHUE",
+        "merchant": "GDEQVRFIR2SWDNZWQGAS2UKMI3QPCEHKI4EITUWPTCIMC346V72EO27M",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "5.0000000",
+        "spent": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "amount": "5.0000000",
+            "maximum": "5.0000000",
+            "delivered": "5.0000000"
+          }
+        ],
+        "hash": "95ce02ab81fd523eea3d31d36bc92951f27fe58b89956937a4db23c5f098e3d6",
+        "innerHash": "baa6ed578a4e9aaa6b811ca1e61db1a84d217bda1235f40feeb8a604d6330cba",
+        "ledger": 6459583,
+        "at": "2026-12-26T21:46:15Z",
+        "fee": "200",
+        "feePayer": "GAIJU643MLCGXYHZXX7YAOPO4OR763RJNCEA2RKQM3FV3HNGLKVXKWPZ",
+        "verified": true,
+        "settled": true
+      },
+      "digest": "c042d3238ef9e68802031fd94ec32980c83c7d1d360ee807cb33cb134deed661"
+    }
+  ],
+  "liquidity": "INK is Alio-issued controlled demo credit at the existing controlled 1:1 offer. XLM route operators/funding unknown (Class U). No external liquidity modified.",
+  "zeroSetupHash": "4155c867c093ef57deb211aac620258177b12811a7c06d29e7e9f4e400128a62",
+  "startingBalances": [
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "INK",
+        "issuer": "GB3OSZOCDLDAV5ZUGLBQHQYOCBXGVJ2GP3BUO3TT7PBKGEROXQDKTFHL"
+      },
+      "balance": "0.4000000",
+      "spendable": "0.4000000",
+      "sellingLiabilities": "0.0000000",
+      "buyingLiabilities": "0.0000000",
+      "receivingCapacity": "19.6000000",
+      "reserve": null,
+      "authorized": true,
+      "trustline": "present",
+      "eligible": true,
+      "reason": null
+    },
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "balance": "0.0000000",
+      "spendable": "0.0000000",
+      "sellingLiabilities": "0.0000000",
+      "buyingLiabilities": "0.0000000",
+      "receivingCapacity": "20.0000000",
+      "reserve": null,
+      "authorized": true,
+      "trustline": "present",
+      "eligible": false,
+      "reason": "No spendable balance"
+    },
+    {
+      "asset": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "balance": "3.0000000",
+      "spendable": "3.0000000",
+      "sellingLiabilities": "0.0000000",
+      "buyingLiabilities": "0.0000000",
+      "receivingCapacity": null,
+      "reserve": "0.0000000",
+      "authorized": true,
+      "trustline": "not required",
+      "eligible": true,
+      "reason": null
+    }
+  ],
+  "zeroQuote": {
+    "amount": "1.0000000",
+    "legs": [
+      {
+        "asset": {
+          "type": "native",
+          "code": "XLM"
+        },
+        "id": "native",
+        "code": "XLM",
+        "expected": "0.3681592",
+        "out": "0.6132369",
+        "path": [],
+        "edges": [
+          "credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5|native"
+        ],
+        "liquidity": "Horizon executable path; order book and/or pool selected by protocol",
+        "provenance": "U",
+        "rate": {
+          "sourceUnits": "0.3681592",
+          "settlementUnits": "0.6132369"
+        },
+        "complexity": 1,
+        "max": "0.3700000"
+      },
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "INK",
+          "issuer": "GB3OSZOCDLDAV5ZUGLBQHQYOCBXGVJ2GP3BUO3TT7PBKGEROXQDKTFHL"
+        },
+        "id": "credit_alphanum4:INK:GB3OSZOCDLDAV5ZUGLBQHQYOCBXGVJ2GP3BUO3TT7PBKGEROXQDKTFHL",
+        "code": "INK",
+        "expected": "0.3867631",
+        "out": "0.3867631",
+        "path": [],
+        "edges": [
+          "credit_alphanum4:INK:GB3OSZOCDLDAV5ZUGLBQHQYOCBXGVJ2GP3BUO3TT7PBKGEROXQDKTFHL|credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        ],
+        "liquidity": "Horizon executable path; order book and/or pool selected by protocol",
+        "provenance": "U",
+        "rate": {
+          "sourceUnits": "0.3867631",
+          "settlementUnits": "0.3867631"
+        },
+        "complexity": 1,
+        "max": "0.3867631"
+      }
+    ],
+    "liquidityDisclosure": "Live Horizon path quotes; execution may use SDEX offers and liquidity pools. INK is an Alio demonstration asset. Liquidity counterparty and funding independence are unknown unless separately evidenced (Class U/C)."
+  },
+  "tierFundingHash": "a20c0e03783f8ba62d02a3225c6523c8752d1c845c8aaeb83c60703d4a85974b",
+  "status": "pass",
+  "completedAt": "2026-12-26T21:46:19.957Z"
+}

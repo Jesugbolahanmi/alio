@@ -62,6 +62,7 @@ try{
   }
   assert.equal(order.fulfilment,'ready');
   const receipt=await api('paymentDetails',{id:order.paymentId||order.hash});assert(receipt.proof?.verified&&receipt.proof?.settled);assert.equal(receipt.sku,p.sku);
+  if(process.env.ALIO_EXPECT_HISTORICAL_PRICE)assert.equal(raw(receipt.amount),raw(process.env.ALIO_EXPECT_HISTORICAL_PRICE),'Original receipt price changed: '+p.sku);
   const ledger=await get(host+'/transactions/'+order.hash);assert(ledger.successful);assert.equal(ledger.hash,order.hash);
   denied(await request('/api',{body:{action:'paymentDetails',id:order.paymentId||order.hash},b:other.publicKey(),token:credentials.otherToken}));
   if(!expiredTicket)expiredTicket={...(await api('downloadTicket',{sku:p.sku})),sku:p.sku};
@@ -70,7 +71,7 @@ try{
   denied(await request('/api',{body:{action:'download',sku:p.sku,downloadToken:(ticket.token[0]==='a'?'b':'a')+ticket.token.slice(1)}}));
   const bytes=await request('/api',{body:{action:'download',sku:p.sku,downloadToken:ticket.token}});assert.equal(bytes.status,200);assert.equal(hashfn(bytes.bytes),p.digest);
   denied(await request('/api',{body:{action:'download',sku:p.sku,downloadToken:ticket.token}}));
-  report.payments.push({sku:p.sku,hash:order.hash,ledger:order.ledger,digest:p.digest,bytes:bytes.bytes.length,verified:true});pass('Paid delivery, ownership, integrity and replay protection '+p.sku);
+  report.payments.push({sku:p.sku,hash:order.hash,ledger:order.ledger,digest:p.digest,bytes:bytes.bytes.length,verified:true,...(receipt.amount?{originalAmount:receipt.amount}:{})});pass('Paid delivery, ownership, integrity and replay protection '+p.sku);
  }
  if(Date.now()<expiredTicket.expires)await new Promise(r=>setTimeout(r,expiredTicket.expires-Date.now()+20));
  denied(await request('/api',{body:{action:'download',sku:expiredTicket.sku,downloadToken:expiredTicket.token}}));pass('Expired unused download ticket refused');

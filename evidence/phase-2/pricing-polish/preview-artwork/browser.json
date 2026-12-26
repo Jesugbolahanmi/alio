@@ -1,0 +1,74 @@
+{
+  "at": "2026-12-26T22:00:37Z",
+  "origin": "https://alio-bhws04813-jesugbolahanmis-projects.vercel.app",
+  "checks": [
+    {
+      "route": "/store",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 375,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 430,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 1920,
+      "pass": true
+    },
+    {
+      "sku": "qr-studio",
+      "price": "5 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "signal",
+      "price": "2 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "invoice",
+      "price": "3 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "focus",
+      "price": "1 test USDC",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "wallet": "No personal wallet accessed; no signatures or payments",
+  "status": "pass"
+}
