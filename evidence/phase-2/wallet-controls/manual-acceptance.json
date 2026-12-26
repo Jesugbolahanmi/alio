@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-26T22:15:00Z",
+  "rejection": {
+    "classification": "User-reported real wallet prompt plus server state inspection",
+    "message": "Wallet signature cancelled or refused. No payment was submitted by Alio.",
+    "buyer": "GCAJFO?RJ4WAN",
+    "quotedSku": "focus",
+    "quoteHash": "f408a355815c90a92c5ab7950b220e9842624e43f2ab5a1b2fc9e477779b813f",
+    "serverSigned": false,
+    "serverStatus": "ready",
+    "existingOrders": 2
+  },
+  "approval": "pending"
+}

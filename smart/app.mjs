@@ -66,7 +66,7 @@ function storage(key, set) {
 function forgetActiveWallet(){return new Promise((resolve,reject)=>{const open=indexedDB.open('alio-store-v5',1);open.onerror=()=>reject(open.error);open.onsuccess=()=>{const db=open.result,tx=db.transaction('keys','readwrite');tx.objectStore('keys').delete('active');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>reject(tx.error)}})}
 async function disconnectWallet(){
  if(wallet?.kind==='freighter')await call('disconnect').catch(()=>null);
- await forgetActiveWallet();wallet=null;paymentPreferences={excluded:[]};state={status:'new',orders:[]};view='wallet';display();msg('Wallet disconnected. Reconnect to access your purchases.');
+ await forgetActiveWallet();clearInterval(timer);wallet=null;paymentPreferences={excluded:[]};state={status:'new',orders:[]};view='wallet';display();msg('Wallet disconnected. Purchases and pending payments are saved. Reconnect the same wallet to access them.');
 }
 async function walletApproval(promise){
  let timeout;try{return await Promise.race([promise,new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Wallet approval timed out. No transaction was submitted by Alio. Check status before trying again.')),120000)})])}finally{clearTimeout(timeout)}
@@ -752,6 +752,9 @@ function renderView(){
  document.querySelectorAll('[data-nav]').forEach(a=>{a.removeAttribute('aria-current');if(a.dataset.nav===nav)a.setAttribute('aria-current','page')});
  $('#wallet-nav').replaceChildren();textBlock($('#wallet-nav'),wallet?(wallet.kind==='freighter'?'Freighter '+shortAddress(wallet.b):walletName(wallet).split(' #')[0]):'Connect wallet','span');
  $('#wallet-nav').title=wallet?(walletName(wallet)+' · '+wallet.b):'Choose a wallet';
+ $('#wallet-nav').setAttribute('aria-expanded','false');$('#wallet-menu').hidden=true;
+ $('#wallet-menu-address').textContent=wallet?wallet.b:'';
+ if(wallet)textBlock($('#wallet-nav'),'▾','span');
  $('#global-status').textContent='';
  if(view==='detail')renderDetail(p);
  if(view==='not-found'){const root=$('#detail-view');root.replaceChildren();textBlock(root,'Product not found','h1');textBlock(root,'This product link is invalid or no longer available.');const back=textBlock(root,'Return to Store','a');back.href='/store';back.className='btn';}
@@ -857,7 +860,11 @@ function initializeUI(){
  window.addEventListener('popstate',()=>route().catch(e=>msg(e.message)));
  $('.skip').onclick=e=>{e.preventDefault();$('#content').focus();$('#content').scrollIntoView({block:'start'})};
  const featured=$('#featured');for(const sku of ['signal','outline','pride-and-prejudice','wave'])featured.append(card(products.find(p=>p.sku===sku)));
- $('#wallet-nav').onclick=()=>{location.hash='wallet'};$('#sort').onchange=()=>renderShelf();$('#recover').onclick=()=>sync().catch(e=>msg(e.message));
+ $('#wallet-nav').onclick=()=>{if(!wallet){location.hash='wallet';return}const open=$('#wallet-menu').hidden;$('#wallet-menu').hidden=!open;$('#wallet-nav').setAttribute('aria-expanded',String(open))};
+ $('#wallet-disconnect').onclick=async()=>{if(working)return;lock(true);try{await disconnectWallet()}catch(e){msg(e.message)}finally{lock(false)}};
+ document.addEventListener('click',e=>{if(!e.target.closest('.wallet-controls')){$('#wallet-menu').hidden=true;$('#wallet-nav').setAttribute('aria-expanded','false')}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#wallet-menu').hidden){$('#wallet-menu').hidden=true;$('#wallet-nav').setAttribute('aria-expanded','false');$('#wallet-nav').focus()}});
+ $('#sort').onchange=()=>renderShelf();$('#recover').onclick=()=>sync().catch(e=>msg(e.message));
  window.addEventListener('hashchange',()=>route().catch(e=>msg(e.message)));window.addEventListener('offline',()=>msg('Connection lost. Check the existing order when you reconnect.'));window.addEventListener('online',()=>msg('Connection restored. Check your order before paying again.'));
  window.addEventListener('focus',async()=>{if(!working&&view==='checkout'&&wallet?.kind==='freighter')try{await ensureWalletNetwork()}catch(e){clearInterval(timer);view='wallet';display();msg(e.message)}});
  route().catch(e=>msg(e.message));

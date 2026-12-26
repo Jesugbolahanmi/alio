@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "classification": "Synthetic API and wallet-cancellation browser fixtures; not real wallet acceptance or live payment",
+  "checks": [
+    "Historical QR purchase displays original 1 USDC despite current 5 USDC price",
+    "Readable source cap controls at mobile/tablet/desktop",
+    "Zero-USDC two-source review shows contributions, exact maximums, total and sponsored fee",
+    "Cancel quote makes no signing/submission request",
+    "Refresh restores the wallet screen",
+    "Global wallet menu fits seven widths and closes with Escape",
+    "Disconnect clears active session and retains saved demo recovery",
+    "Refresh remains disconnected",
+    "Hosted checkout disconnect clears its wallet and quote without payment submission",
+    "Rejected synthetic wallet prompt makes no submission request"
+  ],
+  "errors": [],
+  "newPayments": 0
+}

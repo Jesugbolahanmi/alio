@@ -10,6 +10,11 @@ function text(root,value,tag='p',cls){const n=document.createElement(tag);n.text
 function status(message){$('#checkout-status').textContent=message}
 function stage(message){$('#stage').textContent=message;status(message)}
 async function storage(key,value){return new Promise((resolve,reject)=>{const open=indexedDB.open('alio-store-v5',1);open.onupgradeneeded=()=>open.result.createObjectStore('keys');open.onerror=()=>reject(open.error);open.onsuccess=()=>{const db=open.result,tx=db.transaction('keys',value?'readwrite':'readonly'),s=tx.objectStore('keys'),r=value?s.put(value,key):s.get(key);tx.oncomplete=()=>{db.close();resolve(r.result)};tx.onerror=()=>reject(tx.error)}})}
+async function disconnect(){
+ if(wallet?.kind==='freighter')await api('disconnect').catch(()=>null);
+ await new Promise((resolve,reject)=>{const open=indexedDB.open('alio-store-v5',1);open.onerror=()=>reject(open.error);open.onsuccess=()=>{const db=open.result,tx=db.transaction('keys','readwrite');tx.objectStore('keys').delete('active');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>reject(tx.error)}});
+ wallet=null;quote=null;preferences={excluded:[],limits:{},order:[]};await load();status('Wallet disconnected. Purchases and pending payments are saved. Reconnect the same wallet to access them.');
+}
 async function api(action,body={},attempt=0){const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id,checkoutToken,...(wallet?{b:wallet.b,token:wallet.token}:{}),...body})});const v=await r.json();if(!r.ok){if(['checkoutInfo','balances','paymentDetails'].includes(action)&&/Another request is being checked/.test(v.error||'')&&attempt<20){await new Promise(r=>setTimeout(r,750));return api(action,body,attempt+1)}throw Error(v.error||'Checkout request refused')}return v}
 function button(label,fn,light=false){const b=text($('#checkout-actions'),label,'button');b.className=light?'light':'';b.onclick=async()=>{if(busy)return;busy=true;b.disabled=true;try{await fn()}catch(e){status(e.message);if(!$('#checkout-actions button'))button('Check existing payment',load,true)}finally{busy=false;b.disabled=false}};return b}
 async function approval(promise){let timeout;try{return await Promise.race([promise,new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Wallet approval timed out. Check this payment before trying again.')),120000)})])}finally{clearTimeout(timeout)}}
@@ -20,6 +25,7 @@ async function connect(){
 function anchor(parent,label,href,cls){const a=text(parent,label,'a',cls);a.href=href;return a}
 function clear(){clearInterval(clock);$('#checkout-details').replaceChildren();$('#checkout-actions').replaceChildren()}
 async function load(){
+ $('#checkout-disconnect').hidden=!wallet;
  clear();quote=null;stage('Loading your checkout');
  const i=intent=await api('checkoutInfo');$('#merchant').replaceChildren();text($('#merchant'),'MERCHANT','small','eyebrow');text($('#merchant'),i.merchantName,'h2');text($('#merchant'),i.description);text($('#merchant'),'Amount due');text($('#merchant'),(i.settlement.code==='USDC'?formatUSDC(i.amount):formatAsset(i.amount,i.settlement.code)),'h2');text($('#merchant'),'Order '+i.orderReference);const detail=text($('#merchant'),undefined,'details');text(detail,'Settlement details','summary');text(detail,i.merchant,'code');if(i.settlement.issuer)text(detail,'Issuer: '+i.settlement.issuer,'code');text($('#merchant'),'Stellar Testnet · No monetary value','small');
  if(i.status==='SETTLED'){
@@ -66,6 +72,7 @@ async function prepare(){
  button('Edit payment',load,true);const tick=()=>{const left=Math.max(0,Math.floor(q.expires-Date.now()/1000-3));expires.textContent=left?'Quote valid for '+left+' seconds':'Quote expired. Edit payment to request a fresh quote.';approve.disabled=!left};tick();clock=setInterval(tick,1000);
 }
 const BufferlessHex=b=>Array.from(b,n=>n.toString(16).padStart(2,'0')).join('');
+$('#checkout-disconnect').onclick=async()=>{if(busy)return;busy=true;$('#checkout-disconnect').disabled=true;try{await disconnect()}catch(e){status(e.message)}finally{busy=false;$('#checkout-disconnect').disabled=false}};
 window.addEventListener('offline',()=>status('Connection lost. Check this existing payment when you reconnect.'));
 window.addEventListener('focus',()=>{if(!busy&&wallet?.kind==='freighter')network().catch(e=>{quote=null;clear();status(e.message);button('Reconnect wallet',connect)})});
 try{wallet=await storage('active');await load()}catch(e){status(e.message);button('Check existing payment',load,true)}
