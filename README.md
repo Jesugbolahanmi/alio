@@ -35,8 +35,8 @@ Extract the entire ZIP of each purchase. Open index.html for offline tools and p
 
 ## Try the demo
 
-1. **Store** — Choose QR Studio API and create a disposable wallet. It starts with 0.60 test USDC, 0.40 INK store credit and zero XLM. Set your credit limit to 0.39 to see a refusal, then approve 0.40. The seller gets 1 test USDC. Choose **Open API key**, enter a short text and click **Generate QR**. Download the SVG or use the Python or Node clients in **Download client kit**. Each generated QR uses one of 100 credits. The key only works on this local Alio server. It grants no access to other companies. Replacing the key revokes the old one and retains the remaining quota. Local quota storage is intended for a single process. A server operator can change it.
-2. **Stellar x402** — Choose **Add 10 test USDC (once)** after your first purchase. This explicit demo grant uses a sponsor-funded exchange on Stellar. Both services use only test USDC. The Alio book club kit costs 0.01 and returns an agenda and ten activities as JSON. The separate 402.md service charges 0.05 and returns a test confirmation. Click **Review API payment**, verify the recipient and approve. Each service can be purchased once per demo wallet. Both use actual HTTP 402 requests and Soroban authorizations. Alio runs the kit server and its fee sponsor. The external provider operates its own endpoint. Neither service is a commercial partnership.
+1. **Store** — Choose QR Studio API and create a disposable wallet. Subject to sponsor availability, it starts with 0.60 test USDC, 0.40 INK store credit and zero XLM. Review and approve the disclosed split. The seller gets 1 test USDC. Open API access, generate a QR code and download the SVG or client kit. Each generated QR consumes one of 100 credits. A key works only with the Alio server that issued it; hosted keys and quota are persistent. Replacing a key revokes the old one and keeps the remaining quota.
+2. **Services** — Open Daily Fortune with a connected wallet holding actual Testnet USDC. Review the independent provider, exact 0.01 Testnet USDC payment and expiry before approving its Soroban authorization. The provider sponsors the network fee. Results and receipts appear in the private order and Activity. Store multi-asset routing does not apply to this exact-asset external service. An explicit one-time Testnet demo grant may be available after a Store purchase. Portrait checkout is disabled. Older book-club and 402.md protocol fixtures remain local-only demonstrations and are not publicly enabled commercial services.
 3. **Gift cards** — This section stays locked until Reloadly authenticates and supplies eligible products. The app has no built-in demo cards. Alio collects the buyer’s test USDC. Reloadly supplies the code and deducts its costs from Alio's separate sandbox wallet. A gift card is not a direct order from a retailer.
 
 ## Connect Reloadly locally
@@ -71,7 +71,7 @@ This repository contains Alio Checkout, Alio Store and authenticated encrypted p
 
 ## Local development
 
-Use Node.js 22.14 or newer. Copy `.env.example` to `.env` only when you have Reloadly Test Mode credentials. Never put private wallet keys or production credentials in the repository.
+Use Node.js 22.14 or newer. Copy `.env.example` to an ignored `.env` for authorized local server configuration. Reloadly credentials are optional and its checkout stays disabled until acceptance. Never put private wallet keys or server credentials in the repository.
 
 ```sh
 npm ci
