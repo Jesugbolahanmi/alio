@@ -5,7 +5,7 @@ sys.path.insert(0, str(Path('.python').resolve()))
 from playwright.sync_api import sync_playwright
 
 origin=os.getenv('ALIO_AUDIT_ORIGIN','http://127.0.0.1:4319')
-label='production' if origin.startswith('https:') else 'local'
+label=os.getenv('ALIO_AUDIT_LABEL','production' if origin.startswith('https:') else 'local')
 out=Path(os.getenv('ALIO_AUDIT_OUTPUT','evidence/phase-2/build-audit'))/label
 out.mkdir(parents=True,exist_ok=True)
 report={'origin':origin,'checkedAt':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'checks':[],'errors':[],'failedRequests':[],'mutations':'No wallet connection, signing, payment, purchase, key rotation or supplier order'}
@@ -15,7 +15,9 @@ def check(name,ok,detail=None):
 
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe',headless=True)
- context=browser.new_context(viewport={'width':1440,'height':1000})
+ headers={}
+ if os.getenv('ALIO_PREVIEW_ACCESS_FILE'):headers['x-vercel-protection-bypass']=json.loads(Path(os.environ['ALIO_PREVIEW_ACCESS_FILE']).read_text())['secret']
+ context=browser.new_context(viewport={'width':1440,'height':1000},extra_http_headers=headers)
  page=context.new_page();page.set_default_timeout(12000);page.set_default_navigation_timeout(45000)
  page.on('pageerror',lambda e:report['errors'].append(str(e)))
  page.on('requestfailed',lambda r:report['failedRequests'].append({'url':r.url,'error':r.failure}))

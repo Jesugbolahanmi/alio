@@ -4,7 +4,9 @@ Reusable payment infrastructure with Alio Checkout and Alio Store as its first m
 
 ## Start here
 
-Extract the archive. Open a terminal inside Alio-Store and run
+Clone this repository and open a terminal in its root. The public repository contains encrypted product packages, not plaintext paid ZIPs. An authorized operator must configure the original `ALIO_PRODUCT_KEY` in a local `.env` or hosting secret manager to serve them. Never generate a replacement for the existing encrypted catalogue. Existing operator workspaces may use ignored `private/products/` files locally.
+
+For a configured operator workspace, run
 
 ```sh
 npm ci
@@ -65,7 +67,7 @@ The earlier bookstore and x402 screenshots and receipts are retained in evidence
 
 ## Marketplace source layout
 
-This repository contains the Alio marketplace and the original product bundles. The separate Stellar escrow experiment in the parent workspace is not part of this repository.
+This repository contains Alio Checkout, Alio Store and authenticated encrypted product packages. Plaintext ZIPs and operator credentials are excluded. The separate Stellar escrow experiment in the parent workspace is not part of this repository.
 
 ## Local development
 
@@ -84,13 +86,14 @@ Open `http://127.0.0.1:4319`. The QR artwork and interface styles are served fro
 
 ## GitHub and Vercel
 
-Connect this repository to a private GitHub repository and import it into Vercel as a Node.js project. Vercel uses `vercel.json` for the serverless API entry point. Before the first hosted deploy:
+The judge-facing source repository is public at https://github.com/Jesugbolahanmi/alio. Original history is preserved in a separate private archive; do not merge it into the public repository. Import the public repository into Vercel as a Node.js project. Vercel uses `vercel.json` for the serverless API entry point. Before the first hosted deploy:
 
 1. Apply `migrations/001_state.sql` using the project's database owner connection.
 2. Set `ALIO_DATABASE_URL` to a persistent PostgreSQL direct or session-mode connection. Transaction-pooling connections do not support the session advisory lock.
 3. Generate and keep a unique 32-byte encryption key as 64 hexadecimal characters in `ALIO_STORAGE_KEY`. Store it only in the hosting secret manager. Existing encrypted records become unreadable if this key changes.
 4. Set `ALIO_ORIGIN` to the exact HTTPS site origin. Set `RELOADLY_COUNTRY` with Reloadly Test Mode credentials only when that integration is configured.
 5. Keep the deployment on Stellar Testnet. Check the Vercel function duration and Testnet service limits before live Testnet use.
+6. Configure the existing `ALIO_PRODUCT_KEY` in the server secret manager. Do not replace it; the catalogue is bound to that key. Run `node scripts/build-release.mjs` to validate all 20 products and the public-output allowlist. The only static output is non-sensitive build metadata; product downloads are authenticated server responses.
 
 Gift cards remain unavailable when the supplier credentials are missing. x402 is disabled in the serverless deployment because its existing facilitator flow uses the local Node service. It remains available in the local single-process demo. No mainnet or real-funds flow is provided.
 

@@ -12,6 +12,7 @@ export function checkPublicOutput(directory){
  if(entries.some(e=>!e.isFile()||e.name!=='build.json'))throw Error('Release blocked: prohibited file in public output');
  const v=JSON.parse(readFileSync(join(directory,'build.json'),'utf8'));
  if(Object.keys(v).some(k=>!['commit','builtAt','engine','release'].includes(k)))throw Error('Release blocked: unexpected public metadata');
+ if(!/^[a-f0-9]{40}$/.test(v.commit||'')||!Number.isFinite(Date.parse(v.builtAt))||v.engine!=='executable-path-v2'||v.release!=='2.1')throw Error('Release blocked: invalid public metadata');
 }
 export function buildRelease(root=process.cwd()){
  const catalogue=JSON.parse(readFileSync(join(root,'catalog.json'),'utf8'));

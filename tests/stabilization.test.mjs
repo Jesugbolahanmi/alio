@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,writeFileSync,rmSync,mkdirSync,readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {randomBytes,createCipheriv} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {hash,load} from '../network.mjs';
@@ -31,10 +33,35 @@ test('another product, copied ticket, modified ticket and expired ticket never r
 test('altered order association cannot reuse a valid entitlement',async()=>locked(async()=>{
  const state=customer();state.orders[0].o.sku='signal';await assert.rejects(issueDownload(state,session,'signal',1000));
 }));
+
+test('concurrent download requests consume a ticket exactly once',async()=>{
+ const state=customer(),ticket=await locked(()=>issueDownload(state,session,purchase.o.sku,1000));
+ const results=await Promise.allSettled(Array.from({length:8},()=>consumeDownload(state,session,purchase.o.sku,ticket.token,2000)));
+ assert.equal(results.filter(r=>r.status==='fulfilled').length,1);
+ assert.equal(results.filter(r=>r.status==='rejected').length,7);
+ assert.equal(hash(results.find(r=>r.status==='fulfilled').value),purchase.o.digest);
+ const next=await locked(()=>issueDownload(state,session,purchase.o.sku,3000));
+ assert.equal(hash(await consumeDownload(state,session,purchase.o.sku,next.token,4000)),purchase.o.digest);
+});
 test('static output fails closed on product files, backend modules and private directories',t=>{
  const directory=mkdtempSync(join(tmpdir(),'alio-public-'));t.after(()=>rmSync(directory,{recursive:true,force:true}));
- writeFileSync(join(directory,'build.json'),JSON.stringify({commit:'a'.repeat(40),release:'2.1'}));checkPublicOutput(directory);
+ writeFileSync(join(directory,'build.json'),JSON.stringify({commit:'a'.repeat(40),builtAt:new Date().toISOString(),engine:'executable-path-v2',release:'2.1'}));checkPublicOutput(directory);
  for(const file of ['paid.zip','server.mjs','.env']){writeFileSync(join(directory,file),'forbidden');assert.throws(()=>checkPublicOutput(directory),/prohibited/);rmSync(join(directory,file))}
+});
+
+test('hosted product storage refuses missing keys and corrupted authenticated content',t=>{
+ const directory=mkdtempSync(join(tmpdir(),'alio-products-'));t.after(()=>rmSync(directory,{recursive:true,force:true}));
+ const p=load('catalog.json')[0],data=readFileSync('private/products/'+p.sku+'.zip');
+ writeFileSync(join(directory,'catalog.json'),readFileSync('catalog.json'));mkdirSync(join(directory,'private/catalogue'),{recursive:true});
+ const key=randomBytes(32),iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key,iv);
+ cipher.setAAD(Buffer.from(p.sku+'\0'+p.digest));const ciphertext=Buffer.concat([cipher.update(data),cipher.final()]);
+ const sealed=Buffer.concat([iv,cipher.getAuthTag(),ciphertext]);writeFileSync(join(directory,'private/catalogue',p.sku+'.enc'),sealed);
+ const code=`import {productData} from ${JSON.stringify(new URL('../smart/products.mjs',import.meta.url).href)};productData(${JSON.stringify(p.sku)});`;
+ const run=secret=>spawnSync(process.execPath,['--input-type=module','-e',code],{cwd:directory,env:{...process.env,VERCEL:'1',ALIO_PRODUCT_KEY:secret},encoding:'utf8'});
+ assert.equal(run(key.toString('hex')).status,0);
+ assert.notEqual(run('').status,0);assert.notEqual(run(randomBytes(32).toString('hex')).status,0);
+ sealed[sealed.length-1]^=1;writeFileSync(join(directory,'private/catalogue',p.sku+'.enc'),sealed);assert.notEqual(run(key.toString('hex')).status,0);
+ rmSync(join(directory,'private/catalogue',p.sku+'.enc'));assert.notEqual(run(key.toString('hex')).status,0);
 });
 test('payment settlement alone never marks pending or failed delivery ready',()=>{
  assert.deepEqual(deliveryStatus({status:'SUBMITTED'}),{label:'Pending',ready:false,review:true});
