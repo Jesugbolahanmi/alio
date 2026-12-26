@@ -58,6 +58,36 @@ export async function renderServices(root,ctx){
  else{const upload=el('input');upload.type='file';upload.accept='image/png,image/jpeg,image/webp';upload.setAttribute('aria-label','Pet photo');upload.onchange=()=>{file=upload.files[0]};const consent=el('input');consent.type='checkbox';consent.onchange=()=>{input.consent=consent.checked};const label=el('label');label.append(consent,document.createTextNode('I authorize sending this pet image to the independent provider for processing.'));header.append(upload,el('p','JPEG, PNG or WebP, up to 3 MB and 4096 pixels per side. Alio removes image metadata. The provider processes a copy externally.'),label);}
  const purchaseId=resumeId||crypto.randomUUID();
  const preferences={excluded:[],limits:{}};
+ if(service.setup&&!resumeId&&ctx.wallet.kind==='freighter'){
+   const {setupTx,eurKey}=await import('./fortune-setup.mjs');
+   const panel=el('article',undefined,'panel');
+   header.append(panel);
+   panel.append(el('h2','Test with XLM and EURC'),el('p','Start with zero USDC. Add missing USDC and EURC trustlines and acquire 0.0000010 test EURC in your own account. This is separate from buying a fortune.'));
+   action(panel,'Check wallet setup',async()=>{
+    const {error,ready,plan}=await externalCall(ctx.wallet,'setupFortune');
+    if(error||ready){message.textContent=error||'Wallet ready. Choose Get my fortune below.';return}
+    const tx=setupTx(StellarSdk,ctx.wallet.b,plan);
+    const lines=[plan.addUsd?'USDC':'',plan.addEur?'EURC':''].filter(Boolean);
+    panel.replaceChildren(el('h3','Review Testnet setup'),el('p','Your account '+ctx.wallet.b),
+      el('p',lines.length?'Add '+lines.join(' and ')+' trustlines, limit 10 each. Additional minimum reserve '+lines.length*0.5+' XLM.':'Trustlines already present.'),
+      el('p',(plan.buyEur?'Spend up to 0.015 XLM for 0.0000010 EURC via USDC. ':'')+'Network fee up to '+tx.fee+' stroops. No provider payment.'));
+    action(panel,'Approve setup in Freighter',async()=>{
+      const hash=Array.from(tx.hash(),n=>n.toString(16).padStart(2,'0')).join('');
+      const signature=await ctx.signFunding(tx,hash);
+      const result=await externalCall(ctx.wallet,'setupFortune',{plan,signature});
+      panel.replaceChildren(el('p',result.error||(result.ready?'Setup complete. Choose Get my fortune below.':'Check the setup transaction before continuing.')));
+      if(result.hash)panel.append(link('View setup','https://stellar.expert/explorer/testnet/tx/'+result.hash));
+    });
+   });
+   const both=el('input');both.type='checkbox';both.checked=true;
+   const label=el('label');label.append(both,document.createTextNode(' Require both assets, with caps of 0.003 XLM and 0.0000010 EURC.'));header.append(label);
+   function configure(){
+     preferences.order=both.checked?['native',eurKey]:[];
+     preferences.limits=both.checked?{native:'0.003',[eurKey]:'0.0000010'}:{};
+     preferences.both=both.checked;
+   }
+   both.onchange=configure;configure();
+ }
  async function prepare(resume){
   message.textContent='Checking the provider and your payment options…';
   const q=await externalCall(ctx.wallet,'prepare',{sku:id,id:purchaseId,input,preferences,resume});
@@ -65,6 +95,7 @@ export async function renderServices(root,ctx){
   if(generationId!==generation||!root.isConnected)return;
   if(q.plan){
    const plan=q.plan;
+   if(preferences.both&&(plan.legs.length!==2||!preferences.order.every(key=>plan.legs.some(l=>l.id===key))))throw Error('Both assets are required for this test. No conversion was submitted.');
    const tx=StellarSdk.TransactionBuilder.fromXDR(plan.xdr,StellarSdk.Networks.TESTNET);
    const memo=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(paymentCommitment(plan)));
    reviewPayment(plan,tx,new Uint8Array(memo));

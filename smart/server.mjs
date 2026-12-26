@@ -9,7 +9,7 @@ import { customerPayments, customerPayment } from '../payment/customer.mjs';
 import { fulfilGift } from './fulfilment.mjs';
 import { issueDownload, consumeDownload } from './downloads.mjs';
 import { settledFulfilment } from './entitlements.mjs';
-import {fundExternal,externalCapabilities,prepareExternal,payExternal,externalOrders} from './external.mjs';
+import {setupFortune,fundExternal,externalCapabilities,prepareExternal,payExternal,externalOrders} from './external.mjs';
 import {dispatchOutbox} from '../payment/outbox.mjs';
 import { reserveSponsorship } from '../payment/sponsorship.mjs';
 import { account, host, get } from '../network.mjs';
@@ -41,6 +41,7 @@ const port = 4319,
   dir = ".alio-market";
 if(process.env.VERCEL_ENV==='preview')process.env.ALIO_ORIGIN=origin;
 const files = new Map([
+  ['/fortune-setup.mjs','smart/fortune-setup.mjs'],
   ["/covers.png", "smart/covers.png"],
   ["/", "smart/index.html"],
   ["/checkout", "smart/index.html"],
@@ -353,8 +354,8 @@ export async function handler(req, res) {
     if(req.method!=='POST'||req.headers.origin!==origin||req.headers['content-type']!=='application/json')return reply(403,{});
     try{
       let raw='';for await(const part of req){raw+=part;if(Buffer.byteLength(raw)>4200000)return reply(413,{error:'External request is too large'})}
-      const body=JSON.parse(raw);requireThat(['prepare','pay','orders','fund'].includes(body.action),'Unknown external action');
-      const result=await ({fund:fundExternal,prepare:prepareExternal,pay:payExternal,orders:externalOrders})[body.action](body);
+      const body=JSON.parse(raw);requireThat(['prepare','pay','orders','fund','setupFortune'].includes(body.action),'Unknown external action');
+      const result=await ({setupFortune,fund:fundExternal,prepare:prepareExternal,pay:payExternal,orders:externalOrders})[body.action](body);
       res.setHeader('Cache-Control','private, no-store, max-age=0');return reply(200,result);
     }catch{return reply(409,{error:'External request could not be completed. Check the existing order before paying again.'})}
   }

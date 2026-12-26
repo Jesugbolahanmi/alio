@@ -1,4 +1,4 @@
-import {fundingEnabled,fundingPlan,submitFunding,reconcileFunding} from './funding.mjs';
+import {fixtureEnabled,fundingEnabled,fundingPlan,submitFunding,reconcileFunding} from './funding.mjs';
 import {randomUUID} from 'node:crypto';
 import * as S from '@stellar/stellar-sdk';
 import {decodePaymentRequiredHeader,encodePaymentSignatureHeader,decodePaymentResponseHeader} from '@x402/core/http';
@@ -16,8 +16,9 @@ const options={contractId:externalToken,method:'transfer',networkPassphrase:S.Ne
 const rpc=new S.rpc.Server(options.rpcUrl);
 export function externalCapabilities(){
  const enabled=new Set((process.env.ALIO_EXTERNAL_SERVICES||'').split(','));
+ if(fixtureEnabled())enabled.add('fortune');
  return Object.values(externalRegistry).map(s=>({id:s.id,name:s.name,provider:s.provider,price:s.price,asset:'test USDC',category:s.category,
-  state:enabled.has(s.id)&&(!process.env.VERCEL||durable)?'AVAILABLE':'UNDER_REVIEW',directAssetOnly:!fundingEnabled(),external:true,
+  state:enabled.has(s.id)&&(!process.env.VERCEL||durable)?'AVAILABLE':'UNDER_REVIEW',setup:s.id==='fortune'&&fixtureEnabled(),directAssetOnly:!fundingEnabled(),external:true,
   recovery:'Confirmed results are saved privately. An uncertain provider response requires review; Alio never automatically retries payment.'}));
 }
 async function authenticate(b,token){
@@ -173,4 +174,12 @@ export async function externalOrders({b,token,id}){
   if(o.hash&&o.preparation)try{o=await reconcileExternalOrder(o)}catch{}
   results.push(externalView(o));
  }return id?results[0]:results;
+}
+
+export async function setupFortune(body){
+ check(fixtureEnabled()&&durable);
+ const st=await locked(()=>authenticate(body.b,body.token));
+ check(st.mode==='external'&&st.status==='ready'&&!st.active?.signed&&!st.apiPending);
+ const {fixture}=await import('./fortune-fixture.mjs');
+ return fixture(body);
 }

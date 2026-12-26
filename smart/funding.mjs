@@ -6,7 +6,8 @@ import {externalCheck as check, externalToken, serviceFor} from './external-poli
 import {readState, transaction} from './storage.mjs';
 import {submit} from '../network.mjs';
 
-export const fundingEnabled=()=>process.env.ALIO_X402_FUNDING==='1';
+export const fixtureEnabled=()=>process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='codex/fortune-wallet-test'&&process.env.ALIO_X402_FUNDING!=='0';
+export const fundingEnabled=()=>process.env.ALIO_X402_FUNDING==='1'||fixtureEnabled();
 
 export async function fundingPlan(o,st,preferences={}) {
   check(sdkAsset(USDC).contractId(Networks.TESTNET)===externalToken,'Incorrect settlement asset');
