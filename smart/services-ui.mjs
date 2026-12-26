@@ -5,9 +5,9 @@ import {deliveryStatus} from './delivery.mjs';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const link=(text,href)=>{const a=el('a',text,'btn light');a.href=href;return a};
 function save(name,data,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=link('Download',url);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}
-export async function externalCall(wallet,action,body={}){
+export async function externalCall(wallet,action,body={},signal){
  if(!wallet)throw Error('Connect a wallet first');
- const r=await fetch('/api/external',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({b:wallet.b,token:wallet.token,action,...body})});
+ const r=await fetch('/api/external',{signal,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({b:wallet.b,token:wallet.token,action,...body})});
  const value=await r.json();if(!r.ok)throw Error(value.error||'External request unavailable');return value;
 }
 let generation=0;
@@ -63,22 +63,32 @@ export async function renderServices(root,ctx){
    const panel=el('article',undefined,'panel');
    header.append(panel);
    panel.append(el('h2','Test with XLM and EURC'),el('p','Start with zero USDC. Add missing USDC and EURC trustlines and acquire 0.0000010 test EURC in your own account. This is separate from buying a fortune.'));
-   action(panel,'Check wallet setup',async()=>{
-    const {error,ready,plan}=await externalCall(ctx.wallet,'setupFortune');
-    if(error||ready){message.textContent=error||'Wallet ready. Choose Get my fortune below.';return}
+   const checkSetup=action(panel,'Check wallet setup',async()=>{
+    panel.append(message);
+    checkSetup.textContent='Checking wallet…';
+    try{
+    const {error,ready,plan}=await externalCall(ctx.wallet,'setupFortune',{},AbortSignal.timeout(20000));
+    if(error){message.textContent=error;return}
+    if(ready){panel.replaceChildren(el('h3','Wallet ready'),el('p','XLM and EURC setup complete. Choose Get my fortune below.'));return}
+    if(!plan)throw Error('No setup result received. Please try again.');
     const tx=setupTx(StellarSdk,ctx.wallet.b,plan);
     const lines=[plan.addUsd?'USDC':'',plan.addEur?'EURC':''].filter(Boolean);
     panel.replaceChildren(el('h3','Review Testnet setup'),el('p','Your account '+ctx.wallet.b),
       el('p',lines.length?'Add '+lines.join(' and ')+' trustlines, limit 10 each. Additional minimum reserve '+lines.length*0.5+' XLM.':'Trustlines already present.'),
       el('p',(plan.buyEur?'Spend up to 0.015 XLM for 0.0000010 EURC via USDC. ':'')+'Network fee up to '+tx.fee+' stroops. No provider payment.'));
     action(panel,'Approve setup in Freighter',async()=>{
+      panel.append(message);
       const hash=Array.from(tx.hash(),n=>n.toString(16).padStart(2,'0')).join('');
       const signature=await ctx.signFunding(tx,hash);
       const result=await externalCall(ctx.wallet,'setupFortune',{plan,signature});
       panel.replaceChildren(el('p',result.error||(result.ready?'Setup complete. Choose Get my fortune below.':'Check the setup transaction before continuing.')));
       if(result.hash)panel.append(link('View setup','https://stellar.expert/explorer/testnet/tx/'+result.hash));
     });
+    }catch(e){
+     message.textContent=e.name==='TimeoutError'?'Wallet check timed out. Try again.':e.message||'Wallet check failed. Please reconnect.';
+    }finally{checkSetup.textContent='Check wallet setup'}
    });
+   panel.append(message);
    const both=el('input');both.type='checkbox';both.checked=true;
    const label=el('label');label.append(both,document.createTextNode(' Require both assets, with caps of 0.003 XLM and 0.0000010 EURC.'));header.append(label);
    function configure(){
@@ -89,6 +99,7 @@ export async function renderServices(root,ctx){
    both.onchange=configure;configure();
  }
  async function prepare(resume){
+  if(!message.isConnected)header.append(message);
   message.textContent='Checking the provider and your payment options…';
   const q=await externalCall(ctx.wallet,'prepare',{sku:id,id:purchaseId,input,preferences,resume});
   const receipt='/services/orders/'+purchaseId;
