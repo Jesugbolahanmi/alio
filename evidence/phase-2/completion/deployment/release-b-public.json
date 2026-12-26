@@ -1,0 +1,43 @@
+{
+  "origin": "https://alio-sage.vercel.app",
+  "checkedAt": "2026-12-26T19:31:10.517Z",
+  "config": {
+    "network": "testnet",
+    "x402": true,
+    "legacyX402": false,
+    "externalServices": [
+      {
+        "id": "fortune",
+        "name": "Daily Fortune",
+        "provider": "Stellar Fortunes",
+        "price": "0.01",
+        "asset": "test USDC",
+        "category": "Entertainment",
+        "state": "AVAILABLE",
+        "directAssetOnly": true,
+        "external": true,
+        "recovery": "Confirmed results are saved privately. An uncertain provider response requires review; Alio never automatically retries payment."
+      },
+      {
+        "id": "portrait",
+        "name": "Pet Portrait Studio",
+        "provider": "Pet Pen Portraits",
+        "price": "0.25",
+        "asset": "test USDC",
+        "category": "Creative services",
+        "state": "UNDER_REVIEW",
+        "directAssetOnly": true,
+        "external": true,
+        "recovery": "Confirmed results are saved privately. An uncertain provider response requires review; Alio never automatically retries payment."
+      }
+    ],
+    "giftCards": false,
+    "storage": "postgresql",
+    "build": {
+      "commit": "644c3fa26203dfb6ea06dca09b43b2c3e6e58e7a",
+      "builtAt": "2026-12-26T19:30:19.384Z",
+      "engine": "executable-path-v2",
+      "release": "2.1"
+    }
+  }
+}

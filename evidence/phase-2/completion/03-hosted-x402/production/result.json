@@ -1,0 +1,58 @@
+{
+  "origin": "https://alio-sage.vercel.app",
+  "network": "stellar:testnet",
+  "signingMethod": "Dedicated automated Testnet signer",
+  "checks": [
+    "Separate preparation and payment requests",
+    "Durable preparation restored",
+    "Exact external payment independently verified",
+    "Actual fortune and lucky numbers",
+    "Repeated submission did not charge again",
+    "Private saved result recovered"
+  ],
+  "result": {
+    "id": "5905bae8-2acb-417b-a6f0-41b0a6bdd6a9",
+    "kind": "fortune",
+    "buyer": "GA3LVTOECFLXFQTDEUO74TM3BF2LGLSDRQQFSRGVO6C3BXRYDDOB7U2S",
+    "provider": "Stellar Fortunes",
+    "name": "Daily Fortune",
+    "status": "SETTLED",
+    "fulfilment": "FULFILLED",
+    "createdAt": "2026-12-26T19:31:11.273Z",
+    "updatedAt": "2026-12-26T19:31:21.143Z",
+    "amount": "0.01",
+    "settlement": {
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "hash": "2ad25e0d6d70ac1df87157f1a0adebd3cf9596207872d24dfb93cb0f70f1ab9f",
+    "proof": {
+      "verified": true,
+      "settled": true,
+      "network": "testnet",
+      "hash": "2ad25e0d6d70ac1df87157f1a0adebd3cf9596207872d24dfb93cb0f70f1ab9f",
+      "ledger": 6457964,
+      "buyer": "GA3LVTOECFLXFQTDEUO74TM3BF2LGLSDRQQFSRGVO6C3BXRYDDOB7U2S",
+      "merchant": "GBCKZHYGFWRS77UVZCOGTST55OL3HHXDSAYZRKPNBQGO5DXHSCBGRL7B",
+      "amount": "0.01",
+      "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "fee": "11698",
+      "feePayer": "GDSB5RG7NZVRJMS7KWTPUWTXNVX7W4X5HMALNGASBCPWAUKHN3IESI24",
+      "at": "2026-12-26T19:31:20Z",
+      "signingMethod": "Customer Soroban authorization"
+    },
+    "data": {
+      "fortune": "The project you started will bring great success.",
+      "luckyNumbers": [
+        3,
+        26,
+        29,
+        39,
+        44,
+        45
+      ],
+      "topic": "work"
+    }
+  },
+  "completedAt": "2026-12-26T19:31:21.993Z"
+}

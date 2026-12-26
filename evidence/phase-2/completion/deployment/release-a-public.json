@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-26T19:09:51.180Z",
+  "origin": "https://alio-sage.vercel.app",
+  "results": [
+    {
+      "path": "/config",
+      "status": 200,
+      "cache": "no-store",
+      "config": {
+        "network": "testnet",
+        "x402": false,
+        "giftCards": false,
+        "storage": "postgresql",
+        "build": {
+          "commit": "abd4994ce173242a260015476d0856b815ad048b",
+          "builtAt": "2026-12-26T19:09:22.505Z",
+          "engine": "executable-path-v2",
+          "release": "2.1"
+        }
+      }
+    },
+    {
+      "path": "/bundles/signal.zip",
+      "status": 404,
+      "cache": "no-store"
+    },
+    {
+      "path": "/smart/server.mjs",
+      "status": 404,
+      "cache": "no-store"
+    },
+    {
+      "path": "/private/catalogue/signal.enc",
+      "status": 404,
+      "cache": "no-store"
+    },
+    {
+      "path": "/.env",
+      "status": 404,
+      "cache": "no-store"
+    },
+    {
+      "path": "/.git/config",
+      "status": 404,
+      "cache": "no-store"
+    },
+    {
+      "path": "/store/products/no-such-product",
+      "status": 404,
+      "cache": "no-store"
+    }
+  ]
+}

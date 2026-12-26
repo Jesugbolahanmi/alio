@@ -1,0 +1,56 @@
+{
+  "test": "external-fortune-dedicated-signer",
+  "startedAt": "2026-12-26T19:11:57.577Z",
+  "network": "stellar:testnet",
+  "origin": "local acceptance harness",
+  "provider": "https://try-cli-1.onrender.com/sketch",
+  "buyer": "GA3LVTOECFLXFQTDEUO74TM3BF2LGLSDRQQFSRGVO6C3BXRYDDOB7U2S",
+  "signingMethod": "Dedicated automated Testnet signer",
+  "commit": "abd4994ce173242a260015476d0856b815ad048b",
+  "checks": [
+    "Exact provider, resource, network, asset, recipient and 0.01 test USDC challenge verified",
+    "Dedicated signer authorized the exact Testnet transfer",
+    "Independent Horizon transaction and signed exact transfer verified"
+  ],
+  "image": {
+    "synthetic": true,
+    "bytes": 260972,
+    "width": 1254,
+    "height": 1254
+  },
+  "terms": {
+    "resource": {
+      "url": "https://try-cli-1.onrender.com/sketch",
+      "description": "Turns a photo of a dog, cat, or other pet into a black pen-drawn line-art portrait of its head, as a print-ready single-color SVG (for wedding napkins, cards, and invitations).",
+      "mimeType": "image/svg+xml",
+      "serviceName": "Pet Pen Portraits",
+      "tags": [
+        "pet-portrait",
+        "line-art",
+        "svg",
+        "wedding",
+        "print"
+      ],
+      "iconUrl": "https://try-cli-1.onrender.com/icon.svg"
+    },
+    "amount": "2500000",
+    "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "payTo": "GBCKZHYGFWRS77UVZCOGTST55OL3HHXDSAYZRKPNBQGO5DXHSCBGRL7B",
+    "timeout": 300
+  },
+  "httpStatus": 200,
+  "settlement": {
+    "success": true,
+    "payer": "GA3LVTOECFLXFQTDEUO74TM3BF2LGLSDRQQFSRGVO6C3BXRYDDOB7U2S",
+    "transaction": "6cf04bf2355f9a950f2c0539ddf774cb1a36a5ef6a4f71cffbed2edcf03685f5",
+    "network": "stellar:testnet"
+  },
+  "transactionHash": "6cf04bf2355f9a950f2c0539ddf774cb1a36a5ef6a4f71cffbed2edcf03685f5",
+  "ledger": 6457740,
+  "fee": "11698",
+  "feePayer": "GDSB5RG7NZVRJMS7KWTPUWTXNVX7W4X5HMALNGASBCPWAUKHN3IESI24",
+  "explorer": "https://stellar.expert/explorer/testnet/tx/6cf04bf2355f9a950f2c0539ddf774cb1a36a5ef6a4f71cffbed2edcf03685f5",
+  "status": "PAYMENT VERIFIED; DELIVERY NEEDS REVIEW",
+  "error": "SVG active attribute or external resource refused",
+  "completedAt": "2026-12-26T19:12:43.202Z"
+}

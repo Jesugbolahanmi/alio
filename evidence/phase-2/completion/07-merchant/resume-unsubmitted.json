@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-26T19:42:57.350Z",
+  "alio": "https://alio-sage.vercel.app",
+  "merchant": "https://alio-fieldwork-sample.vercel.app",
+  "classification": "Controlled separately hosted merchant; shared database service, distinct private schema and encryption key",
+  "signing": "Dedicated automated Testnet signer; not Freighter",
+  "checks": [
+    {
+      "name": "Hosted PostgreSQL healthy; anonymous download denied",
+      "status": "pass"
+    },
+    {
+      "name": "Unpaid customer download denied",
+      "status": "pass"
+    },
+    {
+      "name": "Merchant button, shared buyer checkout, exact authorized 0.03 Testnet USDC payment",
+      "status": "pass"
+    }
+  ],
+  "build": {
+    "commit": "8b5de54ef011736a71caaa40d4d718001e592e17",
+    "builtAt": "2026-12-26T19:41:31.686Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  },
+  "status": "fail",
+  "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'AWAITING_MERCHANT'\n- 'FULFILLED'\n"
+}

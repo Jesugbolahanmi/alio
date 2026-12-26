@@ -1,0 +1,61 @@
+{
+  "test": "external-fortune-dedicated-signer",
+  "startedAt": "2026-12-26T19:06:08.173Z",
+  "network": "stellar:testnet",
+  "origin": "local acceptance harness",
+  "provider": "https://try-cli-jukj.onrender.com/fortune?topic=work",
+  "buyer": "GA3LVTOECFLXFQTDEUO74TM3BF2LGLSDRQQFSRGVO6C3BXRYDDOB7U2S",
+  "signingMethod": "Dedicated automated Testnet signer",
+  "commit": "abd4994ce173242a260015476d0856b815ad048b",
+  "checks": [
+    "Exact provider, resource, network, asset, recipient and 0.01 test USDC challenge verified",
+    "Dedicated signer authorized the exact Testnet transfer",
+    "Independent Horizon transaction and signed exact transfer verified",
+    "Actual provider fortune and six lucky numbers validated"
+  ],
+  "terms": {
+    "resource": {
+      "url": "https://try-cli-jukj.onrender.com/fortune?topic=work",
+      "description": "A fortune-cookie fortune with six lucky numbers. Pick a topic (wisdom, luck, love, work, adventure) or get a random one.",
+      "mimeType": "application/json",
+      "serviceName": "Stellar Fortunes",
+      "tags": [
+        "fortune",
+        "fortune-cookie",
+        "lucky-numbers",
+        "wisdom",
+        "fun"
+      ]
+    },
+    "amount": "100000",
+    "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "payTo": "GBCKZHYGFWRS77UVZCOGTST55OL3HHXDSAYZRKPNBQGO5DXHSCBGRL7B",
+    "timeout": 60
+  },
+  "httpStatus": 200,
+  "settlement": {
+    "success": true,
+    "payer": "GA3LVTOECFLXFQTDEUO74TM3BF2LGLSDRQQFSRGVO6C3BXRYDDOB7U2S",
+    "transaction": "4125992199ce916652ccce444e8762ef232456a49c830a66b01637ee5925dd92",
+    "network": "stellar:testnet"
+  },
+  "transactionHash": "4125992199ce916652ccce444e8762ef232456a49c830a66b01637ee5925dd92",
+  "ledger": 6457664,
+  "fee": "11698",
+  "feePayer": "GDSB5RG7NZVRJMS7KWTPUWTXNVX7W4X5HMALNGASBCPWAUKHN3IESI24",
+  "explorer": "https://stellar.expert/explorer/testnet/tx/4125992199ce916652ccce444e8762ef232456a49c830a66b01637ee5925dd92",
+  "data": {
+    "fortune": "The deadline you fear will pass easily.",
+    "topic": "work",
+    "luckyNumbers": [
+      13,
+      17,
+      24,
+      27,
+      31,
+      39
+    ]
+  },
+  "status": "EXTERNAL DELIVERY VERIFIED",
+  "completedAt": "2026-12-26T19:06:22.643Z"
+}

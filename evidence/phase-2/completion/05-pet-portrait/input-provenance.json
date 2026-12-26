@@ -1,0 +1,14 @@
+{
+  "createdAt": "2026-12-26T19:08:52.153Z",
+  "source": "Built-in image_gen tool",
+  "synthetic": true,
+  "personalPhoto": false,
+  "authorizedUse": "User directive Stage 2.5.2: original synthetic pet image for automated external provider testing",
+  "prompt": "Square realistic photograph of a fictional orange tabby cat, white muzzle, front-facing, both ears visible, plain light gray background, soft daylight; no people, collar, text or watermark.",
+  "file": "synthetic-cat-input.png",
+  "sha256": "bb8e1f28ef59ad5f24411b01eae145407959001150635e96a0e9957eea31dfc1",
+  "bytes": 2610845,
+  "width": 1254,
+  "height": 1254,
+  "providerOutput": false
+}

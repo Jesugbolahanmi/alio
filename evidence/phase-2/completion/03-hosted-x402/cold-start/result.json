@@ -1,0 +1,58 @@
+{
+  "origin": "http://127.0.0.1:4319",
+  "network": "stellar:testnet",
+  "signingMethod": "Dedicated automated Testnet signer",
+  "checks": [
+    "Separate preparation and payment requests",
+    "Durable preparation restored",
+    "Exact external payment independently verified",
+    "Actual fortune and lucky numbers",
+    "Repeated submission did not charge again",
+    "Private saved result recovered"
+  ],
+  "result": {
+    "id": "84511924-33e2-4339-b55e-f7d2939d09cf",
+    "kind": "fortune",
+    "buyer": "GA3LVTOECFLXFQTDEUO74TM3BF2LGLSDRQQFSRGVO6C3BXRYDDOB7U2S",
+    "provider": "Stellar Fortunes",
+    "name": "Daily Fortune",
+    "status": "SETTLED",
+    "fulfilment": "FULFILLED",
+    "createdAt": "2026-12-26T19:17:24.615Z",
+    "updatedAt": "2026-12-26T19:17:36.465Z",
+    "amount": "0.01",
+    "settlement": {
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "hash": "7c4fc24a226349a1698a7e02c7bfa408469651b633b1a4241ea741cd6c8a72f0",
+    "proof": {
+      "verified": true,
+      "settled": true,
+      "network": "testnet",
+      "hash": "7c4fc24a226349a1698a7e02c7bfa408469651b633b1a4241ea741cd6c8a72f0",
+      "ledger": 6457799,
+      "buyer": "GA3LVTOECFLXFQTDEUO74TM3BF2LGLSDRQQFSRGVO6C3BXRYDDOB7U2S",
+      "merchant": "GBCKZHYGFWRS77UVZCOGTST55OL3HHXDSAYZRKPNBQGO5DXHSCBGRL7B",
+      "amount": "0.01",
+      "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "fee": "11698",
+      "feePayer": "GDSB5RG7NZVRJMS7KWTPUWTXNVX7W4X5HMALNGASBCPWAUKHN3IESI24",
+      "at": "2026-12-26T19:17:35Z",
+      "signingMethod": "Customer Soroban authorization"
+    },
+    "data": {
+      "fortune": "Your creativity will solve a problem others cannot.",
+      "luckyNumbers": [
+        10,
+        13,
+        14,
+        23,
+        45,
+        47
+      ],
+      "topic": "work"
+    }
+  },
+  "completedAt": "2026-12-26T19:17:36.487Z"
+}

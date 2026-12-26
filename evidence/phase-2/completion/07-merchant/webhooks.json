@@ -1,0 +1,98 @@
+{
+  "at": "2026-12-26T19:47:42.725Z",
+  "alio": "https://alio-sage.vercel.app",
+  "merchant": "https://alio-fieldwork-sample.vercel.app",
+  "classification": "Controlled separately hosted merchant; shared database service, distinct private schema and encryption key",
+  "signing": "Dedicated automated Testnet signer; not Freighter",
+  "checks": [
+    {
+      "name": "Hosted PostgreSQL healthy; anonymous download denied",
+      "status": "pass"
+    },
+    {
+      "name": "Signed notification, independently rechecked exact settlement, actual protected guide delivered",
+      "status": "pass"
+    },
+    {
+      "name": "Private purchase and download restored without a new payment",
+      "status": "pass"
+    },
+    {
+      "name": "Real merchant outage returns 503 and preserves durable pending event",
+      "status": "pass"
+    },
+    {
+      "name": "Persisted failed notification retried by authenticated hosted worker",
+      "status": "pass"
+    },
+    {
+      "name": "Duplicate signed notification is idempotent",
+      "status": "pass"
+    },
+    {
+      "name": "Forged and stale webhook signatures refused",
+      "status": "pass"
+    },
+    {
+      "name": "Out-of-order created/submitted events cannot reverse fulfilment",
+      "status": "pass"
+    },
+    {
+      "name": "Signed notification, independently rechecked exact settlement, actual protected guide delivered",
+      "status": "pass"
+    },
+    {
+      "name": "Private purchase and download restored without a new payment",
+      "status": "pass"
+    }
+  ],
+  "build": {
+    "commit": "8b5de54ef011736a71caaa40d4d718001e592e17",
+    "builtAt": "2026-12-26T19:41:31.686Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  },
+  "proof": {
+    "network": "testnet",
+    "paymentId": "85c68eb9-a265-4399-80fb-a21cd60938ac",
+    "buyer": "GA3LVTOECFLXFQTDEUO74TM3BF2LGLSDRQQFSRGVO6C3BXRYDDOB7U2S",
+    "merchant": "GC3HM3X4O5ZV2KMMZM6YI7SJLN2BIDFZMEH3TUD5KD4PUYVYS3ZDPW62",
+    "settlement": {
+      "type": "credit_alphanum4",
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "amount": "0.0300000",
+    "spent": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "maximum": "0.0300000",
+        "delivered": "0.0300000"
+      }
+    ],
+    "hash": "e3dc3bc695b9c13c30f112945ed3e7ed9ecf46031517386253f09f07459c9b34",
+    "innerHash": "0c756a250ae4ac0020078ad8c88f879a28b42377763c89615dce90ec136be28c",
+    "ledger": 6458105,
+    "at": "2026-12-26T19:43:05Z",
+    "fee": "200",
+    "feePayer": "GCJURHTDAZXGUEWRMC674LUHH5O4H4BYD66AHGEIAOTHS2KGTGKKKU3T",
+    "verified": true,
+    "settled": true
+  },
+  "paymentId": "00c98421-d1f4-4c3b-a1df-29cb3a34652c",
+  "download": {
+    "sha256": "7f3043fd0e83f441eefa61666a1bc35cf01f5c80c984928b85126e31154da60c",
+    "bytes": 754
+  },
+  "event": {
+    "id": "15460265-8882-4752-9665-95e3f6213638",
+    "attempts": 2,
+    "status": "delivered"
+  },
+  "status": "pass"
+}

@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-26T19:50:27.243Z",
+  "commit": "7e4b418a326ae5f471da027cd7c21a742261e453",
+  "checks": [
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "path": "/config",
+      "status": 200
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "path": "/smart/server.mjs",
+      "status": 404
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "path": "/.env",
+      "status": 404
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "path": "/fieldwork/api/index.mjs",
+      "status": 404
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "path": "/api/worker",
+      "status": 401
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "path": "/api/worker",
+      "authorized": true,
+      "status": 200
+    },
+    {
+      "origin": "https://alio-fieldwork-sample-ar7ancw1x-jesugbolahanmis-projects.vercel.app",
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "origin": "https://alio-fieldwork-sample-ar7ancw1x-jesugbolahanmis-projects.vercel.app",
+      "path": "/api/index.mjs",
+      "status": 404
+    },
+    {
+      "origin": "https://alio-fieldwork-sample-ar7ancw1x-jesugbolahanmis-projects.vercel.app",
+      "path": "/.env",
+      "status": 404
+    },
+    {
+      "origin": "https://alio-fieldwork-sample-ar7ancw1x-jesugbolahanmis-projects.vercel.app",
+      "path": "/download",
+      "status": 409
+    },
+    {
+      "origin": "https://alio-fieldwork-sample-ar7ancw1x-jesugbolahanmis-projects.vercel.app",
+      "path": "/buy",
+      "publicCheckoutDisabled": true,
+      "status": 409
+    }
+  ],
+  "status": "pass"
+}

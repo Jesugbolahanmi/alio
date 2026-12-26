@@ -1,0 +1,32 @@
+{
+  "origin": "https://alio-fieldwork-sample-6udft81a7-jesugbolahanmis-projects.vercel.app",
+  "results": [
+    {
+      "path": "/health",
+      "status": 200,
+      "body": {
+        "application": "Fieldwork controlled sample",
+        "network": "stellar:testnet",
+        "storage": "postgresql"
+      }
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "brand": true,
+      "payButton": true
+    },
+    {
+      "path": "/download",
+      "status": 409
+    },
+    {
+      "path": "/api/index.mjs",
+      "status": 404
+    },
+    {
+      "path": "/.env",
+      "status": 404
+    }
+  ]
+}

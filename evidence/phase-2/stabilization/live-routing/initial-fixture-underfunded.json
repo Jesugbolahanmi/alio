@@ -1,0 +1,8 @@
+{
+  "network": "Stellar Testnet",
+  "at": "2026-12-26T11:13:16.090Z",
+  "checks": [],
+  "classification": "HOP and INK are controlled Alio-issued assets (Class C). Public XLM/USDC pool counterparty ownership remains unknown (Class U).",
+  "status": "fail",
+  "error": "{\"transaction\":\"tx_failed\",\"operations\":[\"op_success\",\"op_success\",\"op_success\",\"op_success\",\"op_success\",\"op_success\",\"op_success\",\"op_success\",\"op_underfunded\"]}"
+}

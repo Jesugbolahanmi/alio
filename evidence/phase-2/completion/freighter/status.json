@@ -1,0 +1,8 @@
+{
+  "status": "IMPLEMENTED BUT UNVERIFIED",
+  "flow": "New x402 Soroban signAuthEntry approval/rejection",
+  "reason": "Browser attachment requires a network policy; desktop app update/reconnect or manual acceptance required",
+  "automatedSignerIsWalletAcceptance": false,
+  "personalKeysOrStorageInspected": false,
+  "browserSessionFinalized": true
+}

@@ -7,6 +7,10 @@
   "judgeSource": {
     "name": "Jesugbolahanmi/alio",
     "id": 1512433321,
-    "privateUntilVerified": true
+    "private": false,
+    "commit": "786602ac58266908f7afa662ad732f43fd5a3fba",
+    "cleanRoot": true,
+    "plaintextZIPs": 0,
+    "oldHistoryLookupHTTP": 422
   }
 }

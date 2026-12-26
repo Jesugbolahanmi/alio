@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-26T19:55:39.737Z",
+  "origin": "https://alio-sage.vercel.app",
+  "merchant": "https://alio-fieldwork-sample.vercel.app",
+  "build": {
+    "commit": "7e4b418a326ae5f471da027cd7c21a742261e453",
+    "builtAt": "2026-12-26T19:51:57.954Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  },
+  "checks": [
+    "Actual commit, PostgreSQL, Fortune available, portrait and gift purchases disabled",
+    "All 20 plaintext/encrypted product URLs and private modules denied",
+    "Unauthenticated scheduled worker denied",
+    "Existing paid fortune and receipt recovered after deployment without new authorization",
+    "Foreign external-result session denied",
+    "Verified merchant public Testnet checkout enabled"
+  ],
+  "fortuneHash": "2ad25e0d6d70ac1df87157f1a0adebd3cf9596207872d24dfb93cb0f70f1ab9f",
+  "status": "pass"
+}

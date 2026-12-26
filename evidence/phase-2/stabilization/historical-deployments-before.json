@@ -1,0 +1,207 @@
+{
+  "checkedAt": "2026-12-26T11:17:04.210Z",
+  "pagination": {
+    "count": 24,
+    "next": null,
+    "prev": 1798283330191
+  },
+  "deployments": [
+    {
+      "id": "dpl_CWrYd7xSHrLKYe3wsdmEaZzH3dGP",
+      "url": "alio-af7xjeknm-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "commit": "65f663e82f341f2cb239cbaad51db599536d032a",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_95D1amCUVkMBUZw8vAGejPjA3LJi",
+      "url": "alio-5acm5f7sf-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_9aZWCu3rsNFk4M6uRrWoSR2ADW5A",
+      "url": "alio-oihq4y59d-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "commit": "fef7cfe48f52634786e49c361f8c2aefc496f875",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_4rB2J6Fubsn1w6cchN8bdNfky3oM",
+      "url": "alio-etkd8leq7-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_4aCuaEWpw5yJ9B3cbSMUcpkSXxVF",
+      "url": "alio-rjniluckg-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "commit": "e2e8a3b4719eb82d84fc5abbb1827cf8cfa15bcd",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_nZ3bNqLRLhSzdnfmMQ7cE4kegojA",
+      "url": "alio-jewrutyf9-jesugbolahanmis-projects.vercel.app",
+      "target": null,
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_ATzeWkUqi3NXorZ6Z43qh9Pq4Nvo",
+      "url": "alio-q4xlj8csf-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "commit": "a78129c9077137d39260dea499e2ef50a3886825",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_G7iqcuRTdo68rmFc4emHJsqK8n4d",
+      "url": "alio-27iqk31fb-jesugbolahanmis-projects.vercel.app",
+      "target": null,
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_Kb7dvp7SCMbZBvYYNv2odPHWcpDs",
+      "url": "alio-6dtszpx9c-jesugbolahanmis-projects.vercel.app",
+      "target": null,
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_DZh6MXr7cSnyw7cP2JRzTSaZdHxt",
+      "url": "alio-7lugjjqfn-jesugbolahanmis-projects.vercel.app",
+      "target": null,
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_6GcJ35iqRM1MnsusHSqU1V46Gf8u",
+      "url": "alio-dj75n6vem-jesugbolahanmis-projects.vercel.app",
+      "target": null,
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_2M4aU4hupHR6pooufGssCmFZdZwq",
+      "url": "alio-b6cc580dx-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "commit": "5eeee35462227b8cbf5780ef4a97d3330187b6d1",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_6dk4kJopu2Jx1WL3KbmeRSEJg2zA",
+      "url": "alio-f3eo3kpma-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "commit": "ea62e79fd5f05bfb99433d11835d1b987391e334",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_iqonwS2cEvWGPXwD93mitDZZdQQS",
+      "url": "alio-74a9vzikh-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "commit": "2763d2810befead0242d9ed31ccd490bc0f69773",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_5tH6uuWWHNbnetPVCyZ2j2wbSD8w",
+      "url": "alio-hb55sawg7-jesugbolahanmis-projects.vercel.app",
+      "target": null,
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_HTRtCQFfqRhoWvuLDzeDYcK4cx6u",
+      "url": "alio-9bvkxm2zg-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "commit": "c4c2f7441ba6e5f58d27fff3399199f6846880e0",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_ET8HsskJqWJfALsBkTEo7PwBEb8m",
+      "url": "alio-6hl0f8xzl-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "commit": "882e6436393fe336262c31eae20df5e9eb4b74ef",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_CBz275DEFzBAb6jn9pYMVaJ1p6Ru",
+      "url": "alio-oblbwquq7-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "commit": "e25348647f46295600ed752635433cac7b2f5524",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_94K5N5M7Qipq9YXMmDdDEikcRsck",
+      "url": "alio-ph96uve2q-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "commit": "9d17ffb8172cf90227db31695c94f467eebd67e7",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_3QmJAqeJYFoH1wJKp31X5zmFNYBr",
+      "url": "alio-1mfe7obui-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "commit": "e48ba1c53a7c889cc698acfd449502228a1b3f89",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_Fog7RmQZy6L7mDVe9KEoJJj74xQL",
+      "url": "alio-hjqj7smj9-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "commit": "0d8d8e7b0dd5e2b92838438d97550e3f3ef37e58",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_W3erjSupvVnqsrVx1afWgwzVqoZA",
+      "url": "alio-fmn6yj0uh-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    },
+    {
+      "id": "dpl_3cFBSEUsN1Wr3wtARNjATEoda1sv",
+      "url": "alio-8ijscepdx-jesugbolahanmis-projects.vercel.app",
+      "target": "production",
+      "status": 302,
+      "contentType": "text/plain",
+      "exposed": false
+    }
+  ]
+}

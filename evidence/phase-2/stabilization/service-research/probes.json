@@ -1,0 +1,140 @@
+{
+  "checkedAt": "2026-12-26T18:49:37.241Z",
+  "scope": "Unauthenticated GET only; no payments, image uploads, accounts or signatures.",
+  "results": [
+    {
+      "url": "https://try-cli-jukj.onrender.com/fortune?topic=work",
+      "status": 402,
+      "payment": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "https://try-cli-jukj.onrender.com/fortune?topic=work",
+          "description": "A fortune-cookie fortune with six lucky numbers. Pick a topic (wisdom, luck, love, work, adventure) or get a random one.",
+          "mimeType": "application/json",
+          "serviceName": "Stellar Fortunes",
+          "tags": [
+            "fortune",
+            "fortune-cookie",
+            "lucky-numbers",
+            "wisdom",
+            "fun"
+          ]
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "amount": "100000",
+            "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+            "payTo": "GBCKZHYGFWRS77UVZCOGTST55OL3HHXDSAYZRKPNBQGO5DXHSCBGRL7B",
+            "maxTimeoutSeconds": 60,
+            "extra": {
+              "areFeesSponsored": true
+            }
+          }
+        ],
+        "extensions": {
+          "bazaar": {
+            "info": {
+              "input": {
+                "type": "http",
+                "queryParams": {
+                  "topic": "luck"
+                },
+                "method": "GET"
+              },
+              "output": {
+                "type": "json",
+                "example": {
+                  "fortune": "A pleasant surprise is waiting for you.",
+                  "topic": "luck",
+                  "luckyNumbers": [
+                    3,
+                    12,
+                    19,
+                    27,
+                    34,
+                    41
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "type": "object",
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "http"
+                    },
+                    "method": {
+                      "type": "string",
+                      "enum": [
+                        "GET"
+                      ]
+                    },
+                    "queryParams": {
+                      "type": "object",
+                      "properties": {
+                        "topic": {
+                          "type": "string",
+                          "description": "Kind of fortune: wisdom, luck, love, work, or adventure. Random if omitted.",
+                          "enum": [
+                            "wisdom",
+                            "luck",
+                            "love",
+                            "work",
+                            "adventure"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "method"
+                  ],
+                  "additionalProperties": false
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "input"
+              ]
+            }
+          }
+        }
+      },
+      "body": "{}"
+    },
+    {
+      "url": "https://try-cli-1.onrender.com/sketch",
+      "status": 404,
+      "payment": null,
+      "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /sketch</pre>\n</body>\n</html>\n"
+    },
+    {
+      "url": "https://stellar.agentic-swarm-marketplace.com/dex-depth?limit=5&buying=USDC&selling=XLM",
+      "status": 502,
+      "payment": null,
+      "body": "{\"error\":\"Facilitator supported request timed out after 90000ms\"}"
+    }
+  ]
+}

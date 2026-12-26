@@ -10,7 +10,7 @@ import {raw,fmt} from '../smart/planner.mjs';
 const origin=process.env.ALIO_TEST_ORIGIN||'http://127.0.0.1:4319';
 const label=process.env.ALIO_ACCEPT_LABEL||(origin.startsWith('https:')?'hosted':'local');
 assert(/^[a-z0-9-]+$/.test(label));
-const directory='evidence/phase-2/stabilization/'+label;mkdirSync(directory,{recursive:true});
+const directory=process.env.ALIO_ACCEPT_OUTPUT||'evidence/phase-2/stabilization/'+label;mkdirSync(directory,{recursive:true});
 const file='.alio-stabilization-'+label+'.json';
 let credentials=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):{secret:Keypair.random().secret(),otherSecret:Keypair.random().secret(),token:randomBytes(32).toString('hex'),otherToken:randomBytes(32).toString('hex')};
 writeFileSync(file,JSON.stringify(credentials),{mode:0o600});
@@ -51,6 +51,7 @@ try{
  let expiredTicket;
  for(const p of catalogue){
   let state=await api('status');let order=state.orders.find(o=>o.sku===p.sku);
+  if(process.env.ALIO_RECOVERY_ONLY==='1')assert(order,'Recovery-only verification refuses a replacement purchase: '+p.sku);
   if(!order){
    const q=await api('quote',{sku:p.sku,limit:'0',preferences:{excluded:['native']}});
    const tx=TransactionBuilder.fromXDR(q.xdr,Networks.TESTNET);assert.equal(tx.source,buyer.publicKey());assert(tx.operations.every(op=>op.destination===q.pub.v));

@@ -1,0 +1,1314 @@
+{
+  "origin": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app",
+  "checkedAt": "2026-12-26T19:23:51Z",
+  "checks": [
+    {
+      "name": "Testnet configuration",
+      "pass": true,
+      "detail": {
+        "network": "testnet",
+        "x402": true,
+        "legacyX402": false,
+        "externalServices": [
+          {
+            "id": "fortune",
+            "name": "Daily Fortune",
+            "provider": "Stellar Fortunes",
+            "price": "0.01",
+            "asset": "test USDC",
+            "category": "Entertainment",
+            "state": "AVAILABLE",
+            "directAssetOnly": true,
+            "external": true,
+            "recovery": "Confirmed results are saved privately. An uncertain provider response requires review; Alio never automatically retries payment."
+          },
+          {
+            "id": "portrait",
+            "name": "Pet Portrait Studio",
+            "provider": "Pet Pen Portraits",
+            "price": "0.25",
+            "asset": "test USDC",
+            "category": "Creative services",
+            "state": "UNDER_REVIEW",
+            "directAssetOnly": true,
+            "external": true,
+            "recovery": "Confirmed results are saved privately. An uncertain provider response requires review; Alio never automatically retries payment."
+          }
+        ],
+        "giftCards": false,
+        "storage": "postgresql",
+        "build": {
+          "commit": "644c3fa26203dfb6ea06dca09b43b2c3e6e58e7a",
+          "builtAt": "2026-12-26T19:22:15.773Z",
+          "engine": "executable-path-v2",
+          "release": "2.1"
+        }
+      }
+    },
+    {
+      "name": "Route /",
+      "pass": true,
+      "detail": {
+        "heading": "Pay with what\nyou have."
+      }
+    },
+    {
+      "name": "Overflow / 320",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow / 375",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow / 390",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow / 430",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow / 768",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow / 1024",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow / 1280",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow / 1440",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow / 1920",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Route /checkout",
+      "pass": true,
+      "detail": {
+        "heading": "Alio Checkout"
+      }
+    },
+    {
+      "name": "Overflow /checkout 320",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /checkout 375",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /checkout 390",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /checkout 430",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /checkout 768",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /checkout 1024",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /checkout 1280",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /checkout 1440",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /checkout 1920",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Route /store",
+      "pass": true,
+      "detail": {
+        "heading": "Explore"
+      }
+    },
+    {
+      "name": "Overflow /store 320",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store 375",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store 390",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store 430",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store 768",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store 1024",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store 1280",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store 1440",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store 1920",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Route /store/products/qr-studio",
+      "pass": true,
+      "detail": {
+        "heading": "QR Studio API"
+      }
+    },
+    {
+      "name": "Overflow /store/products/qr-studio 320",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store/products/qr-studio 375",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store/products/qr-studio 390",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store/products/qr-studio 430",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store/products/qr-studio 768",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store/products/qr-studio 1024",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store/products/qr-studio 1280",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store/products/qr-studio 1440",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /store/products/qr-studio 1920",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Route /developers",
+      "pass": true,
+      "detail": {
+        "heading": "Build with Alio."
+      }
+    },
+    {
+      "name": "Overflow /developers 320",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /developers 375",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /developers 390",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /developers 430",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /developers 768",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /developers 1024",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /developers 1280",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /developers 1440",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /developers 1920",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Route /merchants",
+      "pass": true,
+      "detail": {
+        "heading": "Your asset.\nTheir way to pay."
+      }
+    },
+    {
+      "name": "Overflow /merchants 320",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /merchants 375",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /merchants 390",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /merchants 430",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /merchants 768",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /merchants 1024",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /merchants 1280",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /merchants 1440",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /merchants 1920",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Route /activity",
+      "pass": true,
+      "detail": {
+        "heading": "Activity"
+      }
+    },
+    {
+      "name": "Overflow /activity 320",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /activity 375",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /activity 390",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /activity 430",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /activity 768",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /activity 1024",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /activity 1280",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /activity 1440",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /activity 1920",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Route /gift-cards",
+      "pass": true,
+      "detail": {
+        "heading": "Gift cards"
+      }
+    },
+    {
+      "name": "Overflow /gift-cards 320",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /gift-cards 375",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /gift-cards 390",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /gift-cards 430",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /gift-cards 768",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /gift-cards 1024",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /gift-cards 1280",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /gift-cards 1440",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /gift-cards 1920",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Route /services",
+      "pass": true,
+      "detail": {
+        "heading": "Something useful.\nOne simple payment."
+      }
+    },
+    {
+      "name": "Overflow /services 320",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /services 375",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /services 390",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /services 430",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /services 768",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /services 1024",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /services 1280",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /services 1440",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /services 1920",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Route /help",
+      "pass": true,
+      "detail": {
+        "heading": "Payment help"
+      }
+    },
+    {
+      "name": "Overflow /help 320",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /help 375",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /help 390",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /help 430",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /help 768",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /help 1024",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /help 1280",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /help 1440",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow /help 1920",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Twenty catalogue entries",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details qr-studio",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details signal",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details outline",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details wave",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details invoice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details focus",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details deck",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details folio",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details launch",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details pride-and-prejudice",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details frankenstein",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details the-picture-of-dorian-gray",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details the-adventures-of-sherlock-holmes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details dracula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details treasure-island",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details jane-eyre",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details emma",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details a-christmas-carol",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Product details moby-dick",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Empty search",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Books filter",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Books pagination",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Alphabetic sort",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Keyboard skip focused",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Keyboard skip destination",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Mobile menu closes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Unknown product has a useful error",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "QR missing credentials refused",
+      "pass": true,
+      "detail": 401
+    },
+    {
+      "name": "Cross-origin wallet action refused",
+      "pass": true,
+      "detail": 403
+    },
+    {
+      "name": "Unknown route is 404",
+      "pass": true,
+      "detail": 404
+    },
+    {
+      "name": "Private path refused /.env",
+      "pass": true,
+      "detail": 404
+    },
+    {
+      "name": "Private path refused /.alio-market/keys.json",
+      "pass": true,
+      "detail": 404
+    },
+    {
+      "name": "Private path refused /smart/server.mjs",
+      "pass": true,
+      "detail": 404
+    },
+    {
+      "name": "Private path refused /bundles/signal.zip",
+      "pass": true,
+      "detail": 404
+    },
+    {
+      "name": "No JavaScript runtime errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": [],
+  "failedRequests": [
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/pride-and-prejudice.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/frankenstein.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/covers.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/covers.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/covers.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/covers.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/covers.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/covers.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/covers.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/moby-dick.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/pride-and-prejudice.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/frankenstein.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/covers.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/moby-dick.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/config",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/qr-studio.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/signal.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/outline.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/wave.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/pride-and-prejudice.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/assets/frankenstein.png",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://alio-ke6hj7ziz-jesugbolahanmis-projects.vercel.app/fonts/space-grotesk-latin-700-normal.woff2",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "mutations": "No wallet connection, signing, payment, purchase, key rotation or supplier order",
+  "config": {
+    "network": "testnet",
+    "x402": true,
+    "legacyX402": false,
+    "externalServices": [
+      {
+        "id": "fortune",
+        "name": "Daily Fortune",
+        "provider": "Stellar Fortunes",
+        "price": "0.01",
+        "asset": "test USDC",
+        "category": "Entertainment",
+        "state": "AVAILABLE",
+        "directAssetOnly": true,
+        "external": true,
+        "recovery": "Confirmed results are saved privately. An uncertain provider response requires review; Alio never automatically retries payment."
+      },
+      {
+        "id": "portrait",
+        "name": "Pet Portrait Studio",
+        "provider": "Pet Pen Portraits",
+        "price": "0.25",
+        "asset": "test USDC",
+        "category": "Creative services",
+        "state": "UNDER_REVIEW",
+        "directAssetOnly": true,
+        "external": true,
+        "recovery": "Confirmed results are saved privately. An uncertain provider response requires review; Alio never automatically retries payment."
+      }
+    ],
+    "giftCards": false,
+    "storage": "postgresql",
+    "build": {
+      "commit": "644c3fa26203dfb6ea06dca09b43b2c3e6e58e7a",
+      "builtAt": "2026-12-26T19:22:15.773Z",
+      "engine": "executable-path-v2",
+      "release": "2.1"
+    }
+  },
+  "merchantsText": "Your asset.\nTheir way to pay.\n\nAccept a supported settlement asset while giving customers more flexibility over what they spend.\n\nA checkout that fits your product.\nHosted checkout\n\nCreate a server-authorized payment intent and send your customer to its private checkout URL.\n\nExact settlement\n\nThe transaction binds your address, asset and requested amount. Payment is verified before settlement is reported.\n\nPayment visibility\n\nRetrieve payment status and verified receipts. Receive signed notifications through a configured trusted worker.\n\nRead the integration guide\nYour Testnet merchant environment\n\nMerchant accounts are provisioned through controlled server configuration. Keep API credentials on your server. Set a funded Stellar Testnet destination with the correct authorized trustline, approved settlement asset and public HTTPS webhook. No self-service account provisioning or browser dashboard is currently available.\n\nConnect your merchant backend.\n\nUse the authenticated API to create sessions, retrieve your payment status and acknowledge fulfilment. Merchant access is isolated by server credentials.\n\nAPI reference & working exampleTry a controlled checkout",
+  "gift-cardsText": "Gift cards\n\nOnly eligible products returned by Reloadly sandbox can be purchased.\n\nGift cards unavailable\n\nSandbox access required. Set the test credentials on the local server. The store and x402 services work separately.\n\nBrowse the store\nChoose a wallet\nReloadly sandbox\n\nCheckout is locked until Reloadly returns an eligible product. No payment can be taken here.\n\nRefresh catalog",
+  "servicesText": "Digital services \u00b7 Stellar Testnet\nSomething useful.\nOne simple payment.\n\nExplore independent digital services alongside Alio\u2019s own tools. Each purchase shows its provider, price and delivery status.\n\nEntertainment\nDaily Fortune\n\nStellar Fortunes\n\nA short fortune and six lucky numbers. For entertainment.\n\n0.01 test USDC\n\nAvailable on Stellar Testnet\n\nView service\nCreative services\nPet Portrait Studio\n\nPet Pen Portraits\n\nTurn a pet photo into a downloadable illustration.\n\n0.25 test USDC\n\nNot available for public checkout\n\nView service\nMade by Alio\n\nQR Studio generates scannable SVG codes with your purchased API access.\n\nExplore QR StudioBrowse 20 downloadsProtocol test endpoints",
+  "unknownProduct": {
+    "title": "Alio \u00b7 Pay with what you have.",
+    "text": "Product not found\n\nThis product link is invalid or no longer available.\n\nReturn to Store"
+  },
+  "passed": 138,
+  "failed": 0
+}

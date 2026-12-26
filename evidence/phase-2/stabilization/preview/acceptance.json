@@ -1,0 +1,424 @@
+{
+  "origin": "https://alio-faks2aybn-jesugbolahanmis-projects.vercel.app",
+  "network": "Stellar Testnet",
+  "buyer": "GAXLZS4LFVQ7AR5RDI3NEJQ76OFBNSDDI4DVSP4G4NUWGQYPQQMYQ7VY",
+  "checks": [
+    {
+      "name": "Testnet/version diagnostics",
+      "status": "pass",
+      "detail": {
+        "commit": "abd4994ce173242a260015476d0856b815ad048b",
+        "builtAt": "2026-12-26T19:02:56.916Z",
+        "engine": "executable-path-v2",
+        "release": "2.1"
+      }
+    },
+    {
+      "name": "Public paths deny qr-studio",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny signal",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny outline",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny wave",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny invoice",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny focus",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny deck",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny json",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny folio",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny launch",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny pride-and-prejudice",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny frankenstein",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny the-picture-of-dorian-gray",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny the-adventures-of-sherlock-holmes",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny dracula",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny treasure-island",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny jane-eyre",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny emma",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny a-christmas-carol",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny moby-dick",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /smart/server.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /payment/intents.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /smart/storage.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /.env",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /.git/config",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /evidence/receipt.json",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /vercel.json",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /catalog.json",
+      "status": "pass"
+    },
+    {
+      "name": "Unauthenticated download denied",
+      "status": "pass"
+    },
+    {
+      "name": "Two controlled wallet ownership sessions authenticated",
+      "status": "pass"
+    },
+    {
+      "name": "Authenticated unpaid customer denied all 20 products",
+      "status": "pass"
+    },
+    {
+      "name": "Unavailable gift purchase refused",
+      "status": "pass"
+    },
+    {
+      "name": "Unavailable hosted x402 purchase refused",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection qr-studio",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection signal",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection outline",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection wave",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection invoice",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection focus",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection deck",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection json",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection folio",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection launch",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection pride-and-prejudice",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection frankenstein",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection the-picture-of-dorian-gray",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection the-adventures-of-sherlock-holmes",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection dracula",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection treasure-island",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection jane-eyre",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection emma",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection a-christmas-carol",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection moby-dick",
+      "status": "pass"
+    },
+    {
+      "name": "Expired unused download ticket refused",
+      "status": "pass"
+    },
+    {
+      "name": "Payment/download authorization cannot be changed to another product",
+      "status": "pass"
+    },
+    {
+      "name": "Five concurrent download attempts release the product exactly once",
+      "status": "pass"
+    },
+    {
+      "name": "Reconnect restores 20 distinct purchases without duplicate settlement",
+      "status": "pass"
+    },
+    {
+      "name": "All 20 verified products re-download after wallet reconnect",
+      "status": "pass"
+    },
+    {
+      "name": "Invalid and malformed product routes return HTTP 404",
+      "status": "pass"
+    }
+  ],
+  "payments": [
+    {
+      "sku": "qr-studio",
+      "hash": "d1165c0024ff8e5bab0db97880069fc0d6aea05fb137b33b9afcb406539e2585",
+      "ledger": 6451981,
+      "digest": "c042d3238ef9e68802031fd94ec32980c83c7d1d360ee807cb33cb134deed661",
+      "bytes": 1673,
+      "verified": true
+    },
+    {
+      "sku": "signal",
+      "hash": "385fdc30e7ba10cde20c1496f3e1f742ab961ff77764d0ed9b035b91f8b314c9",
+      "ledger": 6451983,
+      "digest": "c49a2ce60c216ec4146c473bca63e8331254cfed9879483c8fdf4f6b0dd1de90",
+      "bytes": 493480,
+      "verified": true
+    },
+    {
+      "sku": "outline",
+      "hash": "3daad41a23081595060680446b153a3713ffd3469a00a8e82f437469fff7eddf",
+      "ledger": 6451985,
+      "digest": "af5598f96e2ff423c3f424ce2476ba7483603f6bf8608b73c6219e4a53872060",
+      "bytes": 8202,
+      "verified": true
+    },
+    {
+      "sku": "wave",
+      "hash": "0e32456e5c3b6cd007e108fa998d84e6f5e22a884f2a87b8ef93219b5cd4b960",
+      "ledger": 6451987,
+      "digest": "cbc980eb730fd1eafd0140892a57cc4b2dec103be09b44c6373cb8cc8144e304",
+      "bytes": 13059,
+      "verified": true
+    },
+    {
+      "sku": "invoice",
+      "hash": "42e05909d1b2cbe5f3e14f29df44683403b524f061f5476da54726e94d621b94",
+      "ledger": 6451989,
+      "digest": "da8429fc1851e05cf576849e77faa225f06e4d0e2223914058df207ec2f7cb97",
+      "bytes": 2174,
+      "verified": true
+    },
+    {
+      "sku": "focus",
+      "hash": "5e1e56f851a1a4a4c04a24a5a085722cae71b288d26f29cb421b136363121f07",
+      "ledger": 6451991,
+      "digest": "cf9aeaa81ff84f82e69115b318fc5ca6c85d95484c0e8f0194e401917a69ae32",
+      "bytes": 1840,
+      "verified": true
+    },
+    {
+      "sku": "deck",
+      "hash": "fd6b576cc8f04bd304d15ec280fd62a7747ee6bcc88175c2d69da6a59c5b70c4",
+      "ledger": 6451993,
+      "digest": "54455bd8e4f633fce1383be44b3219f011a1bc31476756f200698656eccba805",
+      "bytes": 1827,
+      "verified": true
+    },
+    {
+      "sku": "json",
+      "hash": "42591c9832bb112f7a3b3c12f80528a1b7c2c4e95ec74909325f10f726fd1198",
+      "ledger": 6451995,
+      "digest": "df12dfdc4e1392de24d95b4d1fcc2cbe4e31b72d268e9c78ddcd32838258ba44",
+      "bytes": 1758,
+      "verified": true
+    },
+    {
+      "sku": "folio",
+      "hash": "5b89d1434559644eb73f9d6161058379f51250ae275657d132eebbd9ab0c01fa",
+      "ledger": 6451997,
+      "digest": "8ac575bda9be2e25baaf095209028c27805d718e74ae5962f1d9209646411fc2",
+      "bytes": 2069,
+      "verified": true
+    },
+    {
+      "sku": "launch",
+      "hash": "97f029b4a44812a831ae3e63f8e10a0e6d9ae4b616d47c72175a7aedc856374f",
+      "ledger": 6451999,
+      "digest": "a0b7554bfa551d4776f74e8cb90b21af4dc5e11625bf7709a2dff5bda78f55a0",
+      "bytes": 2072,
+      "verified": true
+    },
+    {
+      "sku": "pride-and-prejudice",
+      "hash": "8f53982653a460c6fbc969aa468cafadf7eb9d76a8161c160fd8c17c39432b5f",
+      "ledger": 6452001,
+      "digest": "0387bd29ed8f7bb4215a51c51cdfcdb59ac64b1dcd41d1dce42dac2d2d42df60",
+      "bytes": 881071,
+      "verified": true
+    },
+    {
+      "sku": "frankenstein",
+      "hash": "f75402c2b5d9efc37efbc7a1a6398a1c32af2031a4fbe111ed9c61d2e189a963",
+      "ledger": 6452011,
+      "digest": "c05fe8d12ff04e0b752cff5eb0cdb704824079341b05f913a393bf364a3cf074",
+      "bytes": 734848,
+      "verified": true
+    },
+    {
+      "sku": "the-picture-of-dorian-gray",
+      "hash": "34910c676f100a147b9b29b845263557c4e7c2cfe3917fc264b7cd8ee2284e9e",
+      "ledger": 6452018,
+      "digest": "d49d5ca86595740a42d0a94afa471f2b861edc61f591caf3df96dabdd04bcdc0",
+      "bytes": 683283,
+      "verified": true
+    },
+    {
+      "sku": "the-adventures-of-sherlock-holmes",
+      "hash": "0b32279a0864477265167363a1e1115a7ce55f527ae2b63e096f4c9a7b3a22a1",
+      "ledger": 6452024,
+      "digest": "ba87030ddbfc01ecb0ec4e396b78d17291495bf6293bc96dec0464aa648a7f06",
+      "bytes": 791332,
+      "verified": true
+    },
+    {
+      "sku": "dracula",
+      "hash": "abc6100114a255fb42ba7c38c622abc524a5f5b740aa09341956ec09f2c4d57a",
+      "ledger": 6452029,
+      "digest": "f09d6c61df81823766ea38c66c633fb188f8198c5abc58d437c37dc6f2e01686",
+      "bytes": 683037,
+      "verified": true
+    },
+    {
+      "sku": "treasure-island",
+      "hash": "b1b11dd6a967ddbb2e2ca01aa54753ca4d8e2f0afa1e9d1166f263dd2a39b619",
+      "ledger": 6452033,
+      "digest": "56c0928d6b2c2c3d10b4b7de8428ddef92cb782b21b603e227f5a869709a1a4d",
+      "bytes": 769693,
+      "verified": true
+    },
+    {
+      "sku": "jane-eyre",
+      "hash": "2d2c39af328d1f3e2c3c503c231923a55635d0daee188fa4b896b1f11cffca02",
+      "ledger": 6452037,
+      "digest": "9a999e618b9cb20ed8722bfea76d92a6e87259cf8cec268e20965c0a5f53e137",
+      "bytes": 982537,
+      "verified": true
+    },
+    {
+      "sku": "emma",
+      "hash": "e42b221de196fe21b7c8e2d84fd16f26e617572b225ccb0b8a713388113b96f8",
+      "ledger": 6452040,
+      "digest": "013f72c05f2a51e21e4dd97f67bdc6d5a99fbae422581638f685770172d18c24",
+      "bytes": 847846,
+      "verified": true
+    },
+    {
+      "sku": "a-christmas-carol",
+      "hash": "0242a369a32645e880adc898315139b3cd5f967cc5ef7ac99e81c85edd2771b4",
+      "ledger": 6452043,
+      "digest": "8a0cab9b507b0adb86462c26a7c714baa9fae73e6513916dd46b950ecc94c6d8",
+      "bytes": 597736,
+      "verified": true
+    },
+    {
+      "sku": "moby-dick",
+      "hash": "3cfacb2ee4ad74b4d4fc3d2add9e2c2a1032e021e8c8d54c02fcd05cc8af9a74",
+      "ledger": 6452046,
+      "digest": "524b0445de9c46205c6a55ddb382f82725ecdf5b27240d4101bd490b6ae42444",
+      "bytes": 1214646,
+      "verified": true
+    }
+  ],
+  "startedAt": "2026-12-26T19:03:17.289Z",
+  "build": {
+    "commit": "abd4994ce173242a260015476d0856b815ad048b",
+    "builtAt": "2026-12-26T19:02:56.916Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  },
+  "status": "pass",
+  "completedAt": "2026-12-26T19:06:39.246Z"
+}

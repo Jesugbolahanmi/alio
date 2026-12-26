@@ -1,0 +1,278 @@
+{
+  "at": "2026-12-26T19:51:08Z",
+  "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+  "checks": [
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/fortune",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/fortune",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/fortune",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/fortune",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/fortune",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/fortune",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/fortune",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/fortune",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/fortune",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/portrait",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/portrait",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/portrait",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/portrait",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/portrait",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/portrait",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/portrait",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/portrait",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/services/portrait",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/merchants",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/merchants",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/merchants",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/merchants",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/merchants",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/merchants",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/merchants",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/merchants",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/merchants",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/developers",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/developers",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/developers",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/developers",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/developers",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/developers",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/developers",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/developers",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-7d9jlybcg-jesugbolahanmis-projects.vercel.app",
+      "route": "/developers",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-fieldwork-sample.vercel.app",
+      "route": "/",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-fieldwork-sample.vercel.app",
+      "route": "/",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-fieldwork-sample.vercel.app",
+      "route": "/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-fieldwork-sample.vercel.app",
+      "route": "/",
+      "width": 430,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-fieldwork-sample.vercel.app",
+      "route": "/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-fieldwork-sample.vercel.app",
+      "route": "/",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-fieldwork-sample.vercel.app",
+      "route": "/",
+      "width": 1280,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-fieldwork-sample.vercel.app",
+      "route": "/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "origin": "https://alio-fieldwork-sample.vercel.app",
+      "route": "/",
+      "width": 1920,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "status": "pass"
+}

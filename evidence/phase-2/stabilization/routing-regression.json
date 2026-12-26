@@ -1,0 +1,122 @@
+{
+  "case": "A04 regression fixed by bounded alternative route exploration",
+  "classification": "Deterministic mocked routing regression, not a live market observation",
+  "total": "1",
+  "actual": "quoted",
+  "result": {
+    "legs": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "INK",
+          "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+        },
+        "id": "credit_alphanum4:INK:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+        "code": "INK",
+        "expected": "0.5",
+        "out": "0.5000000",
+        "path": [],
+        "edges": [
+          "credit_alphanum4:INK:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO|credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        ],
+        "liquidity": "Horizon executable path; order book and/or pool selected by protocol",
+        "provenance": "U",
+        "rate": {
+          "sourceUnits": "0.5",
+          "settlementUnits": "0.5000000"
+        },
+        "complexity": 1,
+        "max": "0.5000000"
+      },
+      {
+        "asset": {
+          "type": "native",
+          "code": "XLM"
+        },
+        "id": "native",
+        "code": "XLM",
+        "expected": "0.3000000",
+        "out": "0.5000000",
+        "path": [],
+        "edges": [
+          "credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5|native"
+        ],
+        "liquidity": "Horizon executable path; order book and/or pool selected by protocol",
+        "provenance": "U",
+        "rate": {
+          "sourceUnits": "0.3000000",
+          "settlementUnits": "0.5000000"
+        },
+        "complexity": 1,
+        "max": "0.3000000"
+      }
+    ],
+    "diagnostics": [
+      {
+        "asset": "native",
+        "reason": "Routes share liquidity. Exclude a competing asset or request an alternative quote."
+      },
+      {
+        "asset": "native",
+        "reason": "Routes share liquidity. Exclude a competing asset or request an alternative quote."
+      },
+      {
+        "asset": "native",
+        "reason": "Routes share liquidity. Exclude a competing asset or request an alternative quote."
+      },
+      {
+        "asset": "native",
+        "reason": "Routes share liquidity. Exclude a competing asset or request an alternative quote."
+      },
+      {
+        "asset": "native",
+        "reason": "Routes share liquidity. Exclude a competing asset or request an alternative quote."
+      },
+      {
+        "asset": "native",
+        "reason": "Routes share liquidity. Exclude a competing asset or request an alternative quote."
+      },
+      {
+        "asset": "native",
+        "reason": "Routes share liquidity. Exclude a competing asset or request an alternative quote."
+      },
+      {
+        "asset": "native",
+        "reason": "Routes share liquidity. Exclude a competing asset or request an alternative quote."
+      },
+      {
+        "asset": "native",
+        "reason": "No complete allocation through this source within the search bounds"
+      }
+    ],
+    "slippageBps": 0,
+    "requests": 16,
+    "states": 3,
+    "strategy": "Settlement first, then preferred source order with bounded alternative-path, partial-budget and source-exclusion backtracking. Pair-disjoint routes only. No global optimum or future execution guarantee."
+  },
+  "feasibleAlternative": [
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "INK",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "id": "credit_alphanum4:INK:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+      "expected": "0.5",
+      "max": "0.5",
+      "out": "0.5",
+      "path": []
+    },
+    {
+      "asset": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "id": "native",
+      "expected": "0.3",
+      "max": "0.3",
+      "out": "0.5",
+      "path": []
+    }
+  ]
+}

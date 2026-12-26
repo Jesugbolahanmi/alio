@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-26T19:56:38.466Z",
+  "stages": [
+    {
+      "id": "2.1",
+      "status": "HOSTED AND LIVE TESTNET VERIFIED"
+    },
+    {
+      "id": "2.2",
+      "status": "LIVE TESTNET VERIFIED"
+    },
+    {
+      "id": "2.3",
+      "status": "HOSTED AND LIVE TESTNET VERIFIED"
+    },
+    {
+      "id": "2.4",
+      "status": "HOSTED AND LIVE TESTNET VERIFIED"
+    },
+    {
+      "id": "2.5",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidenceStatus": "EXTERNAL DELIVERY VERIFIED",
+      "publicCheckout": false
+    },
+    {
+      "id": "2.6",
+      "status": "PARTIALLY IMPLEMENTED",
+      "verifiedService": "fortune",
+      "remaining": [
+        "portrait hosted journey",
+        "real wallet x402 approval"
+      ]
+    },
+    {
+      "id": "2.7",
+      "status": "HOSTED AND LIVE TESTNET VERIFIED"
+    }
+  ],
+  "suppliers": {
+    "reloadly": "paused",
+    "giftCards": "unavailable"
+  },
+  "wallets": {
+    "freighterX402": "IMPLEMENTED BUT UNVERIFIED",
+    "browserConnector": "BLOCKED BY USER ACTION: desktop app update/reconnect or manual acceptance"
+  },
+  "productionReady": false
+}

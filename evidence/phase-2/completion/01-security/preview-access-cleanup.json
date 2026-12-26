@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-26T19:56:06.870Z",
+  "checks": [
+    {
+      "project": "prj_WmzjX86ywRF9EgFQgbpKkdHr24I4",
+      "automationBypassRevoked": true,
+      "previewProtectionPreserved": true,
+      "unauthenticatedStatus": 302,
+      "revokedBypassStatus": 302
+    },
+    {
+      "project": "prj_zz7R6lnRKo9mA8qNnNpqF2pOup6n",
+      "automationBypassRevoked": true,
+      "previewProtectionPreserved": true,
+      "unauthenticatedStatus": 302,
+      "revokedBypassStatus": 302
+    }
+  ],
+  "status": "pass"
+}

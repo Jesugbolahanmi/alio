@@ -14,3 +14,4 @@ public/
 smart/build-version.json
 private/products/
 .env*
+!.env.example

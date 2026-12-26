@@ -1,0 +1,13 @@
+{
+  "origin": "https://alio-sage.vercel.app",
+  "expectedTransaction": "0bfb57fa16ed492741cf189a2226a3da8655c888293a06192b0a2d9b84f9e177",
+  "checks": [
+    "Original private receipt restored in a new browser session",
+    "Same paid resource downloaded without a new payment",
+    "Activity restored after refresh",
+    "Preserved Store purchase opens its authenticated receipt",
+    "Private receipt has no horizontal overflow at nine widths"
+  ],
+  "additionalPayments": 0,
+  "status": "pass"
+}

@@ -1,0 +1,258 @@
+{
+  "status": "HOSTED AND LIVE TESTNET VERIFIED",
+  "commit": "abd4994ce173242a260015476d0856b815ad048b",
+  "origin": "https://alio-sage.vercel.app",
+  "checks": [
+    {
+      "name": "Testnet/version diagnostics",
+      "status": "pass",
+      "detail": {
+        "commit": "abd4994ce173242a260015476d0856b815ad048b",
+        "builtAt": "2026-12-26T19:09:22.505Z",
+        "engine": "executable-path-v2",
+        "release": "2.1"
+      }
+    },
+    {
+      "name": "Public paths deny qr-studio",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny signal",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny outline",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny wave",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny invoice",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny focus",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny deck",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny json",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny folio",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny launch",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny pride-and-prejudice",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny frankenstein",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny the-picture-of-dorian-gray",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny the-adventures-of-sherlock-holmes",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny dracula",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny treasure-island",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny jane-eyre",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny emma",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny a-christmas-carol",
+      "status": "pass"
+    },
+    {
+      "name": "Public paths deny moby-dick",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /smart/server.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /payment/intents.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /smart/storage.mjs",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /.env",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /.git/config",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /evidence/receipt.json",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /vercel.json",
+      "status": "pass"
+    },
+    {
+      "name": "Internal file denied /catalog.json",
+      "status": "pass"
+    },
+    {
+      "name": "Unauthenticated download denied",
+      "status": "pass"
+    },
+    {
+      "name": "Two controlled wallet ownership sessions authenticated",
+      "status": "pass"
+    },
+    {
+      "name": "Authenticated unpaid customer denied all 20 products",
+      "status": "pass"
+    },
+    {
+      "name": "Unavailable gift purchase refused",
+      "status": "pass"
+    },
+    {
+      "name": "Unavailable hosted x402 purchase refused",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection qr-studio",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection signal",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection outline",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection wave",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection invoice",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection focus",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection deck",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection json",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection folio",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection launch",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection pride-and-prejudice",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection frankenstein",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection the-picture-of-dorian-gray",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection the-adventures-of-sherlock-holmes",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection dracula",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection treasure-island",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection jane-eyre",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection emma",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection a-christmas-carol",
+      "status": "pass"
+    },
+    {
+      "name": "Paid delivery, ownership, integrity and replay protection moby-dick",
+      "status": "pass"
+    },
+    {
+      "name": "Expired unused download ticket refused",
+      "status": "pass"
+    },
+    {
+      "name": "Payment/download authorization cannot be changed to another product",
+      "status": "pass"
+    },
+    {
+      "name": "Five concurrent download attempts release the product exactly once",
+      "status": "pass"
+    },
+    {
+      "name": "Reconnect restores 20 distinct purchases without duplicate settlement",
+      "status": "pass"
+    },
+    {
+      "name": "All 20 verified products re-download after wallet reconnect",
+      "status": "pass"
+    },
+    {
+      "name": "Invalid and malformed product routes return HTTP 404",
+      "status": "pass"
+    }
+  ],
+  "productCount": 20,
+  "completedAt": "2026-12-26T19:17:04.716Z",
+  "existingCustomerRecovery": "../recovery/release-a-existing-customer/recovery.json",
+  "browserPreview": "../responsive/release-a-preview-confirmed/results.json",
+  "unitTests": 77
+}
