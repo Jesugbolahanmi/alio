@@ -146,7 +146,7 @@ function button(label, fn, light = false) {
   };
   $("#actions").append(btn);
 }
-async function sign(tx, id) {
+async function walletSignature(tx, id) {
   requireThat(hex(tx.hash()) === id, "Envelope hash changed");
   let signature;
   if(wallet.kind==='freighter'){
@@ -160,6 +160,10 @@ async function sign(tx, id) {
     requireThat(sig,'Missing buyer signature');signature=btoa(String.fromCharCode(...sig.signature.value));
     await ensureWalletNetwork();
   }else{const sig=await crypto.subtle.sign('Ed25519',wallet.key,tx.hash());signature=btoa(String.fromCharCode(...new Uint8Array(sig)))}
+  return signature;
+}
+async function sign(tx,id) {
+  const signature=await walletSignature(tx,id);
   msg('Submitting the approved payment and checking Stellar confirmation…');
   state = await call("sign", { id, signature });
   display();
@@ -738,7 +742,7 @@ function renderView(){
  const externalView=['services','external-service','external-order'].includes(view);
  const platform=externalView||['home','checkout-landing','merchants','developers','payment','receipt'].includes(view);
  $('#platform-view').hidden=!platform;
- if(externalView)renderServices($('#platform-view'),{wallet,serviceId:view==='external-service'?routeFor(location.pathname,location.hash).split('/')[1]:undefined,orderId:view==='external-order'?routeFor(location.pathname,location.hash).split('/')[1]:undefined,signAuth:async(encoded,a)=>{
+ if(externalView)renderServices($('#platform-view'),{wallet,signFunding:walletSignature,serviceId:view==='external-service'?routeFor(location.pathname,location.hash).split('/')[1]:undefined,orderId:view==='external-order'?routeFor(location.pathname,location.hash).split('/')[1]:undefined,signAuth:async(encoded,a)=>{
   const {digest}=inspect(StellarSdk,encoded,wallet.b,a);
   if(wallet.kind==='freighter'){await ensureWalletNetwork();const result=await walletApproval(Freighter.signAuthEntry(encoded,{networkPassphrase:Networks.TESTNET,address:wallet.b}));requireThat(!result.error&&result.signedAuthEntry&&result.signerAddress===wallet.b,'Wallet authorization cancelled or unavailable. No payment was submitted.');await ensureWalletNetwork();return result.signedAuthEntry;}
   return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('Ed25519',wallet.key,digest))));

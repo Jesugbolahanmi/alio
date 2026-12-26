@@ -1,7 +1,7 @@
 import { Account, Memo, TransactionBuilder, Keypair, xdr, StrKey, Asset } from '@stellar/stellar-sdk';
 import { randomUUID, createHash } from 'node:crypto';
 import { TESTNET, assertTestnet, assertTransactionNetwork } from './network.mjs';
-import { key, sdkAsset, horizonParams, discover, receivingCapacity } from './assets.mjs';
+import { USDC, key, sdkAsset, horizonParams, discover, receivingCapacity } from './assets.mjs';
 import { allocate, amount } from './allocation.mjs';
 import { paymentCommitment, reviewPayment } from './review.mjs';
 import { raw, fmt } from '../smart/planner.mjs';
@@ -51,18 +51,38 @@ export function buildPayment(q) {
   const tx=builder.build();reviewPayment(q,tx,hash(paymentCommitment(q)));return tx;
 }
 import { Operation } from '@stellar/stellar-sdk';
-export async function createQuote({buyer,merchant,settlement,total,sponsor,approved,preferences={},slippageBps=50,ttl=90}) {
+export function createQuote(options) {
+  return quote(options);
+}
+
+// Only this entry point can authorize a self-directed conversion. Neither
+// destination nor settlement asset can be supplied by the browser.
+export async function quoteFunding({buyer,sponsor,approved,price,orderId,fingerprint,preferences={}}) {
+  const data=await snapshot(buyer,buyer,approved);
+  const balance=data.rows.find(r=>r.id===key(USDC));
+  check(balance?.authorized,'An authorized Testnet USDC trustline is required');
+  const available=amount(balance.spendable);
+  const required=amount(price);
+  check(required>0n,'Invalid funding target');
+  if(available>=required)return null;
+  const total=fmt(required-available);
+  const funding={orderId,fingerprint,price,initial:fmt(available)};
+  return quote({buyer,merchant:buyer,settlement:USDC,total,sponsor,approved,
+    preferences:{...preferences,excluded:[...new Set([...(preferences.excluded||[]),key(USDC)])]}},funding,data);
+}
+
+async function quote({buyer,merchant,settlement,total,sponsor,approved,preferences={},slippageBps=50,ttl=90},funding,snapshotData) {
   [buyer,merchant,sponsor].forEach(a=>check(StrKey.isValidEd25519PublicKey(a),'Invalid checkout account'));
-  check(buyer!==merchant&&buyer!==sponsor,'Buyer must differ from merchant and sponsor');
+  check((funding?buyer===merchant:buyer!==merchant)&&buyer!==sponsor,'Buyer must differ from merchant and sponsor');
   sdkAsset(settlement);amount(total);
   check(Number.isSafeInteger(ttl)&&ttl>=15&&ttl<=180,'Invalid quote lifetime');
-  const data=await snapshot(buyer,merchant,approved);
+  const data=snapshotData??await snapshot(buyer,merchant,approved);
   const fee=String(data.ledger.base_fee_in_stroops);
   check(/^\d+$/.test(fee)&&BigInt(fee)>=100n&&BigInt(fee)<=1000n,'Network minimum fee exceeds sponsorship policy');
   const capacity=receivingCapacity(data.seller,settlement);
   check(capacity===null||capacity>=amount(total),'Merchant cannot receive the settlement amount');
   const allocation=await routeAllocation({settlement,total,rows:data.rows,approved,preferences,slippageBps,router:discovery(json)});
-  const q={version:2,id:randomUUID(),network:'testnet',buyer,merchant,settlement,amount:fmt(amount(total)),sponsor,
+  const q={...(funding?{funding}:{}),version:2,id:randomUUID(),network:'testnet',buyer,merchant,settlement,amount:fmt(amount(total)),sponsor,
     sequence:data.account.sequence,createdAt:new Date().toISOString(),expires:Math.floor(Date.now()/1000)+ttl,
     ledger:data.ledger.sequence,genesis:data.ledger.hash,fee,preferences,slippageBps,
     legs:allocation.legs,assets:data.rows,diagnostics:allocation.diagnostics,strategy:allocation.strategy,
@@ -74,6 +94,10 @@ export async function preflightPayment(q,approved) {
   check(q.expires>Math.floor(Date.now()/1000)+3,'Quote expired. Review a new quote.');
   check(buildPayment(q).toXDR()===q.xdr,'Quote encoding changed');
   const data=await snapshot(q.buyer,q.merchant,approved);
+  if(q.funding){
+    const usd=data.rows.find(r=>r.id===key(USDC));
+    check(usd?.authorized&&usd.spendable===q.funding.initial,'USDC balance changed. Review funding again.');
+  }
   const sponsor=await json('/accounts/'+q.sponsor);
   const sponsorFunds=discover(sponsor,data.ledger.base_reserve_in_stroops,approved).find(r=>r.asset.type==='native');
   check(sponsorFunds&&raw(sponsorFunds.spendable)>=110000n,'Fee sponsor resources are unavailable');

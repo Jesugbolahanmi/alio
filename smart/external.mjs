@@ -1,3 +1,4 @@
+import {fundingEnabled,fundingPlan,submitFunding,reconcileFunding} from './funding.mjs';
 import {randomUUID} from 'node:crypto';
 import * as S from '@stellar/stellar-sdk';
 import {decodePaymentRequiredHeader,encodePaymentSignatureHeader,decodePaymentResponseHeader} from '@x402/core/http';
@@ -16,21 +17,33 @@ const rpc=new S.rpc.Server(options.rpcUrl);
 export function externalCapabilities(){
  const enabled=new Set((process.env.ALIO_EXTERNAL_SERVICES||'').split(','));
  return Object.values(externalRegistry).map(s=>({id:s.id,name:s.name,provider:s.provider,price:s.price,asset:'test USDC',category:s.category,
-  state:enabled.has(s.id)&&(!process.env.VERCEL||durable)?'AVAILABLE':'UNDER_REVIEW',directAssetOnly:true,external:true,
+  state:enabled.has(s.id)&&(!process.env.VERCEL||durable)?'AVAILABLE':'UNDER_REVIEW',directAssetOnly:!fundingEnabled(),external:true,
   recovery:'Confirmed results are saved privately. An uncertain provider response requires review; Alio never automatically retries payment.'}));
 }
 async function authenticate(b,token){
  check(S.StrKey.isValidEd25519PublicKey(b)&&/^[a-f0-9]{64}$/.test(token||''),'Connect your wallet');
  const st=await readState(user(b));check(st&&st.owner===hash(token)&&(st.mode!=='external'||st.sessionExpires>Date.now()),'Wallet session expired or does not own this order');return st;
 }
-export function externalView(o){return {id:o.id,kind:o.kind,buyer:o.buyer,provider:o.provider,name:serviceFor(o.kind).name,status:o.status,fulfilment:o.fulfilment,createdAt:o.createdAt,updatedAt:o.updatedAt,amount:serviceFor(o.kind).price,settlement:{code:'USDC',issuer:'GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5'},hash:o.hash,proof:o.proof,error:o.error,data:o.fulfilment==='FULFILLED'?o.data:undefined};}
+export function externalView(o){return {conversion:o.conversion,topic:o.topic,fundingHash:o.plan?.outer,id:o.id,kind:o.kind,buyer:o.buyer,provider:o.provider,name:serviceFor(o.kind).name,status:o.status,fulfilment:o.fulfilment,createdAt:o.createdAt,updatedAt:o.updatedAt,amount:serviceFor(o.kind).price,settlement:{code:'USDC',issuer:'GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5'},hash:o.hash,proof:o.proof,error:o.error,data:o.fulfilment==='FULFILLED'?o.data:undefined};}
 async function persist(o){o.updatedAt=new Date().toISOString();await writeState(path(o.id),o);return o;}
 async function owned(b,token,id){await authenticate(b,token);const o=await readState(path(id));check(o?.buyer===b,'External order not found');return o;}
 function requestFor(kind,input){
  const s=serviceFor(kind);if(kind==='fortune'){check(['wisdom','luck','love','work','adventure'].includes(input?.topic||'luck'),'Invalid fortune topic');return {url:s.url+'?topic='+encodeURIComponent(input?.topic||'luck')};}
  return {url:s.url,body:JSON.stringify({image:input.image})};
 }
-export async function prepareExternal({b,token,sku,id=randomUUID(),input={}}){
+function fundingStore(b,token,id){
+ return {save:persist,view:externalView,load:()=>locked(async()=>{
+   const o=await owned(b,token,id),st=await authenticate(b,token);
+   return {o,st};
+ })};
+}
+export async function fundExternal(body){
+ const store=fundingStore(body.b,body.token,body.id);
+ const {o}=await store.load();
+ check(externalCapabilities().some(s=>s.id===o.kind&&s.state==='AVAILABLE'));
+ return submitFunding(body,store);
+}
+export async function prepareExternal({b,token,sku,id=randomUUID(),input={},preferences={},resume=false}){
  check(externalCapabilities().some(s=>s.id===sku&&s.state==='AVAILABLE'),'This external service is not available for checkout');
  await locked(async()=>{await authenticate(b,token);const name='.alio-market/external-rate/'+b+'.json';let rate=await readState(name);if(!rate||rate.until<Date.now())rate={until:Date.now()+60000,count:0};check(rate.count++<10,'External preparation rate limit reached');await writeState(name,rate);});
  let preparedInput=input;
@@ -38,16 +51,42 @@ export async function prepareExternal({b,token,sku,id=randomUUID(),input={}}){
  const request=requestFor(sku,preparedInput),fingerprint=hash(JSON.stringify({sku,...request}));
  const reserved=await locked(async()=>{
   const st=await authenticate(b,token);check(st.status==='ready'&&!st.active?.signed&&!st.apiPending,'Resolve existing payments first');
-  const prior=await readState(path(id));if(prior){check(prior.buyer===b&&prior.fingerprint===fingerprint,'Order reference already has different terms');return {prior};}
+  const prior=await readState(path(id));
+  if(prior){
+   check(prior.buyer===b&&prior.fingerprint===fingerprint,'Order reference already has different terms');
+   if(resume===true&&['FUNDED','FUNDING_QUOTED','FUNDING_FAILED','FUNDING_UNAVAILABLE'].includes(prior.status)){
+    prior.status='PREPARING';delete prior.plan;delete prior.error;await persist(prior);return {order:prior};
+  }
+  return {prior};}
   const ids=(await readState(index(b)))||[];check(ids.length<200,'External order history limit reached');
-  for(const oldId of ids.slice(-30)){const old=await readState(path(oldId));check(!old||!['SUBMITTED','RECOVERY_REQUIRED'].includes(old.status),'An external payment requires review. Do not pay again.');}
-  const o={id,kind:sku,buyer:b,provider:serviceFor(sku).provider,status:'PREPARING',fulfilment:'LOCKED',createdAt:new Date().toISOString(),fingerprint};await persist(o);await writeState(index(b),[...ids,id]);return {order:o};
+  for(const oldId of ids.slice(-30)){const old=await readState(path(oldId));check(!old||!['SUBMITTED','RECOVERY_REQUIRED','FUNDING_SUBMITTED'].includes(old.status),'An external payment requires review. Do not pay again.');}
+  const o={id,topic:sku==='fortune'?(input.topic||'luck'):undefined,kind:sku,buyer:b,provider:serviceFor(sku).provider,status:'PREPARING',fulfilment:'LOCKED',createdAt:new Date().toISOString(),fingerprint};await persist(o);await writeState(index(b),[...ids,id]);return {order:o};
  });
  if(reserved.prior)return preparedView(reserved.prior);
  const o=reserved.order;
  try{
   const response=await providerRequest(sku,request.url,{...(sku==='portrait'?{body:'{}'}:{})});check(response.status===402,'Provider is not requesting a payment');
   const terms=decodePaymentRequiredHeader(response.headers['payment-required']),a=pinExternal(terms,sku,request.url);
+  if(fundingEnabled()||o.conversion){
+   const st=await locked(()=>authenticate(b,token));
+   let plan;
+   try{plan=await fundingPlan(o,st,preferences)}
+   catch(e){
+    o.status='FUNDING_UNAVAILABLE';
+    o.error=/trustline/.test(e.message)?'An authorized Testnet USDC trustline is required.':'No verified route right now. Check balances, liquidity and trustline capacity.';
+    await locked(()=>persist(o));return externalView(o);
+   }
+   if(plan){
+    if(o.conversion?.settled){
+     o.status='FUNDED';o.error='Conversion confirmed. Check your available USDC before resuming. No service payment sent.';
+     await locked(()=>persist(o));return externalView(o);
+    }
+    check(fundingEnabled());
+    o.plan=plan;o.status='FUNDING_QUOTED';
+    await locked(async()=>{await authenticate(b,token);await persist(o)});
+    return preparedView(o);
+   }
+  }
   const latest=await rpc.getLatestLedger(),expiration=latest.sequence+Math.max(2,Math.floor(Math.min(a.maxTimeoutSeconds,180)/6));
   const tx=await S.contract.AssembledTransaction.build({...options,args:[S.nativeToScVal(b,{type:'address'}),S.nativeToScVal(a.payTo,{type:'address'}),S.nativeToScVal(a.amount,{type:'i128'})]});
   check(tx.needsNonInvokerSigningBy().length===1&&tx.needsNonInvokerSigningBy()[0]===b,'Unexpected payment signer');
@@ -55,9 +94,11 @@ export async function prepareExternal({b,token,sku,id=randomUUID(),input={}}){
   try{await tx.signAuthEntries({address:b,expiration,signAuthEntry:async pre=>{inspect(S,pre,b,a);encoded=pre;throw Error('Authorization captured for separate wallet approval');}})}catch(e){if(!encoded)throw e;}
   o.preparation={terms,encoded,assembled,expiration,request,expires:Date.now()+Math.min(90000,a.maxTimeoutSeconds*500)};o.status='AWAITING_PAYMENT';
   await locked(async()=>{await authenticate(b,token);await persist(o)});return preparedView(o);
- }catch{await locked(async()=>{o.status='FAILED';o.error='Could not prepare this provider. No payment was submitted.';await persist(o)});throw Error(o.error);}
+ }catch{await locked(async()=>{o.status=o.conversion?.settled?'FUNDED':'FAILED';
+   o.error='Provider preparation unavailable. No service payment was sent.';delete o.preparation;await persist(o)});
+   return externalView(o);}
 }
-function preparedView(o){return {...externalView(o),...(o.status==='AWAITING_PAYMENT'?{terms:o.preparation.terms,encoded:o.preparation.encoded,expires:o.preparation.expires}:{} )};}
+function preparedView(o){return {plan:o.status==='FUNDING_QUOTED'?o.plan:undefined,...externalView(o),...(o.status==='AWAITING_PAYMENT'?{terms:o.preparation.terms,encoded:o.preparation.encoded,expires:o.preparation.expires}:{} )};}
 export async function payExternal({b,token,id,signature}){
  const start=await locked(async()=>{
   const o=await owned(b,token,id);if(o.status!=='AWAITING_PAYMENT')return {existing:o};
@@ -109,7 +150,26 @@ async function reconcileExternalOrder(o){
 export async function externalOrders({b,token,id}){
  const orders=await locked(async()=>{await authenticate(b,token);if(id)return [await owned(b,token,id)];const ids=await readState(index(b))||[];return Promise.all(ids.slice(-100).reverse().map(id=>readState(path(id))));});
  const results=[];for(let o of orders.filter(Boolean)){
-  if(o.status==='AWAITING_PAYMENT'&&o.preparation?.expires<=Date.now()){o.status='EXPIRED';delete o.preparation;await locked(()=>persist(o));}
+  if(o.status==='FUNDING_SUBMITTED'){results.push(await reconcileFunding(fundingStore(b,token,o.id)));continue}
+  if(o.status==='PREPARING'&&Date.parse(o.updatedAt)<Date.now()-360000){
+    o=await locked(async()=>{
+      const current=await owned(b,token,o.id);
+      if(current.status==='PREPARING'&&current.updatedAt===o.updatedAt){
+        current.status=current.conversion?.settled?'FUNDED':'FAILED';
+        current.error='Preparation timed out before service payment.';await persist(current);
+      }
+      return current;
+    });
+  }
+  if(o.status==='AWAITING_PAYMENT'&&o.preparation?.expires<=Date.now()){
+    o=await locked(async()=>{
+     const current=await owned(b,token,o.id);
+     if(current.status==='AWAITING_PAYMENT'&&current.preparation?.expires<=Date.now()){
+      current.status=current.conversion?.settled?'FUNDED':'EXPIRED';delete current.preparation;await persist(current);
+     }
+     return current;
+    });
+  }
   if(o.hash&&o.preparation)try{o=await reconcileExternalOrder(o)}catch{}
   results.push(externalView(o));
  }return id?results[0]:results;

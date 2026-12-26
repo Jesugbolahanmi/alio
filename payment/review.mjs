@@ -2,7 +2,8 @@ import { raw } from '../smart/planner.mjs';
 
 // Browser and server use the same explicit transaction review. No Node imports.
 export function paymentCommitment(q) {
-  return JSON.stringify(['Alio/checkout/v'+q.version,q.id,q.buyer,q.merchant,q.settlement,q.amount,q.sequence,q.expires,q.fee,q.sponsor,q.genesis,q.legs]);
+  const prefix=q.funding?['Alio/self-funding/v2',q.funding]:['Alio/checkout/v'+q.version];
+  return JSON.stringify([...prefix,q.id,q.buyer,q.merchant,q.settlement,q.amount,q.sequence,q.expires,q.fee,q.sponsor,q.genesis,q.legs]);
 }
 export function reviewPayment(q,tx,memo) {
   const check=(v)=>{if(!v)throw Error('Payment transaction differs from approved quote')};
@@ -13,6 +14,14 @@ export function reviewPayment(q,tx,memo) {
   check(tx.timeBounds.minTime==='0'&&tx.timeBounds.maxTime===String(q.expires));
   check(tx.operations.length===q.legs.length&&q.legs.length>0&&q.legs.length<=10&&BigInt(tx.fee)===BigInt(q.fee)*BigInt(q.legs.length));
   check(q.legs.reduce((sum,l)=>sum+raw(l.out),0n)===raw(q.amount));
+  if(q.funding){
+    check(q.version===2&&q.buyer===q.merchant&&q.sponsor!==q.buyer);
+    check(q.settlement.type==='credit_alphanum4'&&q.settlement.code==='USDC'&&
+      q.settlement.issuer==='GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5');
+    check(q.funding.orderId&&/^[a-f0-9]{64}$/.test(q.funding.fingerprint));
+    check(raw(q.funding.initial)+raw(q.amount)===raw(q.funding.price));
+    check(tx.operations.every(op=>op.type==='pathPaymentStrictReceive'));
+  }else check(q.merchant!==q.buyer);
   const used=new Set();
   for(const [i,leg] of q.legs.entries()){
     check(!used.has(leg.id));used.add(leg.id);
