@@ -12,7 +12,7 @@ export async function merchantHTTP(req,res,origin){
     const m=authenticateMerchant(req.headers['x-alio-merchant'],req.headers.authorization?.replace(/^Bearer /,''));
     if(req.url==='/api/v1/events'&&req.method==='GET'){send(200,{events:await merchantEvents(m.id)});return true;}
     const replay=req.url.match(/^\/api\/v1\/events\/([a-f0-9-]{36})\/redeliver$/);
-    if(replay&&req.method==='POST'){await redeliverEvent(m.id,replay[1]);send(200,{deliveries:await dispatchOutbox({merchantId:m.id,limit:1})});return true;}
+    if(replay&&req.method==='POST'){await redeliverEvent(m.id,replay[1]);send(200,{deliveries:await dispatchOutbox({merchantId:m.id,eventId:replay[1],limit:1})});return true;}
     const match=req.url.match(/^\/api\/v1\/payment-intents(?:\/([a-f0-9-]{36}))?(?:\/(quote|submit|status|cancel|receipt|notify|fulfil))?$/);
     if(!match)return send(404,{error:'Unknown payment endpoint'}),true;
     const [,id,action]=match;

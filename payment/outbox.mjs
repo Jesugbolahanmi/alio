@@ -22,13 +22,13 @@ export async function sendEvent(urlString,event,secret){
  const timestamp=String(Math.floor(Date.now()/1000)),body=JSON.stringify(event),signature=createHmac('sha256',secret).update(timestamp+'.'+body).digest('hex');
  return new Promise((resolve,reject)=>{const req=request(url,{method:'POST',signal:AbortSignal.timeout(10000),lookup:(_h,o,cb)=>o.all?cb(null,addresses):cb(null,addresses[0].address,4),headers:{'Content-Type':'application/json','Content-Length':Buffer.byteLength(body),'X-Alio-Timestamp':timestamp,'X-Alio-Signature':signature,'X-Alio-Event':event.id}},res=>{resolve(res.statusCode);res.destroy()});req.on('error',reject);req.end(body)});
 }
-export async function dispatchOutbox({merchantId,paymentId,limit=5,transport=sendEvent,now=()=>Date.now()}={}){
+export async function dispatchOutbox({merchantId,paymentId,eventId,limit=5,transport=sendEvent,now=()=>Date.now()}={}){
  const results=[];
  for(let n=0;n<limit;n++){
   const claim=await locked(async()=>{
    const names=await stateNames('.alio-market/outbox/');
    for(const name of names){const row=await readState(name);
-    if(!row||['delivered','failed'].includes(row.status)||row.next>now()||row.leaseUntil>now()||(merchantId&&row.event.merchantId!==merchantId)||(paymentId&&row.event.paymentId!==paymentId))continue;
+    if(!row||['delivered','failed'].includes(row.status)||row.next>now()||row.leaseUntil>now()||(merchantId&&row.event.merchantId!==merchantId)||(paymentId&&row.event.paymentId!==paymentId)||(eventId&&row.event.id!==eventId))continue;
     if(row.attempts>=6){row.status='failed';await writeState(name,row);continue;}
     const merchant=JSON.parse(process.env.ALIO_MERCHANTS||'[]').find(m=>m.id===row.event.merchantId);
     if(!merchant?.webhookURL||!merchant.webhookSecret){row.status='configuration_required';row.next=now()+3600000;await writeState(name,row);continue;}
