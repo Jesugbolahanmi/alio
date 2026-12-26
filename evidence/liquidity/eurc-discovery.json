@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-25T22:17:07.446Z",
+  "source": "https://developers.circle.com/stablecoins/eurc-contract-addresses",
+  "asset": {
+    "code": "EURC",
+    "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+  },
+  "book": {
+    "bids": [],
+    "asks": [
+      {
+        "price_r": {
+          "n": 4563239,
+          "d": 5000000
+        },
+        "price": "0.9126478",
+        "amount": "1979.1814543"
+      },
+      {
+        "price_r": {
+          "n": 1,
+          "d": 1
+        },
+        "price": "1.0000000",
+        "amount": "20.0000000"
+      }
+    ],
+    "base": {
+      "asset_type": "credit_alphanum4",
+      "asset_code": "USDC",
+      "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "counter": {
+      "asset_type": "credit_alphanum4",
+      "asset_code": "EURC",
+      "asset_issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+    }
+  }
+}

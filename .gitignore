@@ -1,0 +1,16 @@
+.alio-*
+.env*
+!.env.example
+node_modules/
+.python/
+__pycache__/
+*.pyc
+*.part
+keys.json
+test-results/
+
+.vercel
+public/
+smart/build-version.json
+private/products/
+.env*

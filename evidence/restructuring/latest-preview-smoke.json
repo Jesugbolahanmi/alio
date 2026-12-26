@@ -1,0 +1,23 @@
+{
+  "origin": "https://alio-jewrutyf9-jesugbolahanmis-projects.vercel.app",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/checkout",
+      "status": 200
+    },
+    {
+      "path": "/store",
+      "status": 200
+    },
+    {
+      "path": "/developers",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "status": "pass"
+}

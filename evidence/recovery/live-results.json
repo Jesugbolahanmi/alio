@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-25T22:09:17.616Z",
+  "network": "testnet",
+  "tests": [
+    {
+      "name": "Independent merchant exact settlement",
+      "status": "pass",
+      "proof": {
+        "network": "testnet",
+        "paymentId": "46908c4e-a320-4e44-8b47-7eab190453c0",
+        "buyer": "GCHHAM3MUSTCGPTJEPKJD7HVTV3AAVOMDJ26D5TUBRNOWZIKBYILFSMN",
+        "merchant": "GA5GF6ISAPRZQR27U3RHP7DKQEHFQSWROO2HOXXQN2XYORPOYNQBRKNJ",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "spent": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "amount": "0.0300000",
+            "maximum": "0.0300000",
+            "delivered": "0.0300000"
+          }
+        ],
+        "hash": "3a021237c46bcf56c98ef03e2889f61dc2e0eb160fac8c2b1519aecfceb54eb5",
+        "innerHash": "bdd12c2423a988dafb2e2f924b8420898f8d8df6db5106fd3b743e80afcf9090",
+        "ledger": 6442584,
+        "at": "2026-12-25T22:09:39Z",
+        "fee": "200",
+        "feePayer": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+        "verified": true,
+        "settled": true
+      },
+      "merchantSource": "Separate automation-controlled merchant account; not a third-party business",
+      "webhook": "not configured; not claimed verified"
+    },
+    {
+      "name": "Duplicate submission and durable recovery",
+      "status": "pass",
+      "hash": "3a021237c46bcf56c98ef03e2889f61dc2e0eb160fac8c2b1519aecfceb54eb5",
+      "intent": "fd7df06b-ee61-4266-9157-3b0844639057"
+    },
+    {
+      "name": "Zero-XLM checkout and sponsored reserves",
+      "status": "pass",
+      "startingXLM": "0.0000000",
+      "finalXLM": "0.0000000",
+      "numSponsored": 4,
+      "feePayer": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+      "fee": "200"
+    },
+    {
+      "name": "Atomic failure after controlled liquidity withdrawal",
+      "status": "pass",
+      "hash": "c988b36df9209da037b49fad2dbb079bc5e0e49ed66755973594e3db596c0aa9",
+      "ledger": 6442587,
+      "merchantReceived": "0.0000000",
+      "customerAssetDebit": "0.0000000",
+      "fee": "300",
+      "feePayer": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+      "buyerSequenceBefore": "27670674696830977",
+      "buyerSequenceAfter": "27670674696830978",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c988b36df9209da037b49fad2dbb079bc5e0e49ed66755973594e3db596c0aa9",
+      "liquidity": "C: Alio-controlled INK offer deliberately withdrawn"
+    }
+  ],
+  "buyer": "GCHHAM3MUSTCGPTJEPKJD7HVTV3AAVOMDJ26D5TUBRNOWZIKBYILFSMN",
+  "merchant": "GA5GF6ISAPRZQR27U3RHP7DKQEHFQSWROO2HOXXQN2XYORPOYNQBRKNJ",
+  "sponsor": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI"
+}

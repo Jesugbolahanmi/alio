@@ -1,0 +1,159 @@
+{
+  "b": "GDRTA3C6BFZB4NF3HQ2OWGEMTDPS56MVZSZAZ4DGVA47GPVWJD4VY4Z5",
+  "pub": {
+    "s": "GCRDJSCFX67EECGABYPOEOOBEU77HYTMYF5GMN5JPPQKVLRXA63SYNII",
+    "i": "GALV4DWWAGVMBK5CO7LTYD7GR4W5XS4DSJW3VIMQCULJFETBWJYGBUOG",
+    "m": "GA2PFBTQC4GGKKPZVBA5NQZRU62PLSZIB4UJQCW3ATZYG572WQAOJONR",
+    "v": "GCKQ63ITRNDJ6UGATINUU7X3IFWCBAWBQEV3WMXXRHGCZFWOCYO6AZVK"
+  },
+  "services": [
+    {
+      "kind": "club",
+      "hash": "fa4b527ebf231aa760d1c799db796ef5f9c2c7d3e30734732d4fd81274b85a21",
+      "data": {
+        "title": "Alio book club • Ten conversations",
+        "agenda": [
+          "5 min — Everyone shares one line they marked.",
+          "15 min — Compare two passages using the question for your book.",
+          "10 min — Argue the opposite reading. End with a vote."
+        ],
+        "books": [
+          {
+            "title": "Pride and Prejudice",
+            "question": "Who gets a second look?",
+            "activity": "Look at Darcy’s first proposal and his letter. Which of Elizabeth’s judgments change, and which survive?",
+            "freeBook": "https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice"
+          },
+          {
+            "title": "Frankenstein",
+            "question": "Who owes care to whom?",
+            "activity": "Compare Victor’s account of the creation with the creature’s first memories. When does responsibility begin?",
+            "freeBook": "https://standardebooks.org/ebooks/mary-shelley/frankenstein"
+          },
+          {
+            "title": "The Picture of Dorian Gray",
+            "question": "What can a portrait hide?",
+            "activity": "Track the moments Dorian looks at the portrait. What changes when nobody else can see it?",
+            "freeBook": "https://standardebooks.org/ebooks/oscar-wilde/the-picture-of-dorian-gray"
+          },
+          {
+            "title": "The Adventures of Sherlock Holmes",
+            "question": "Which clue really matters?",
+            "activity": "Compare the first and last visits to the Cratchit home. Where does generosity turn into action?",
+            "freeBook": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-adventures-of-sherlock-holmes"
+          },
+          {
+            "title": "Dracula",
+            "question": "Can a diary save a life?",
+            "activity": "Choose a passage that uses an ordinary object as a clue. When does your interpretation of it change?",
+            "freeBook": "https://standardebooks.org/ebooks/bram-stoker/dracula"
+          },
+          {
+            "title": "Treasure Island",
+            "question": "Who deserves Jim’s trust?",
+            "activity": "Follow one promise from its first mention to its consequences. Who pays the price of keeping it?",
+            "freeBook": "https://standardebooks.org/ebooks/robert-louis-stevenson/treasure-island"
+          },
+          {
+            "title": "Jane Eyre",
+            "question": "What does freedom cost?",
+            "activity": "Read an early conversation twice. Which character hears something different the second time?",
+            "freeBook": "https://standardebooks.org/ebooks/charlotte-bronte/jane-eyre"
+          },
+          {
+            "title": "Emma",
+            "question": "How do good intentions go wrong?",
+            "activity": "Find a quiet act of courage. How does it change the power balance in the next scene?",
+            "freeBook": "https://standardebooks.org/ebooks/jane-austen/emma"
+          },
+          {
+            "title": "A Christmas Carol",
+            "question": "How much is a day worth?",
+            "activity": "Choose a minor character and retell the turning point through their eyes.",
+            "freeBook": "https://standardebooks.org/ebooks/charles-dickens/a-christmas-carol"
+          },
+          {
+            "title": "Moby Dick",
+            "question": "Who steers the ship?",
+            "activity": "Compare Ishmael’s opening invitation with the final image of the sea. What keeps him alive?",
+            "freeBook": "https://standardebooks.org/ebooks/herman-melville/moby-dick"
+          }
+        ]
+      },
+      "r": {
+        "hash": "fa4b527ebf231aa760d1c799db796ef5f9c2c7d3e30734732d4fd81274b85a21",
+        "successful": true,
+        "ledger": 6397180,
+        "created_at": "2026-12-23T07:05:58Z",
+        "fee_charged": "11645",
+        "envelope_xdr": "AAAAAgAAAACiNMhFv75CCMAOHuI5wSU/8+JswXpmN6l74KquNwe3LAAAQWAAYZzBAAAABQAAAAEAAAAAAAAAAAAAAABrK3PCAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABUEXNXsBymnaP1a0CUFhS308Cjc6DDlrFIgm6SEg7LwEAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAA4zBsXglyHjS7PDTrGIyY3y75lcyyDPBmqDnzPrZI+VwAAAASAAAAAAAAAACVD20Ti0afUMCaG0p++0FsIILBgSu7MveJzCyWzhYd4AAAAAoAAAAAAAAAAAAAAAAAAYagAAAAAQAAAAIAAAAAAAAAAOMwbF4Jch40uzw06xiMmN8u+ZXMsgzwZqg58z62SPlcGl8vnZSXomwAYZ0qAAAAEAAAAAEAAAABAAAAEQAAAAEAAAACAAAADwAAAApwdWJsaWNfa2V5AAAAAAANAAAAIOMwbF4Jch40uzw06xiMmN8u+ZXMsgzwZqg58z62SPlcAAAADwAAAAlzaWduYXR1cmUAAAAAAAANAAAAQDXw9PXyD1j+scaCOVWN3WBqCHYBkGK0xROsiFPy3Mvu4/RkiUtnxwK87yXlaiL5FyerhqZ4+zL0HtgbOf6XeQ8AAAAAAAAAAVBFzV7Acpp2j9WtAlBYUt9PAo3Ogw5axSIJukhIOy8BAAAACHRyYW5zZmVyAAAAAwAAABIAAAAAAAAAAOMwbF4Jch40uzw06xiMmN8u+ZXMsgzwZqg58z62SPlcAAAAEgAAAAAAAAAAlQ9tE4tGn1DAmhtKfvtBbCCCwYEruzL3icwsls4WHeAAAAAKAAAAAAAAAAAAAAAAAAGGoAAAAAAAAAABAAAAAAAAAAIAAAAAAAAAAOMwbF4Jch40uzw06xiMmN8u+ZXMsgzwZqg58z62SPlcAAAABgAAAAFQRc1ewHKado/VrQJQWFLfTwKNzoMOWsUiCbpISDsvAQAAABQAAAABAAAAAwAAAAEAAAAAlQ9tE4tGn1DAmhtKfvtBbCCCwYEruzL3icwsls4WHeAAAAABVVNEQwAAAABCPn0F8uyvv+wZKyFaPxvpau242OcCVKvjQT4CB95WsgAAAAEAAAAA4zBsXglyHjS7PDTrGIyY3y75lcyyDPBmqDnzPrZI+VwAAAABVVNEQwAAAABCPn0F8uyvv+wZKyFaPxvpau242OcCVKvjQT4CB95WsgAAAAYAAAAAAAAAAOMwbF4Jch40uzw06xiMmN8u+ZXMsgzwZqg58z62SPlcAAAAFRpfL52Ul6JsAAAAAAAQg4gAAAHQAAABYAAAAAAAAED8AAAAATcHtywAAABA/owpM/4+uTcguDy4jk65IdwqZJFtNFhXEzoDJok1Kyf8PFr5TD7R9xmiSwZ/4kKf3FgcGmi7OBcogIx4/MIGCA==",
+        "operation_count": 1,
+        "result_xdr": "AAAAAAAALX0AAAAAAAAAAQAAAAAAAAAYAAAAALMFT9RE5aZ2J1N+pKV6ubmZWgqjyRdhbehJQIIQWliQAAAAAA=="
+      },
+      "terms": {
+        "x402Version": 2,
+        "resource": {
+          "url": "http://127.0.0.1:4319/x402/club",
+          "description": "Book club kit for ten classics",
+          "mimeType": "application/json"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+            "amount": "100000",
+            "payTo": "GCKQ63ITRNDJ6UGATINUU7X3IFWCBAWBQEV3WMXXRHGCZFWOCYO6AZVK",
+            "maxTimeoutSeconds": 240,
+            "extra": {
+              "areFeesSponsored": true
+            }
+          }
+        ]
+      },
+      "encoded": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyGl8vnZSXomwAYZ0qAAAAAAAAAADjMGxeCXIeNLs8NOsYjJjfLvmVzLIM8GaoOfM+tkj5XAAAAAAAAAABUEXNXsBymnaP1a0CUFhS308Cjc6DDlrFIgm6SEg7LwEAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAA4zBsXglyHjS7PDTrGIyY3y75lcyyDPBmqDnzPrZI+VwAAAASAAAAAAAAAACVD20Ti0afUMCaG0p++0FsIILBgSu7MveJzCyWzhYd4AAAAAoAAAAAAAAAAAAAAAAAAYagAAAAAA=="
+    },
+    {
+      "kind": "remote",
+      "hash": "fbf848aaf487934d87309d6865a64cc8b80a8bece2102ff0d8570b98ba02379f",
+      "data": {
+        "message": "Payment verified on Stellar Testnet!",
+        "network": "stellar:testnet",
+        "timestamp": "2026-12-23T07:06:16.151Z"
+      },
+      "r": {
+        "hash": "fbf848aaf487934d87309d6865a64cc8b80a8bece2102ff0d8570b98ba02379f",
+        "successful": true,
+        "ledger": 6397184,
+        "created_at": "2026-12-23T07:06:18Z",
+        "fee_charged": "11745",
+        "envelope_xdr": "AAAABQAAAAA9M6qY1dOXBiVhIMYQA5CgsWdQZCwLMYO4Zk/IEVAvUwAAAAAAAEHHAAAAAgAAAAAOTcvpbh2yv3+sgbU+Q+HC9GyXBbJlzo0lo6pl2ZCyewAAQWAAAVWUAAAEJQAAAAEAAAAAAAAAAAAAAABrK3MkAAAAAAAAAAEAAAAAAAAAGAAAAAAAAAABUEXNXsBymnaP1a0CUFhS308Cjc6DDlrFIgm6SEg7LwEAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAA4zBsXglyHjS7PDTrGIyY3y75lcyyDPBmqDnzPrZI+VwAAAASAAAAAAAAAADrq4lpKebo2GHUF8u/L3Gg1r6uHfaj5bBwb+Kcj99eEgAAAAoAAAAAAAAAAAAAAAAAB6EgAAAAAQAAAAIAAAAAAAAAAOMwbF4Jch40uzw06xiMmN8u+ZXMsgzwZqg58z62SPlcW1dclKASdagAYZ05AAAAEAAAAAEAAAABAAAAEQAAAAEAAAACAAAADwAAAApwdWJsaWNfa2V5AAAAAAANAAAAIOMwbF4Jch40uzw06xiMmN8u+ZXMsgzwZqg58z62SPlcAAAADwAAAAlzaWduYXR1cmUAAAAAAAANAAAAQLnSiCrJwi49MS0UWKyGWa24xzX87Dg1StGyrwZ5+zoxkugx8CxiZdnDNWrOyzcs+p0pUSUhdTg/AlHMX2yrqAAAAAAAAAAAAVBFzV7Acpp2j9WtAlBYUt9PAo3Ogw5axSIJukhIOy8BAAAACHRyYW5zZmVyAAAAAwAAABIAAAAAAAAAAOMwbF4Jch40uzw06xiMmN8u+ZXMsgzwZqg58z62SPlcAAAAEgAAAAAAAAAA66uJaSnm6Nhh1BfLvy9xoNa+rh32o+WwcG/inI/fXhIAAAAKAAAAAAAAAAAAAAAAAAehIAAAAAAAAAABAAAAAAAAAAIAAAAAAAAAAOMwbF4Jch40uzw06xiMmN8u+ZXMsgzwZqg58z62SPlcAAAABgAAAAFQRc1ewHKado/VrQJQWFLfTwKNzoMOWsUiCbpISDsvAQAAABQAAAABAAAAAwAAAAEAAAAA4zBsXglyHjS7PDTrGIyY3y75lcyyDPBmqDnzPrZI+VwAAAABVVNEQwAAAABCPn0F8uyvv+wZKyFaPxvpau242OcCVKvjQT4CB95WsgAAAAEAAAAA66uJaSnm6Nhh1BfLvy9xoNa+rh32o+WwcG/inI/fXhIAAAABVVNEQwAAAABCPn0F8uyvv+wZKyFaPxvpau242OcCVKvjQT4CB95WsgAAAAYAAAAAAAAAAOMwbF4Jch40uzw06xiMmN8u+ZXMsgzwZqg58z62SPlcAAAAFVtXXJSgEnWoAAAAAAAQgQwAAAHQAAABYAAAAAAAAED8AAAAAdmQsnsAAABAAh3xTh9tkd2KDuCJzxKFpJCgG3zs+BUABPZok0T/Aver4eg1ttzVRqM7EHV44SMVuaDK/y/POT5X5OiHQGcsBgAAAAAAAAABEVAvUwAAAEDUUBqnzX1T8I/Ba7o6y3NVgYIltCJ92LZx9vbUzKm4CYvd4Y3gW6QnpqDVVY5LdV8F+LLrPdvD+/z5w8tT82UF",
+        "operation_count": 1,
+        "result_xdr": "AAAAAAAALeEAAAABoFLdk2FYn7nt7Z5h3JtGdc4MRYYGNLmBvO61asId2gQAAAAAAAAAAAAAAAAAAAABAAAAAAAAABgAAAAAWuR2LcI0Xir2asOd3aPT+hciXCN2KYksX3+ZnCWA2iMAAAAAAAAAAA=="
+      },
+      "terms": {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {
+          "url": "https://wallet.402.md/api/test/stellar",
+          "description": "x402 test endpoint — Stellar Testnet",
+          "mimeType": ""
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "amount": "500000",
+            "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+            "payTo": "GDV2XCLJFHTORWDB2QL4XPZPOGQNNPVODX3KHZNQOBX6FHEP35PBE3GS",
+            "maxTimeoutSeconds": 300,
+            "extra": {
+              "areFeesSponsored": true
+            }
+          }
+        ]
+      },
+      "encoded": "AAAACs7gMC1ZhE0yvcqRXIID3USzP7t+3BkFHqN6vt8o7NRyW1dclKASdagAYZ05AAAAAAAAAADjMGxeCXIeNLs8NOsYjJjfLvmVzLIM8GaoOfM+tkj5XAAAAAAAAAABUEXNXsBymnaP1a0CUFhS308Cjc6DDlrFIgm6SEg7LwEAAAAIdHJhbnNmZXIAAAADAAAAEgAAAAAAAAAA4zBsXglyHjS7PDTrGIyY3y75lcyyDPBmqDnzPrZI+VwAAAASAAAAAAAAAADrq4lpKebo2GHUF8u/L3Gg1r6uHfaj5bBwb+Kcj99eEgAAAAoAAAAAAAAAAAAAAAAAB6EgAAAAAA=="
+    }
+  ]
+}

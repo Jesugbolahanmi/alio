@@ -1,0 +1,1639 @@
+{
+  "at": "2026-12-25T22:00:48.728Z",
+  "network": "testnet",
+  "version": "c4c2f7441ba6e5f58d27fff3399199f6846880e0",
+  "workingTree": "Payment engine implementation under test",
+  "tests": [
+    {
+      "name": "direct USDC",
+      "status": "pass",
+      "buyer": "GC3ZJ2O5GDLKANGLG2TMRNNUPCE32RWH6M7BYLDSNGO2JZGRHRCFDKDE",
+      "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+      "sponsor": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+      "quote": {
+        "version": 1,
+        "id": "cf3163cf-0ff1-42ba-9858-17223401c568",
+        "network": "testnet",
+        "buyer": "GC3ZJ2O5GDLKANGLG2TMRNNUPCE32RWH6M7BYLDSNGO2JZGRHRCFDKDE",
+        "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "sponsor": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+        "sequence": "27670245200101376",
+        "createdAt": "2026-12-25T22:01:07.637Z",
+        "expires": 1798236157,
+        "ledger": 6442481,
+        "genesis": "42dcf8f5a9c29c438fb21dedb918b3a9934fec200cbda3232334e5853fc449b1",
+        "fee": "100",
+        "preferences": {
+          "excluded": [
+            "native",
+            "credit_alphanum4:INK:GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+          ]
+        },
+        "slippageBps": 0,
+        "legs": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "id": "credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+            "code": "USDC",
+            "expected": "0.0300000",
+            "max": "0.0300000",
+            "out": "0.0300000",
+            "path": []
+          }
+        ],
+        "assets": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "INK",
+              "issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+            },
+            "balance": "0.5000000",
+            "spendable": "0.5000000",
+            "sellingLiabilities": "0.0000000",
+            "buyingLiabilities": "0.0000000",
+            "receivingCapacity": "99.5000000",
+            "reserve": null,
+            "authorized": true,
+            "trustline": "present",
+            "eligible": true,
+            "reason": null,
+            "id": "credit_alphanum4:INK:GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+          },
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "balance": "0.5000000",
+            "spendable": "0.5000000",
+            "sellingLiabilities": "0.0000000",
+            "buyingLiabilities": "0.0000000",
+            "receivingCapacity": "99.5000000",
+            "reserve": null,
+            "authorized": true,
+            "trustline": "present",
+            "eligible": true,
+            "reason": null,
+            "id": "credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+          },
+          {
+            "asset": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "balance": "5.0000000",
+            "spendable": "3.0000000",
+            "sellingLiabilities": "0.0000000",
+            "buyingLiabilities": "0.0000000",
+            "receivingCapacity": null,
+            "reserve": "2.0000000",
+            "authorized": true,
+            "trustline": "not required",
+            "eligible": true,
+            "reason": null,
+            "id": "native"
+          }
+        ],
+        "books": {
+          "credit_alphanum4:INK:GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL": [
+            {
+              "amount": "5.0000000",
+              "n": 1,
+              "d": 1
+            }
+          ],
+          "native": [
+            {
+              "amount": "24.9999999",
+              "n": 40000,
+              "d": 5589
+            },
+            {
+              "amount": "24.9999999",
+              "n": 250000,
+              "d": 34883
+            },
+            {
+              "amount": "24.9999999",
+              "n": 250000,
+              "d": 34877
+            },
+            {
+              "amount": "24.9999999",
+              "n": 200000,
+              "d": 27893
+            },
+            {
+              "amount": "21.5057586",
+              "n": 10000,
+              "d": 1393
+            },
+            {
+              "amount": "3.8023056",
+              "n": 500000,
+              "d": 69403
+            },
+            {
+              "amount": "11.6828939",
+              "n": 125000,
+              "d": 17329
+            },
+            {
+              "amount": "21.1976942",
+              "n": 250000,
+              "d": 34507
+            },
+            {
+              "amount": "3.3343805",
+              "n": 1000000,
+              "d": 137347
+            },
+            {
+              "amount": "2.0737369",
+              "n": 200000,
+              "d": 27449
+            },
+            {
+              "amount": "15.0000000",
+              "n": 500000,
+              "d": 64117
+            },
+            {
+              "amount": "20.0000000",
+              "n": 125000,
+              "d": 15673
+            },
+            {
+              "amount": "25.0000000",
+              "n": 200000,
+              "d": 24507
+            },
+            {
+              "amount": "25.0000000",
+              "n": 200000,
+              "d": 23937
+            },
+            {
+              "amount": "25.0000000",
+              "n": 250000,
+              "d": 29209
+            },
+            {
+              "amount": "25.0000000",
+              "n": 500000,
+              "d": 56993
+            },
+            {
+              "amount": "25.0000000",
+              "n": 1000000,
+              "d": 111749
+            },
+            {
+              "amount": "25.0000000",
+              "n": 1000000,
+              "d": 108883
+            },
+            {
+              "amount": "33421.0252142",
+              "n": 250,
+              "d": 27
+            },
+            {
+              "amount": "5.3973000",
+              "n": 500000,
+              "d": 53973
+            },
+            {
+              "amount": "5.0000000",
+              "n": 250000,
+              "d": 26649
+            },
+            {
+              "amount": "230.0000000",
+              "n": 10,
+              "d": 1
+            },
+            {
+              "amount": "3.9688400",
+              "n": 1000000,
+              "d": 99221
+            },
+            {
+              "amount": "54.9375630",
+              "n": 21,
+              "d": 2
+            },
+            {
+              "amount": "3.7460920",
+              "n": 10000000,
+              "d": 936523
+            },
+            {
+              "amount": "21.6000000",
+              "n": 11,
+              "d": 1
+            },
+            {
+              "amount": "3.5324440",
+              "n": 10000000,
+              "d": 883111
+            },
+            {
+              "amount": "3.3282960",
+              "n": 5000000,
+              "d": 416037
+            },
+            {
+              "amount": "3.1341200",
+              "n": 1000000,
+              "d": 78353
+            },
+            {
+              "amount": "2.9504520",
+              "n": 10000000,
+              "d": 737613
+            },
+            {
+              "amount": "2.7779320",
+              "n": 10000000,
+              "d": 694483
+            },
+            {
+              "amount": "10.0000000",
+              "n": 20,
+              "d": 1
+            },
+            {
+              "amount": "1.0100000",
+              "n": 1000,
+              "d": 1
+            },
+            {
+              "amount": "0.0025000",
+              "n": 40000,
+              "d": 1
+            }
+          ]
+        },
+        "strategy": "Settlement asset first; explicit asset order, then deterministic asset identity. Direct books only for splits.",
+        "liquidityDisclosure": "Live public SDEX order books. INK liquidity, when selected, is Alio-provisioned. Counterparty independence is not inferred from a quote.",
+        "hash": "f5ebba12fb00cf4aac716a80666d1195b0501396ccad92121fd3118c141d1065",
+        "outer": "edbb3dfa5811c006b4d414c9e72c3111c4ac785f08138deaa4482f204aaeb3af"
+      },
+      "proof": {
+        "network": "testnet",
+        "paymentId": "cf3163cf-0ff1-42ba-9858-17223401c568",
+        "buyer": "GC3ZJ2O5GDLKANGLG2TMRNNUPCE32RWH6M7BYLDSNGO2JZGRHRCFDKDE",
+        "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "spent": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "amount": "0.0300000",
+            "maximum": "0.0300000",
+            "delivered": "0.0300000"
+          }
+        ],
+        "hash": "edbb3dfa5811c006b4d414c9e72c3111c4ac785f08138deaa4482f204aaeb3af",
+        "innerHash": "f5ebba12fb00cf4aac716a80666d1195b0501396ccad92121fd3118c141d1065",
+        "ledger": 6442482,
+        "at": "2026-12-25T22:01:09Z",
+        "fee": "200",
+        "feePayer": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+        "verified": true,
+        "settled": true
+      },
+      "startingBalances": [
+        {
+          "balance": "0.5000000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442481,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "INK",
+          "asset_issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+        },
+        {
+          "balance": "0.5000000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442481,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        {
+          "balance": "5.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "asset_type": "native"
+        }
+      ],
+      "finalBalances": [
+        {
+          "balance": "0.5000000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442481,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "INK",
+          "asset_issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+        },
+        {
+          "balance": "0.4700000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442482,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        {
+          "balance": "5.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "asset_type": "native"
+        }
+      ],
+      "merchantReceived": "0.0300000",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/edbb3dfa5811c006b4d414c9e72c3111c4ac785f08138deaa4482f204aaeb3af",
+      "liquidity": "USDC independently issued; public SDEX liquidity, counterparty independence not established"
+    },
+    {
+      "name": "native XLM conversion",
+      "status": "pass",
+      "buyer": "GC3ZJ2O5GDLKANGLG2TMRNNUPCE32RWH6M7BYLDSNGO2JZGRHRCFDKDE",
+      "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+      "sponsor": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+      "quote": {
+        "version": 1,
+        "id": "188343c4-3e70-4f10-8e21-a16e73973fc0",
+        "network": "testnet",
+        "buyer": "GC3ZJ2O5GDLKANGLG2TMRNNUPCE32RWH6M7BYLDSNGO2JZGRHRCFDKDE",
+        "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "sponsor": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+        "sequence": "27670245200101377",
+        "createdAt": "2026-12-25T22:01:13.707Z",
+        "expires": 1798236163,
+        "ledger": 6442482,
+        "genesis": "ba3e5c46738efd024c2d32526946a8e9827c0734bd9ebdc05b4a8aef7200ed14",
+        "fee": "100",
+        "preferences": {
+          "excluded": [
+            "credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+            "credit_alphanum4:INK:GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+          ]
+        },
+        "slippageBps": 0,
+        "legs": [
+          {
+            "asset": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "id": "native",
+            "code": "XLM",
+            "expected": "0.2147075",
+            "max": "0.2147075",
+            "out": "0.0300000",
+            "path": [],
+            "liquidity": "SDEX direct book"
+          }
+        ],
+        "assets": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "INK",
+              "issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+            },
+            "balance": "0.5000000",
+            "spendable": "0.5000000",
+            "sellingLiabilities": "0.0000000",
+            "buyingLiabilities": "0.0000000",
+            "receivingCapacity": "99.5000000",
+            "reserve": null,
+            "authorized": true,
+            "trustline": "present",
+            "eligible": true,
+            "reason": null,
+            "id": "credit_alphanum4:INK:GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+          },
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "balance": "0.4700000",
+            "spendable": "0.4700000",
+            "sellingLiabilities": "0.0000000",
+            "buyingLiabilities": "0.0000000",
+            "receivingCapacity": "99.5300000",
+            "reserve": null,
+            "authorized": true,
+            "trustline": "present",
+            "eligible": true,
+            "reason": null,
+            "id": "credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+          },
+          {
+            "asset": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "balance": "5.0000000",
+            "spendable": "3.0000000",
+            "sellingLiabilities": "0.0000000",
+            "buyingLiabilities": "0.0000000",
+            "receivingCapacity": null,
+            "reserve": "2.0000000",
+            "authorized": true,
+            "trustline": "not required",
+            "eligible": true,
+            "reason": null,
+            "id": "native"
+          }
+        ],
+        "books": {
+          "credit_alphanum4:INK:GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL": [
+            {
+              "amount": "5.0000000",
+              "n": 1,
+              "d": 1
+            }
+          ],
+          "native": [
+            {
+              "amount": "24.9999999",
+              "n": 40000,
+              "d": 5589
+            },
+            {
+              "amount": "24.9999999",
+              "n": 250000,
+              "d": 34883
+            },
+            {
+              "amount": "24.9999999",
+              "n": 250000,
+              "d": 34877
+            },
+            {
+              "amount": "24.9999999",
+              "n": 200000,
+              "d": 27893
+            },
+            {
+              "amount": "21.5057586",
+              "n": 10000,
+              "d": 1393
+            },
+            {
+              "amount": "3.8023056",
+              "n": 500000,
+              "d": 69403
+            },
+            {
+              "amount": "11.6828939",
+              "n": 125000,
+              "d": 17329
+            },
+            {
+              "amount": "21.1976942",
+              "n": 250000,
+              "d": 34507
+            },
+            {
+              "amount": "3.3343805",
+              "n": 1000000,
+              "d": 137347
+            },
+            {
+              "amount": "2.0737369",
+              "n": 200000,
+              "d": 27449
+            },
+            {
+              "amount": "15.0000000",
+              "n": 500000,
+              "d": 64117
+            },
+            {
+              "amount": "20.0000000",
+              "n": 125000,
+              "d": 15673
+            },
+            {
+              "amount": "25.0000000",
+              "n": 200000,
+              "d": 24507
+            },
+            {
+              "amount": "25.0000000",
+              "n": 200000,
+              "d": 23937
+            },
+            {
+              "amount": "25.0000000",
+              "n": 250000,
+              "d": 29209
+            },
+            {
+              "amount": "25.0000000",
+              "n": 500000,
+              "d": 56993
+            },
+            {
+              "amount": "25.0000000",
+              "n": 1000000,
+              "d": 111749
+            },
+            {
+              "amount": "25.0000000",
+              "n": 1000000,
+              "d": 108883
+            },
+            {
+              "amount": "33421.0252142",
+              "n": 250,
+              "d": 27
+            },
+            {
+              "amount": "5.3973000",
+              "n": 500000,
+              "d": 53973
+            },
+            {
+              "amount": "5.0000000",
+              "n": 250000,
+              "d": 26649
+            },
+            {
+              "amount": "230.0000000",
+              "n": 10,
+              "d": 1
+            },
+            {
+              "amount": "3.9688400",
+              "n": 1000000,
+              "d": 99221
+            },
+            {
+              "amount": "54.9375630",
+              "n": 21,
+              "d": 2
+            },
+            {
+              "amount": "3.7460920",
+              "n": 10000000,
+              "d": 936523
+            },
+            {
+              "amount": "21.6000000",
+              "n": 11,
+              "d": 1
+            },
+            {
+              "amount": "3.5324440",
+              "n": 10000000,
+              "d": 883111
+            },
+            {
+              "amount": "3.3282960",
+              "n": 5000000,
+              "d": 416037
+            },
+            {
+              "amount": "3.1341200",
+              "n": 1000000,
+              "d": 78353
+            },
+            {
+              "amount": "2.9504520",
+              "n": 10000000,
+              "d": 737613
+            },
+            {
+              "amount": "2.7779320",
+              "n": 10000000,
+              "d": 694483
+            },
+            {
+              "amount": "10.0000000",
+              "n": 20,
+              "d": 1
+            },
+            {
+              "amount": "1.0100000",
+              "n": 1000,
+              "d": 1
+            },
+            {
+              "amount": "0.0025000",
+              "n": 40000,
+              "d": 1
+            }
+          ]
+        },
+        "strategy": "Settlement asset first; explicit asset order, then deterministic asset identity. Direct books only for splits.",
+        "liquidityDisclosure": "Live public SDEX order books. INK liquidity, when selected, is Alio-provisioned. Counterparty independence is not inferred from a quote.",
+        "hash": "d4819b82f5e173b05b38e75fe1e5ee81efef25eb0428d46ef69e7493da9b3308",
+        "outer": "29d5e0809b2b86b1fc18017291bcba743c5f0ebcbea64bb528998983c0542863"
+      },
+      "proof": {
+        "network": "testnet",
+        "paymentId": "188343c4-3e70-4f10-8e21-a16e73973fc0",
+        "buyer": "GC3ZJ2O5GDLKANGLG2TMRNNUPCE32RWH6M7BYLDSNGO2JZGRHRCFDKDE",
+        "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "spent": [
+          {
+            "asset": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "amount": "0.0172836",
+            "maximum": "0.2147075",
+            "delivered": "0.0300000"
+          }
+        ],
+        "hash": "29d5e0809b2b86b1fc18017291bcba743c5f0ebcbea64bb528998983c0542863",
+        "innerHash": "d4819b82f5e173b05b38e75fe1e5ee81efef25eb0428d46ef69e7493da9b3308",
+        "ledger": 6442484,
+        "at": "2026-12-25T22:01:19Z",
+        "fee": "200",
+        "feePayer": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+        "verified": true,
+        "settled": true
+      },
+      "startingBalances": [
+        {
+          "balance": "0.5000000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442481,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "INK",
+          "asset_issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+        },
+        {
+          "balance": "0.4700000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442482,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        {
+          "balance": "5.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "asset_type": "native"
+        }
+      ],
+      "finalBalances": [
+        {
+          "balance": "0.5000000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442481,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "INK",
+          "asset_issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+        },
+        {
+          "balance": "0.4700000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442482,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        {
+          "balance": "4.9827164",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "asset_type": "native"
+        }
+      ],
+      "merchantReceived": "0.0300000",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/29d5e0809b2b86b1fc18017291bcba743c5f0ebcbea64bb528998983c0542863",
+      "liquidity": "USDC independently issued; public SDEX liquidity, counterparty independence not established"
+    },
+    {
+      "name": "two assets atomically",
+      "status": "pass",
+      "buyer": "GC3ZJ2O5GDLKANGLG2TMRNNUPCE32RWH6M7BYLDSNGO2JZGRHRCFDKDE",
+      "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+      "sponsor": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+      "quote": {
+        "version": 1,
+        "id": "faba6176-9fdc-42f0-82ed-d8f154cdd7fd",
+        "network": "testnet",
+        "buyer": "GC3ZJ2O5GDLKANGLG2TMRNNUPCE32RWH6M7BYLDSNGO2JZGRHRCFDKDE",
+        "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "sponsor": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+        "sequence": "27670245200101378",
+        "createdAt": "2026-12-25T22:01:23.854Z",
+        "expires": 1798236173,
+        "ledger": 6442484,
+        "genesis": "6a504d85160e38ab4e1a8304f65a20cc1cbbf21e3b823b1e2fcdbc876d6c13ea",
+        "fee": "100",
+        "preferences": {
+          "excluded": [
+            "native"
+          ],
+          "limits": {
+            "credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5": "0.01"
+          }
+        },
+        "slippageBps": 0,
+        "legs": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "id": "credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+            "code": "USDC",
+            "expected": "0.0100000",
+            "max": "0.0100000",
+            "out": "0.0100000",
+            "path": []
+          },
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "INK",
+              "issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+            },
+            "id": "credit_alphanum4:INK:GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL",
+            "code": "INK",
+            "expected": "0.0200000",
+            "max": "0.0200000",
+            "out": "0.0200000",
+            "path": [],
+            "liquidity": "SDEX direct book"
+          }
+        ],
+        "assets": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "INK",
+              "issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+            },
+            "balance": "0.5000000",
+            "spendable": "0.5000000",
+            "sellingLiabilities": "0.0000000",
+            "buyingLiabilities": "0.0000000",
+            "receivingCapacity": "99.5000000",
+            "reserve": null,
+            "authorized": true,
+            "trustline": "present",
+            "eligible": true,
+            "reason": null,
+            "id": "credit_alphanum4:INK:GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+          },
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "balance": "0.4700000",
+            "spendable": "0.4700000",
+            "sellingLiabilities": "0.0000000",
+            "buyingLiabilities": "0.0000000",
+            "receivingCapacity": "99.5300000",
+            "reserve": null,
+            "authorized": true,
+            "trustline": "present",
+            "eligible": true,
+            "reason": null,
+            "id": "credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+          },
+          {
+            "asset": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "balance": "4.9827164",
+            "spendable": "2.9827164",
+            "sellingLiabilities": "0.0000000",
+            "buyingLiabilities": "0.0000000",
+            "receivingCapacity": null,
+            "reserve": "2.0000000",
+            "authorized": true,
+            "trustline": "not required",
+            "eligible": true,
+            "reason": null,
+            "id": "native"
+          }
+        ],
+        "books": {
+          "credit_alphanum4:INK:GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL": [
+            {
+              "amount": "5.0000000",
+              "n": 1,
+              "d": 1
+            }
+          ],
+          "native": [
+            {
+              "amount": "24.9999999",
+              "n": 40000,
+              "d": 5589
+            },
+            {
+              "amount": "24.9999999",
+              "n": 250000,
+              "d": 34883
+            },
+            {
+              "amount": "24.9999999",
+              "n": 250000,
+              "d": 34877
+            },
+            {
+              "amount": "24.9999999",
+              "n": 200000,
+              "d": 27893
+            },
+            {
+              "amount": "21.5057586",
+              "n": 10000,
+              "d": 1393
+            },
+            {
+              "amount": "3.8023056",
+              "n": 500000,
+              "d": 69403
+            },
+            {
+              "amount": "11.6828939",
+              "n": 125000,
+              "d": 17329
+            },
+            {
+              "amount": "21.1976942",
+              "n": 250000,
+              "d": 34507
+            },
+            {
+              "amount": "3.3343805",
+              "n": 1000000,
+              "d": 137347
+            },
+            {
+              "amount": "2.0737369",
+              "n": 200000,
+              "d": 27449
+            },
+            {
+              "amount": "15.0000000",
+              "n": 500000,
+              "d": 64117
+            },
+            {
+              "amount": "20.0000000",
+              "n": 125000,
+              "d": 15673
+            },
+            {
+              "amount": "25.0000000",
+              "n": 200000,
+              "d": 24507
+            },
+            {
+              "amount": "25.0000000",
+              "n": 200000,
+              "d": 23937
+            },
+            {
+              "amount": "25.0000000",
+              "n": 250000,
+              "d": 29209
+            },
+            {
+              "amount": "25.0000000",
+              "n": 500000,
+              "d": 56993
+            },
+            {
+              "amount": "25.0000000",
+              "n": 1000000,
+              "d": 111749
+            },
+            {
+              "amount": "25.0000000",
+              "n": 1000000,
+              "d": 108883
+            },
+            {
+              "amount": "33421.0252142",
+              "n": 250,
+              "d": 27
+            },
+            {
+              "amount": "5.3973000",
+              "n": 500000,
+              "d": 53973
+            },
+            {
+              "amount": "5.0000000",
+              "n": 250000,
+              "d": 26649
+            },
+            {
+              "amount": "230.0000000",
+              "n": 10,
+              "d": 1
+            },
+            {
+              "amount": "3.9688400",
+              "n": 1000000,
+              "d": 99221
+            },
+            {
+              "amount": "54.9375630",
+              "n": 21,
+              "d": 2
+            },
+            {
+              "amount": "3.7460920",
+              "n": 10000000,
+              "d": 936523
+            },
+            {
+              "amount": "21.6000000",
+              "n": 11,
+              "d": 1
+            },
+            {
+              "amount": "3.5324440",
+              "n": 10000000,
+              "d": 883111
+            },
+            {
+              "amount": "3.3282960",
+              "n": 5000000,
+              "d": 416037
+            },
+            {
+              "amount": "3.1341200",
+              "n": 1000000,
+              "d": 78353
+            },
+            {
+              "amount": "2.9504520",
+              "n": 10000000,
+              "d": 737613
+            },
+            {
+              "amount": "2.7779320",
+              "n": 10000000,
+              "d": 694483
+            },
+            {
+              "amount": "10.0000000",
+              "n": 20,
+              "d": 1
+            },
+            {
+              "amount": "1.0100000",
+              "n": 1000,
+              "d": 1
+            },
+            {
+              "amount": "0.0025000",
+              "n": 40000,
+              "d": 1
+            }
+          ]
+        },
+        "strategy": "Settlement asset first; explicit asset order, then deterministic asset identity. Direct books only for splits.",
+        "liquidityDisclosure": "Live public SDEX order books. INK liquidity, when selected, is Alio-provisioned. Counterparty independence is not inferred from a quote.",
+        "hash": "9e371861c397010623f0257a45585a13e4ba3ecc380e92dcce1f7aface97273e",
+        "outer": "7dfb8583ec1c15e5c974d0c0bbb032496e3027b532716834537b5e7f0de8212f"
+      },
+      "proof": {
+        "network": "testnet",
+        "paymentId": "faba6176-9fdc-42f0-82ed-d8f154cdd7fd",
+        "buyer": "GC3ZJ2O5GDLKANGLG2TMRNNUPCE32RWH6M7BYLDSNGO2JZGRHRCFDKDE",
+        "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "spent": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "amount": "0.0100000",
+            "maximum": "0.0100000",
+            "delivered": "0.0100000"
+          },
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "INK",
+              "issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+            },
+            "amount": "0.0200000",
+            "maximum": "0.0200000",
+            "delivered": "0.0200000"
+          }
+        ],
+        "hash": "7dfb8583ec1c15e5c974d0c0bbb032496e3027b532716834537b5e7f0de8212f",
+        "innerHash": "9e371861c397010623f0257a45585a13e4ba3ecc380e92dcce1f7aface97273e",
+        "ledger": 6442486,
+        "at": "2026-12-25T22:01:29Z",
+        "fee": "300",
+        "feePayer": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+        "verified": true,
+        "settled": true
+      },
+      "startingBalances": [
+        {
+          "balance": "0.5000000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442481,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "INK",
+          "asset_issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+        },
+        {
+          "balance": "0.4700000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442482,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        {
+          "balance": "4.9827164",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "asset_type": "native"
+        }
+      ],
+      "finalBalances": [
+        {
+          "balance": "0.4800000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442486,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "INK",
+          "asset_issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+        },
+        {
+          "balance": "0.4600000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442486,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        {
+          "balance": "4.9827164",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "asset_type": "native"
+        }
+      ],
+      "merchantReceived": "0.0300000",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7dfb8583ec1c15e5c974d0c0bbb032496e3027b532716834537b5e7f0de8212f",
+      "liquidity": "C: Alio demo INK, controlled liquidity; USDC independently issued"
+    },
+    {
+      "name": "three assets atomically",
+      "status": "pass",
+      "buyer": "GC3ZJ2O5GDLKANGLG2TMRNNUPCE32RWH6M7BYLDSNGO2JZGRHRCFDKDE",
+      "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+      "sponsor": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+      "quote": {
+        "version": 1,
+        "id": "42ad2207-2e28-4147-9283-928e5adc5c85",
+        "network": "testnet",
+        "buyer": "GC3ZJ2O5GDLKANGLG2TMRNNUPCE32RWH6M7BYLDSNGO2JZGRHRCFDKDE",
+        "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "sponsor": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+        "sequence": "27670245200101379",
+        "createdAt": "2026-12-25T22:01:34.054Z",
+        "expires": 1798236184,
+        "ledger": 6442486,
+        "genesis": "550d2fbb896fc228d9bc8454fae28826ae35d7e83b14e16ef6498f5999834d1c",
+        "fee": "100",
+        "preferences": {
+          "order": [
+            "credit_alphanum4:INK:GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL",
+            "native"
+          ],
+          "limits": {
+            "credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5": "0.01",
+            "credit_alphanum4:INK:GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL": "0.01"
+          }
+        },
+        "slippageBps": 0,
+        "legs": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "id": "credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+            "code": "USDC",
+            "expected": "0.0100000",
+            "max": "0.0100000",
+            "out": "0.0100000",
+            "path": []
+          },
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "INK",
+              "issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+            },
+            "id": "credit_alphanum4:INK:GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL",
+            "code": "INK",
+            "expected": "0.0100000",
+            "max": "0.0100000",
+            "out": "0.0100000",
+            "path": [],
+            "liquidity": "SDEX direct book"
+          },
+          {
+            "asset": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "id": "native",
+            "code": "XLM",
+            "expected": "0.0715692",
+            "max": "0.0715692",
+            "out": "0.0100000",
+            "path": [],
+            "liquidity": "SDEX direct book"
+          }
+        ],
+        "assets": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "INK",
+              "issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+            },
+            "balance": "0.4800000",
+            "spendable": "0.4800000",
+            "sellingLiabilities": "0.0000000",
+            "buyingLiabilities": "0.0000000",
+            "receivingCapacity": "99.5200000",
+            "reserve": null,
+            "authorized": true,
+            "trustline": "present",
+            "eligible": true,
+            "reason": null,
+            "id": "credit_alphanum4:INK:GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+          },
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "balance": "0.4600000",
+            "spendable": "0.4600000",
+            "sellingLiabilities": "0.0000000",
+            "buyingLiabilities": "0.0000000",
+            "receivingCapacity": "99.5400000",
+            "reserve": null,
+            "authorized": true,
+            "trustline": "present",
+            "eligible": true,
+            "reason": null,
+            "id": "credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+          },
+          {
+            "asset": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "balance": "4.9827164",
+            "spendable": "2.9827164",
+            "sellingLiabilities": "0.0000000",
+            "buyingLiabilities": "0.0000000",
+            "receivingCapacity": null,
+            "reserve": "2.0000000",
+            "authorized": true,
+            "trustline": "not required",
+            "eligible": true,
+            "reason": null,
+            "id": "native"
+          }
+        ],
+        "books": {
+          "credit_alphanum4:INK:GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL": [
+            {
+              "amount": "4.9800000",
+              "n": 1,
+              "d": 1
+            }
+          ],
+          "native": [
+            {
+              "amount": "24.9999999",
+              "n": 40000,
+              "d": 5589
+            },
+            {
+              "amount": "24.9999999",
+              "n": 250000,
+              "d": 34883
+            },
+            {
+              "amount": "24.9999999",
+              "n": 250000,
+              "d": 34877
+            },
+            {
+              "amount": "24.9999999",
+              "n": 200000,
+              "d": 27893
+            },
+            {
+              "amount": "21.5057586",
+              "n": 10000,
+              "d": 1393
+            },
+            {
+              "amount": "3.8023056",
+              "n": 500000,
+              "d": 69403
+            },
+            {
+              "amount": "11.6828939",
+              "n": 125000,
+              "d": 17329
+            },
+            {
+              "amount": "21.1976942",
+              "n": 250000,
+              "d": 34507
+            },
+            {
+              "amount": "3.3343805",
+              "n": 1000000,
+              "d": 137347
+            },
+            {
+              "amount": "2.0737369",
+              "n": 200000,
+              "d": 27449
+            },
+            {
+              "amount": "15.0000000",
+              "n": 500000,
+              "d": 64117
+            },
+            {
+              "amount": "20.0000000",
+              "n": 125000,
+              "d": 15673
+            },
+            {
+              "amount": "25.0000000",
+              "n": 200000,
+              "d": 24507
+            },
+            {
+              "amount": "25.0000000",
+              "n": 200000,
+              "d": 23937
+            },
+            {
+              "amount": "25.0000000",
+              "n": 250000,
+              "d": 29209
+            },
+            {
+              "amount": "25.0000000",
+              "n": 500000,
+              "d": 56993
+            },
+            {
+              "amount": "25.0000000",
+              "n": 1000000,
+              "d": 111749
+            },
+            {
+              "amount": "25.0000000",
+              "n": 1000000,
+              "d": 108883
+            },
+            {
+              "amount": "33421.0252142",
+              "n": 250,
+              "d": 27
+            },
+            {
+              "amount": "5.3973000",
+              "n": 500000,
+              "d": 53973
+            },
+            {
+              "amount": "5.0000000",
+              "n": 250000,
+              "d": 26649
+            },
+            {
+              "amount": "230.0000000",
+              "n": 10,
+              "d": 1
+            },
+            {
+              "amount": "3.9688400",
+              "n": 1000000,
+              "d": 99221
+            },
+            {
+              "amount": "54.9375630",
+              "n": 21,
+              "d": 2
+            },
+            {
+              "amount": "3.7460920",
+              "n": 10000000,
+              "d": 936523
+            },
+            {
+              "amount": "21.6000000",
+              "n": 11,
+              "d": 1
+            },
+            {
+              "amount": "3.5324440",
+              "n": 10000000,
+              "d": 883111
+            },
+            {
+              "amount": "3.3282960",
+              "n": 5000000,
+              "d": 416037
+            },
+            {
+              "amount": "3.1341200",
+              "n": 1000000,
+              "d": 78353
+            },
+            {
+              "amount": "2.9504520",
+              "n": 10000000,
+              "d": 737613
+            },
+            {
+              "amount": "2.7779320",
+              "n": 10000000,
+              "d": 694483
+            },
+            {
+              "amount": "10.0000000",
+              "n": 20,
+              "d": 1
+            },
+            {
+              "amount": "1.0100000",
+              "n": 1000,
+              "d": 1
+            },
+            {
+              "amount": "0.0025000",
+              "n": 40000,
+              "d": 1
+            }
+          ]
+        },
+        "strategy": "Settlement asset first; explicit asset order, then deterministic asset identity. Direct books only for splits.",
+        "liquidityDisclosure": "Live public SDEX order books. INK liquidity, when selected, is Alio-provisioned. Counterparty independence is not inferred from a quote.",
+        "hash": "732394fd32ed8e7894b1d56c76e1a0b4e76d2b72fcdd558182ee4b3140cd887c",
+        "outer": "a1f7b6df1d6ba2ef8c445c7808a1f22589deee2e1022f199898322e2e0a95f10"
+      },
+      "proof": {
+        "network": "testnet",
+        "paymentId": "42ad2207-2e28-4147-9283-928e5adc5c85",
+        "buyer": "GC3ZJ2O5GDLKANGLG2TMRNNUPCE32RWH6M7BYLDSNGO2JZGRHRCFDKDE",
+        "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "spent": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "amount": "0.0100000",
+            "maximum": "0.0100000",
+            "delivered": "0.0100000"
+          },
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "INK",
+              "issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+            },
+            "amount": "0.0100000",
+            "maximum": "0.0100000",
+            "delivered": "0.0100000"
+          },
+          {
+            "asset": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "amount": "0.0057612",
+            "maximum": "0.0715692",
+            "delivered": "0.0100000"
+          }
+        ],
+        "hash": "a1f7b6df1d6ba2ef8c445c7808a1f22589deee2e1022f199898322e2e0a95f10",
+        "innerHash": "732394fd32ed8e7894b1d56c76e1a0b4e76d2b72fcdd558182ee4b3140cd887c",
+        "ledger": 6442488,
+        "at": "2026-12-25T22:01:39Z",
+        "fee": "400",
+        "feePayer": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+        "verified": true,
+        "settled": true
+      },
+      "startingBalances": [
+        {
+          "balance": "0.4800000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442486,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "INK",
+          "asset_issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+        },
+        {
+          "balance": "0.4600000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442486,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        {
+          "balance": "4.9827164",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "asset_type": "native"
+        }
+      ],
+      "finalBalances": [
+        {
+          "balance": "0.4700000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442488,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "INK",
+          "asset_issuer": "GA2HYEMPTM5XXNNOVRA2UWO2HSTRDDLOZIIQV22FKTXB2BMPVIDLTXGL"
+        },
+        {
+          "balance": "0.4500000",
+          "limit": "100.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6442488,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        {
+          "balance": "4.9769552",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "asset_type": "native"
+        }
+      ],
+      "merchantReceived": "0.0300000",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/a1f7b6df1d6ba2ef8c445c7808a1f22589deee2e1022f199898322e2e0a95f10",
+      "liquidity": "C: Alio demo INK, controlled liquidity; USDC independently issued"
+    }
+  ],
+  "buyer": "GC3ZJ2O5GDLKANGLG2TMRNNUPCE32RWH6M7BYLDSNGO2JZGRHRCFDKDE",
+  "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+  "sponsor": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+  "setupHash": "3af2fd82933f6e5c3a7558086e415d63c0b98b6ef1f2fa8149a97e59880d9fd3"
+}

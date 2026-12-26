@@ -1,0 +1,25 @@
+{
+  "origin": "https://alio-hb55sawg7-jesugbolahanmis-projects.vercel.app",
+  "checks": [
+    {
+      "name": "QR Studio purchased with real Testnet settlement",
+      "status": "pass"
+    },
+    {
+      "name": "Verified entitlement issued a masked API key",
+      "status": "pass"
+    },
+    {
+      "name": "Real QR generated and one usage credit consumed",
+      "status": "pass"
+    },
+    {
+      "name": "Key replacement revoked old credential and preserved credits",
+      "status": "pass"
+    },
+    {
+      "name": "Real purchased Studio rendered at desktop and mobile widths",
+      "status": "pass"
+    }
+  ]
+}

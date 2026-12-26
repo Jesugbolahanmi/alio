@@ -1,0 +1,19 @@
+ALIO    /    UI CONCEPT Checkout  /  Final approval DESKTOP    /    06
+The buyer approves one purchase. The seller receives 1.00 test USDC after the INK conversion. ‹ ••• ›
+alio Store API services Gift cards Purchases Stellar Testnet $ 1.00 S
+Review your payment
+Check the recipient and amounts before you sign on Stellar Testnet.
+QR Studio API
+100 calls
+SELLER RECEIVES
+1.00 test USDC
+Alio Studio
+One purchase   /   No renewal
+You authorize
+Wallet debit 0.60 test USDC
+Store credit debit 0.40 INK
+Your network fee 0 XLM
+Balance after payment 0.00
+After confirmation, your API pass appears in Purchases.
+Sign and pay on Testnet
+Edit payment split

@@ -1,0 +1,44 @@
+{
+  "pub": {
+    "s": "GAIJU643MLCGXYHZXX7YAOPO4OR763RJNCEA2RKQM3FV3HNGLKVXKWPZ",
+    "i": "GB3OSZOCDLDAV5ZUGLBQHQYOCBXGVJ2GP3BUO3TT7PBKGEROXQDKTFHL",
+    "m": "GAU472J4VISD4JEMSWTD6GFUQZRWIAGHM4PRYILSBGRRFTDUPMKMFSHO",
+    "v": "GDEQVRFIR2SWDNZWQGAS2UKMI3QPCEHKI4EITUWPTCIMC346V72EO27M"
+  },
+  "mode": "demo",
+  "status": "ready",
+  "b": "GDE67RAFKXTGZZEHOX3HNJDFT6XLE5QTW3NUEBIU7FMBWESBCF6M7S5V",
+  "reason": null,
+  "grant": {
+    "hash": "d924a093c1cecc19b8c75b2683104a8d2fb0621e15bb2f3b7cb0dce81df6a493",
+    "pending": false
+  },
+  "cards": [],
+  "services": [],
+  "active": null,
+  "orders": [
+    {
+      "sku": "pride-and-prejudice",
+      "hash": "c47487c908af886f63fb4eee48c6e409ef6e2b0e75f39301a2d179f8cb0f4a61",
+      "fee": "300",
+      "spent": {
+        "USDC": "0.6000000",
+        "INK": "0.4000000"
+      },
+      "fulfilment": "ready",
+      "paymentId": "d9336205-935b-4109-a522-f0e1643ea3de",
+      "ledger": 6442673
+    },
+    {
+      "sku": "qr-studio",
+      "hash": "2025f88f982cfac38516c9eee83d5d700bb9cc58588981cee503dbcff2bf8ee1",
+      "fee": "200",
+      "spent": {
+        "USDC": "1.0000000"
+      },
+      "fulfilment": "ready",
+      "paymentId": "58df5e6e-545c-4b45-bdbe-81e5cdf55fd8",
+      "ledger": 6442748
+    }
+  ]
+}

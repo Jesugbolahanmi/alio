@@ -1,0 +1,16 @@
+ALIO    /    UI CONCEPT Purchases  /  Return visit DESKTOP    /    10
+Example history with separate orders. Each purchase opens its own delivery screen or status check. ‹ ••• ›
+alio Store API services Gift cards Purchases Stellar Testnet $ 0.00 S
+My purchases
+Saved in this browser. Reopen an order to use your product or check its payment.
+All orders Ready Needs review
+QR Studio API
+Developer   /   100 calls
+AL-1042 Ready Open API
+Signal sounds
+Audio   /   12 WAV files
+AL-1041 Ready Files
+Book club kit
+One-time API response
+AL-1040 Checking Check status
+Looking for a receipt? View the QR Studio payment  ›

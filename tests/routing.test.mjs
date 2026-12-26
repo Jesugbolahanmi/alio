@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {routeAllocation} from '../payment/routing/optimizer.mjs';
+import {pathEdges,candidate,assertDisjoint} from '../payment/routing/paths.mjs';
+import {verifyClaims} from '../payment/routing/verification.mjs';
+import {allocate} from '../payment/allocation.mjs';
+import {NATIVE,USDC,EURC,key,sdkAsset} from '../payment/assets.mjs';
+import {raw,fmt} from '../smart/planner.mjs';
+const ink={type:'credit_alphanum4',code:'INK',issuer:EURC.issuer},approved=[USDC,NATIVE,EURC,ink];
+const row=(asset,spendable)=>({asset,id:key(asset),eligible:true,spendable});
+const fields=(asset,prefix)=>asset.type==='native'?{[prefix+'_asset_type']:'native'}:{[prefix+'_asset_type']:asset.type,[prefix+'_asset_code']:asset.code,[prefix+'_asset_issuer']:asset.issuer};
+const record=(source,destination,out,input,path=[])=>({...fields(source,'source'),...fields(destination,'destination'),source_amount:input,destination_amount:out,path:path.map(a=>a.type==='native'?{asset_type:'native'}:{asset_type:a.type,asset_code:a.code,asset_issuer:a.issuer})});
+const router={receive:async(a,d,out)=>[record(a,d,out,a.code==='XLM'?fmt((raw(out)*6n+9n)/10n):out)],send:async(a,d,cap)=>[record(a,d,a.code==='XLM'?fmt(raw(cap)*10n/6n):cap,cap)]};
+test('R21 original three-source failure: book-only allocation rejects a cheaper executable path that routing accepts',async()=>{
+ const rows=[row(USDC,'3'),row(ink,'3'),row(NATIVE,'2.4')],books={[key(ink)]:[{amount:'100',n:1,d:1}],native:[{amount:'100',n:7,d:1}]};
+ assert.throws(()=>allocate({settlement:key(USDC),total:'10',rows,books,slippageBps:0}),/Insufficient/);
+ const q=await routeAllocation({settlement:USDC,total:'10',rows,approved,slippageBps:0,router});assert.equal(q.legs.length,3);assert.equal(q.legs.reduce((s,l)=>s+raw(l.out),0n),raw('10'));assert.equal(q.legs.find(l=>l.code==='XLM').max,'2.4000000');
+});
+test('pool-capable direct quote uses executable pricing rather than order-book estimates',async()=>{const q=await routeAllocation({settlement:USDC,total:'1',rows:[row(NATIVE,'0.6')],approved,slippageBps:0,router});assert.equal(q.legs[0].expected,'0.6000000')});
+
+test('strict-receive responses must match the requested output even when extra assets could cover the shortfall',async()=>{
+ const malformed={receive:async(a,d,out)=>[record(a,d,fmt(raw(out)/2n),'0.1')],send:async()=>[]};
+ await assert.rejects(routeAllocation({settlement:USDC,total:'1',rows:[row(NATIVE,'2'),row(ink,'2')],approved,slippageBps:0,router:malformed}),/Insufficient/);
+});
+test('full-target multi-hop route retains its approved intermediate sequence',async()=>{const q=await routeAllocation({settlement:USDC,total:'1',rows:[row(ink,'2')],approved,slippageBps:0,router:{...router,receive:async(a,d,out)=>[record(a,d,out,out,[NATIVE])]}});assert.deepEqual(q.legs[0].path,[NATIVE])});
+
+test('A04 backtracks to the alternate route when the cheaper path blocks a necessary source',async()=>{
+ const competing={receive:async(a,d,out)=>a.code==='INK'?(raw(out)>raw('0.5')?[]:[record(a,d,out,'0.4',[NATIVE]),record(a,d,out,'0.5')]):[record(a,d,out,fmt((raw(out)*6n+9n)/10n))],send:async(a,d,cap)=>a.code==='INK'?[record(a,d,'0.5',cap)]:[record(a,d,fmt(raw(cap)*10n/6n),cap)]};
+ const q=await routeAllocation({settlement:USDC,total:'1',rows:[row(ink,'0.5'),row(NATIVE,'1')],approved,slippageBps:0,router:competing});
+ assert.equal(q.legs.length,2);assert.deepEqual(q.legs[0].path,[]);assert.equal(q.legs[0].max,'0.5000000');assert.equal(q.legs[1].out,'0.5000000');assert(q.states>2);
+});
+test('competing intermediate liquidity is refused, including opposite-direction pair reuse',()=>{
+ const a={asset:ink,path:[NATIVE]},b={asset:EURC,path:[NATIVE]};assert.throws(()=>assertDisjoint([a,b],USDC,approved),/share liquidity/);
+ assert.throws(()=>assertDisjoint([{asset:ink,path:[EURC,NATIVE]},{asset:NATIVE,path:[EURC]}],USDC,approved),/share liquidity/);
+});
+test('cycle, unapproved intermediary, endpoint mismatch and long path are refused',()=>{
+ assert.throws(()=>pathEdges(ink,[NATIVE,ink],USDC,approved),/Cyclic/);assert.throws(()=>pathEdges(ink,[EURC],USDC,[ink,USDC]),/unapproved/);
+ assert.throws(()=>candidate(record(ink,USDC,'1','1'),NATIVE,USDC,'1',approved),/identity/);assert.throws(()=>pathEdges(ink,Array(6).fill(NATIVE),USDC,approved),/length/);
+});
+test('source caps and exclusions stay binding under executable-path discovery',async()=>{
+ await assert.rejects(routeAllocation({settlement:USDC,total:'1',rows:[row(USDC,'2'),row(NATIVE,'20')],approved,preferences:{excluded:['native'],limits:{[key(USDC)]:'0.5'}},slippageBps:0,router}),/Insufficient/);
+ const q=await routeAllocation({settlement:USDC,total:'1',rows:[row(USDC,'2'),row(NATIVE,'20')],approved,preferences:{excluded:['native'],limits:{[key(USDC)]:'1'}},slippageBps:0,router});assert.equal(q.legs.length,1);
+});
+const claim=(source,destination,input,out,pool=false)=>({[pool?'liquidityPool':'orderBook']:{assetBought:sdkAsset(source).toXDRObject(),assetSold:sdkAsset(destination).toXDRObject(),amountBought:raw(input),amountSold:raw(out),...(pool?{liquidityPoolId:Buffer.alloc(32,1)}:{offerId:123n})}});
+test('R23/R24 reversed multi-hop pool/order claims reconstruct source debit once and conserve intermediary turnover',()=>{
+ const leg={asset:ink,path:[NATIVE],out:'1',max:'3'};
+ const v=verifyClaims(leg,USDC,[claim(NATIVE,USDC,'5','1',true),claim(ink,NATIVE,'1','2'),claim(ink,NATIVE,'1.5','3')]);assert.equal(v.debit,raw('2.5'));assert.equal(v.claims.length,3);assert.equal(v.claims[0].venue,'pool');
+});
+test('unrelated edges, missing intermediary flow, excessive source debit and wrong terminal amount block fulfilment',()=>{
+ const leg={asset:ink,path:[NATIVE],out:'1',max:'3'};
+ assert.throws(()=>verifyClaims(leg,USDC,[claim(ink,NATIVE,'2','4'),claim(NATIVE,USDC,'5','1')]),/conserved/);
+ assert.throws(()=>verifyClaims(leg,USDC,[claim(EURC,NATIVE,'2','5'),claim(NATIVE,USDC,'5','1')]),/inconsistent/);
+ assert.throws(()=>verifyClaims(leg,USDC,[claim(ink,NATIVE,'4','5'),claim(NATIVE,USDC,'5','1')]),/authorization/);
+ assert.throws(()=>verifyClaims(leg,USDC,[claim(ink,NATIVE,'2','5'),claim(NATIVE,USDC,'5','0.9')]),/incorrect/);
+});
+test('integer rounding and exact settlement hold for 120 bounded executable-path allocations',async()=>{
+ for(let n=1;n<=120;n++){const total=fmt(BigInt(n)*111111n);const q=await routeAllocation({settlement:USDC,total,rows:[row(USDC,fmt(raw(total)/3n)),row(NATIVE,'10')],approved,slippageBps:50,router});assert.equal(q.legs.reduce((s,l)=>s+raw(l.out),0n),raw(total));for(const l of q.legs)assert(raw(l.max)>=raw(l.expected))}
+});

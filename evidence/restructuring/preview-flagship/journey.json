@@ -1,0 +1,83 @@
+{
+  "origin": "https://alio-6dtszpx9c-jesugbolahanmis-projects.vercel.app",
+  "network": "Stellar Testnet",
+  "checks": [
+    {
+      "name": "Homepage CTA reaches standalone Checkout",
+      "status": "pass"
+    },
+    {
+      "name": "Actual zero-XLM disposable Testnet wallet set up",
+      "status": "pass"
+    },
+    {
+      "name": "Hosted Store purchase delivers original verified book bundle",
+      "status": "pass"
+    },
+    {
+      "name": "Two real asset balances prepared; neither can pay 10 USDC alone; controlled INK liquidity disclosed",
+      "status": "pass"
+    },
+    {
+      "name": "Live allocation review includes expected and maximum source spending",
+      "status": "pass"
+    },
+    {
+      "name": "Atomic payment independently settled and resource unlocked",
+      "status": "pass"
+    },
+    {
+      "name": "Actual paid resource downloaded",
+      "status": "pass"
+    },
+    {
+      "name": "Authenticated receipt displays verified ledger execution",
+      "status": "pass"
+    }
+  ],
+  "storeDownloadDigest": "0387bd29ed8f7bb4215a51c51cdfcdb59ac64b1dcd41d1dce42dac2d2d42df60",
+  "proof": {
+    "network": "testnet",
+    "paymentId": "5a9fcbac-9004-4e68-84ed-3dbf4ec41e22",
+    "buyer": "GALTKS6QHZVKQ7EFAKXA7NGGEUBPQZJB2H7US7MC6LAC3ARRBEK2LROP",
+    "merchant": "GDEQVRFIR2SWDNZWQGAS2UKMI3QPCEHKI4EITUWPTCIMC346V72EO27M",
+    "settlement": {
+      "type": "credit_alphanum4",
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "amount": "10.0000000",
+    "spent": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "9.6000000",
+        "maximum": "9.6000000",
+        "delivered": "9.6000000"
+      },
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "INK",
+          "issuer": "GB3OSZOCDLDAV5ZUGLBQHQYOCBXGVJ2GP3BUO3TT7PBKGEROXQDKTFHL"
+        },
+        "amount": "0.4000000",
+        "maximum": "0.4000000",
+        "delivered": "0.4000000"
+      }
+    ],
+    "hash": "e95d2f45c91bf5133e7de35341f1ae4c64f3211cb0aaef55e3d71c0bb37bc497",
+    "innerHash": "30b1d616964e11c40171b1164d314cdf9bccb1d5dec767021b0a9dee2dead0b5",
+    "ledger": 6450191,
+    "at": "2026-12-26T08:43:35Z",
+    "fee": "300",
+    "feePayer": "GAIJU643MLCGXYHZXX7YAOPO4OR763RJNCEA2RKQM3FV3HNGLKVXKWPZ",
+    "verified": true,
+    "settled": true
+  },
+  "paymentURL": "https://alio-6dtszpx9c-jesugbolahanmis-projects.vercel.app/receipt/f5318e37-f9cf-4f04-a215-46990d2b4c91",
+  "failure": "Page.reload: Timeout 30000ms exceeded.\nCall log:\n  - waiting for navigation until \"load\"\n    - navigated to \"https://alio-6dtszpx9c-jesugbolahanmis-projects.vercel.app/activity\"\n"
+}

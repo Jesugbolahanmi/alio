@@ -1,0 +1,24 @@
+﻿import {spawn,execFileSync} from 'node:child_process';
+import {randomBytes,createHash,randomUUID} from 'node:crypto';
+import {Keypair,Operation,TransactionBuilder,Networks} from '@stellar/stellar-sdk';
+import {market,build,assets} from '../smart/market.mjs';
+import {account,submit,pause} from '../network.mjs';
+import {mkdirSync,writeFileSync} from 'node:fs';
+const out='evidence/restructuring/independent-merchant';mkdirSync(out,{recursive:true});
+const report={at:new Date().toISOString(),network:'testnet',classification:'Controlled separate sample merchant, separate settlement account; not a commercial partnership',checks:[]};let server,merchantServer;
+try{
+ const ctx=await market('.alio-engine-live'),buyer=Keypair.random(),merchant=Keypair.random(),a=assets(ctx.pub.i);
+ const tx=build(await account(ctx.pub.s),[...[buyer,merchant].map(k=>Operation.createAccount({destination:k.publicKey(),startingBalance:'3'})),...[buyer,merchant].map(k=>Operation.changeTrust({source:k.publicKey(),asset:a.USDC,limit:'100'})),Operation.pathPaymentStrictReceive({destination:buyer.publicKey(),sendAsset:a.XLM,sendMax:'20',destAsset:a.USDC,destAmount:'0.1',path:[]})]);tx.sign(ctx.sponsor,buyer,merchant);await submit(tx);
+ const token=randomBytes(32).toString('hex'),merchantId='fieldwork',config={id:merchantId,name:'Fieldwork · Controlled sample merchant',destination:merchant.publicKey(),tokenHash:createHash('sha256').update(token).digest('hex')};
+ server=spawn(process.execPath,['smart/server.mjs'],{env:{...process.env,ALIO_MERCHANTS:JSON.stringify([config])},stdio:'ignore'});
+ merchantServer=spawn(process.execPath,['examples/merchant.mjs'],{env:{...process.env,ALIO_MERCHANT_ID:merchantId,ALIO_MERCHANT_TOKEN:token,ALIO_API_ORIGIN:'http://127.0.0.1:4319',ALIO_MERCHANT_WEBHOOK_SECRET:randomBytes(32).toString('hex')},stdio:'ignore'});
+ for(let n=0;n<50;n++){try{if((await fetch('http://127.0.0.1:4320/')).ok&&(await fetch('http://127.0.0.1:4319/config')).ok)break}catch{}await pause(200)}
+ const buy=await fetch('http://127.0.0.1:4320/buy',{method:'POST',redirect:'manual'});if(buy.status!==303)throw Error('Sample buy did not launch Checkout');const url=buy.headers.get('location'),cookie=buy.headers.get('set-cookie').split(';')[0],id=new URL(url).pathname.split('/')[2];if(!url.includes('/pay/'))throw Error('Wrong checkout route');report.checks.push('Separate merchant button creates and launches the shared hosted Checkout');
+ const pending=await fetch('http://127.0.0.1:4320/my-order',{headers:{Cookie:cookie}});if(pending.status!==409)throw Error('Unpaid resource was available');report.checks.push('Resource locked before independently verified settlement');
+ async function api(path,method='GET',body){const r=await fetch('http://127.0.0.1:4319/api/v1/payment-intents/'+id+path,{method,headers:{'Content-Type':'application/json','X-Alio-Merchant':merchantId,Authorization:'Bearer '+token},...(body?{body:JSON.stringify(body)}:{})});const v=await r.json();if(!r.ok)throw Error(v.error);return v}
+ const q=await api('/quote','POST',{buyer:buyer.publicKey()});const payment=TransactionBuilder.fromXDR(q.xdr,Networks.TESTNET);payment.sign(buyer);const paid=await api('/submit','POST',{signedXdr:payment.toXDR()});if(paid.status!=='SETTLED')throw Error('Payment did not settle');report.proof=paid.proof;report.checks.push('Authorized automation signer pays separate merchant through shared API and engine');
+ const resource=await fetch('http://127.0.0.1:4320/my-order',{headers:{Cookie:cookie}}),content=await resource.text();if(resource.status!==200||!content.includes('FIELDWORK / PRODUCT INTERVIEW GUIDE')||!content.includes(paid.proof.hash))throw Error('Separate merchant delivery failed');report.checks.push('Separate merchant independently retrieves receipt and delivers real downloadable guide');
+ const fulfilled=await api('/status');if(fulfilled.fulfilment!=='FULFILLED')throw Error('Delivery acknowledgement not recorded');report.checks.push('Merchant delivery acknowledged without a second payment');
+ execFileSync('python',['-c',`from playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n b=p.chromium.launch(executable_path=r'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',headless=True)\n page=b.new_page()\n page.goto('http://127.0.0.1:4320')\n for w in [390,1440]:\n  page.set_viewport_size({'width':w,'height':900})\n  assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')\n  page.screenshot(path='${out}/merchant-'+str(w)+'.png',full_page=True)\n b.close()`],{env:{...process.env,PYTHONPATH:'.python'},stdio:'pipe'});
+ report.status='pass';console.log('PASS separate merchant payment and actual delivery',paid.proof.hash);
+}catch(e){report.status='fail';report.error=e.message;process.exitCode=1;console.log('FAIL',e.message)}finally{merchantServer?.kill();server?.kill();writeFileSync(out+'/results.json',JSON.stringify(report,null,2)+'\n')}

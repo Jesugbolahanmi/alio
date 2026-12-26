@@ -1,0 +1,257 @@
+{
+  "date": "2026-12-26",
+  "environment": "Stellar Testnet",
+  "note": "Statuses reflect the stated scope, not production readiness. Historical evidence is labelled and was not rerun unless explicitly stated. Assertions, payments and test categories overlap; do not sum them as unique transactions.",
+  "scenarios": [
+    {
+      "id": 1,
+      "name": "Existing compatible wallet",
+      "status": "IMPLEMENTED BUT UNVERIFIED",
+      "evidenceOrLimitation": "Freighter integration implemented; actual extension approval/device testing not run"
+    },
+    {
+      "id": 2,
+      "name": "Actual wallet discovery",
+      "status": "IMPLEMENTED AND HOSTED TESTNET VERIFIED",
+      "evidenceOrLimitation": "preview-flagship/journey.json"
+    },
+    {
+      "id": 3,
+      "name": "Direct USDC",
+      "status": "IMPLEMENTED AND HOSTED TESTNET VERIFIED",
+      "evidenceOrLimitation": "Preview flagship setup includes a real direct Store purchase"
+    },
+    {
+      "id": 4,
+      "name": "XLM conversion",
+      "status": "IMPLEMENTED AND LIVE TESTNET VERIFIED",
+      "evidenceOrLimitation": "Historical: ../stellar-testnet/payment-engine.json"
+    },
+    {
+      "id": 5,
+      "name": "Independent third-asset conversion",
+      "status": "BLOCKED BY EXTERNAL DEPENDENCY",
+      "evidenceOrLimitation": "EURC acquisition/faucet funds unavailable; historical discovery evidence retained"
+    },
+    {
+      "id": 6,
+      "name": "Two-asset atomic checkout",
+      "status": "IMPLEMENTED AND HOSTED TESTNET VERIFIED",
+      "evidenceOrLimitation": "preview-flagship/journey.json"
+    },
+    {
+      "id": 7,
+      "name": "Three-asset atomic checkout",
+      "status": "IMPLEMENTED AND LIVE TESTNET VERIFIED",
+      "evidenceOrLimitation": "Historical: ../stellar-testnet/payment-engine.json"
+    },
+    {
+      "id": 8,
+      "name": "Combined balances required",
+      "status": "IMPLEMENTED AND HOSTED TESTNET VERIFIED",
+      "evidenceOrLimitation": "9.6 USDC + 0.4 INK settles 10 USDC; preview-flagship/journey.json"
+    },
+    {
+      "id": 9,
+      "name": "Partial source balance consumption",
+      "status": "IMPLEMENTED AND HOSTED TESTNET VERIFIED",
+      "evidenceOrLimitation": "Direct Store payment uses 1 of 10.6 available USDC before flagship"
+    },
+    {
+      "id": 10,
+      "name": "Automatic optimization",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidenceOrLimitation": "Valid conservative direct-book allocation; no global cheapest-route optimizer"
+    },
+    {
+      "id": 11,
+      "name": "Manual allocation",
+      "status": "IMPLEMENTED AND LOCALLY VERIFIED",
+      "evidenceOrLimitation": "manual/results.json: actual balances/live quote, caps and exclusions; zero submissions; financial engine unit/live historical caps separately verified"
+    },
+    {
+      "id": 12,
+      "name": "Excluded assets untouched",
+      "status": "IMPLEMENTED AND LIVE TESTNET VERIFIED",
+      "evidenceOrLimitation": "Historical two-asset settlement excluded native; unit tests retain exact preferences"
+    },
+    {
+      "id": 13,
+      "name": "Sponsored fees",
+      "status": "IMPLEMENTED AND HOSTED TESTNET VERIFIED",
+      "evidenceOrLimitation": "Verified fee payer and 300-stroop fee in hosted split receipt"
+    },
+    {
+      "id": 14,
+      "name": "Zero-XLM account",
+      "status": "IMPLEMENTED AND HOSTED TESTNET VERIFIED",
+      "evidenceOrLimitation": "Sponsored account/trustlines and payment: preview starter and flagship"
+    },
+    {
+      "id": 15,
+      "name": "Insufficient balance handling",
+      "status": "IMPLEMENTED AND LOCALLY VERIFIED",
+      "evidenceOrLimitation": "Manual live quote rejects insufficient permitted cap without submission"
+    },
+    {
+      "id": 16,
+      "name": "Unavailable liquidity",
+      "status": "IMPLEMENTED AND LIVE TESTNET VERIFIED",
+      "evidenceOrLimitation": "Historical live liquidity withdrawal and initial flagship quote rejection; no payment claim"
+    },
+    {
+      "id": 17,
+      "name": "Expired quote",
+      "status": "IMPLEMENTED AND LOCALLY VERIFIED",
+      "evidenceOrLimitation": "Regression tests: rejected before network request"
+    },
+    {
+      "id": 18,
+      "name": "Slippage protection",
+      "status": "IMPLEMENTED AND LIVE TESTNET VERIFIED",
+      "evidenceOrLimitation": "Historical live controlled-offer withdrawal; source bounds enforced"
+    },
+    {
+      "id": 19,
+      "name": "Atomic failure",
+      "status": "IMPLEMENTED AND LIVE TESTNET VERIFIED",
+      "evidenceOrLimitation": "Historical: ../recovery/live-results.json"
+    },
+    {
+      "id": 20,
+      "name": "Duplicate submission",
+      "status": "IMPLEMENTED AND LIVE TESTNET VERIFIED",
+      "evidenceOrLimitation": "Fresh merchant/http-results.json"
+    },
+    {
+      "id": 21,
+      "name": "Duplicate settlement attribution",
+      "status": "IMPLEMENTED AND LOCALLY VERIFIED",
+      "evidenceOrLimitation": "Intent binding/ownership and uniqueness checks; regression coverage"
+    },
+    {
+      "id": 22,
+      "name": "Wallet rejection",
+      "status": "IMPLEMENTED BUT UNVERIFIED",
+      "evidenceOrLimitation": "Actual Freighter rejection not run"
+    },
+    {
+      "id": 23,
+      "name": "Interrupted response recovery",
+      "status": "IMPLEMENTED AND LIVE TESTNET VERIFIED",
+      "evidenceOrLimitation": "Historical: ../recovery/fault-results.json; controlled app fault with real settlement"
+    },
+    {
+      "id": 24,
+      "name": "Browser refresh during confirmation",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidenceOrLimitation": "Settled Activity refresh and recovery verified; exact in-flight browser interruption not rerun"
+    },
+    {
+      "id": 25,
+      "name": "Settled payment delayed fulfilment",
+      "status": "IMPLEMENTED AND LIVE TESTNET VERIFIED",
+      "evidenceOrLimitation": "Historical real settlement with controlled missing bundle; new supplier ordering locally gated"
+    },
+    {
+      "id": 26,
+      "name": "Recovery in new session",
+      "status": "IMPLEMENTED AND HOSTED TESTNET VERIFIED",
+      "evidenceOrLimitation": "preview-flagship/recovery.json; zero new payments"
+    },
+    {
+      "id": 27,
+      "name": "Actual Store delivery",
+      "status": "IMPLEMENTED AND HOSTED TESTNET VERIFIED",
+      "evidenceOrLimitation": "preview-flagship/journey.json: original bundle SHA-256"
+    },
+    {
+      "id": 28,
+      "name": "Independent merchant checkout",
+      "status": "IMPLEMENTED AND LIVE TESTNET VERIFIED",
+      "evidenceOrLimitation": "independent-merchant/results.json: separate app/account and actual resource delivery"
+    },
+    {
+      "id": 29,
+      "name": "Signed merchant notification",
+      "status": "IMPLEMENTED AND LOCALLY VERIFIED",
+      "evidenceOrLimitation": "Signature/replay unit tests; no live public receiver or scheduler"
+    },
+    {
+      "id": 30,
+      "name": "Exact merchant settlement",
+      "status": "IMPLEMENTED AND HOSTED TESTNET VERIFIED",
+      "evidenceOrLimitation": "Verified result XDR and receipt, 10 USDC"
+    },
+    {
+      "id": 31,
+      "name": "Internal x402",
+      "status": "IMPLEMENTED AND LIVE TESTNET VERIFIED",
+      "evidenceOrLimitation": "Historical: ../x402-live/; local persistent service, hosted disabled"
+    },
+    {
+      "id": 32,
+      "name": "External x402",
+      "status": "IMPLEMENTED AND LIVE TESTNET VERIFIED",
+      "evidenceOrLimitation": "Historical: ../x402-live/; external test endpoint, hosted disabled"
+    },
+    {
+      "id": 33,
+      "name": "Reloadly sandbox fulfilment",
+      "status": "BLOCKED BY EXTERNAL DEPENDENCY",
+      "evidenceOrLimitation": "Missing Test Mode credentials; purchasing unavailable"
+    },
+    {
+      "id": 34,
+      "name": "Concurrent payment handling",
+      "status": "IMPLEMENTED AND LIVE TESTNET VERIFIED",
+      "evidenceOrLimitation": "Fresh merchant/http-results.json: one settled, one rejected; one exact receipt"
+    },
+    {
+      "id": 35,
+      "name": "Testnet isolation",
+      "status": "IMPLEMENTED AND LOCALLY VERIFIED",
+      "evidenceOrLimitation": "Regression rejects Mainnet transaction objects; fixed Testnet configuration"
+    },
+    {
+      "id": 36,
+      "name": "Hosted multi-asset Checkout",
+      "status": "IMPLEMENTED AND HOSTED TESTNET VERIFIED",
+      "evidenceOrLimitation": "preview-flagship/journey.json"
+    },
+    {
+      "id": 37,
+      "name": "Hosted recovery",
+      "status": "IMPLEMENTED AND HOSTED TESTNET VERIFIED",
+      "evidenceOrLimitation": "preview-flagship/recovery.json"
+    },
+    {
+      "id": 38,
+      "name": "Deployed developer integration example",
+      "status": "PARTIALLY IMPLEMENTED",
+      "evidenceOrLimitation": "Accurate deployed API documentation; independent merchant runs locally; no hosted external merchant credentials/receiver configured"
+    },
+    {
+      "id": 39,
+      "name": "Receipt execution accuracy",
+      "status": "IMPLEMENTED AND HOSTED TESTNET VERIFIED",
+      "evidenceOrLimitation": "preview-flagship/journey.json, recovery.json; source spending from ledger execution"
+    },
+    {
+      "id": 40,
+      "name": "Homepage to checkout receipt Activity",
+      "status": "IMPLEMENTED AND HOSTED TESTNET VERIFIED",
+      "evidenceOrLimitation": "Preview starter journey complete; flagship payment/delivery/receipt complete and follow-up recovery resolves navigation timeout"
+    }
+  ],
+  "counts": {
+    "BLOCKED BY EXTERNAL DEPENDENCY": 2,
+    "IMPLEMENTED AND HOSTED TESTNET VERIFIED": 14,
+    "IMPLEMENTED AND LIVE TESTNET VERIFIED": 13,
+    "IMPLEMENTED AND LOCALLY VERIFIED": 6,
+    "IMPLEMENTED BUT UNVERIFIED": 2,
+    "PARTIALLY IMPLEMENTED": 3
+  },
+  "productionEvidence": "production-flagship/journey.json",
+  "productionTransaction": "0bfb57fa16ed492741cf189a2226a3da8655c888293a06192b0a2d9b84f9e177"
+}

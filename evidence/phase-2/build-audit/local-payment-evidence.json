@@ -1,0 +1,34 @@
+[
+  {
+    "product": "qr-studio",
+    "quoteVersion": 2,
+    "hash": "3d0cfb879c8fdf80820816ff8639a09fc2f1334ff4b659cfa52821c3056d4e38",
+    "spent": [
+      {
+        "asset": "XLM",
+        "amount": "0.5879272",
+        "path": [],
+        "venues": [
+          "pool"
+        ]
+      }
+    ],
+    "verified": true
+  },
+  {
+    "product": "signal",
+    "quoteVersion": 2,
+    "hash": "7e21e99ae00fd56c0b8f358901758026a2e16b74de1fdc11db9a66678fb99cd9",
+    "spent": [
+      {
+        "asset": "XLM",
+        "amount": "0.5880455",
+        "path": [],
+        "venues": [
+          "pool"
+        ]
+      }
+    ],
+    "verified": true
+  }
+]

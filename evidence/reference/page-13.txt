@@ -1,0 +1,17 @@
+ALIO    /    UI CONCEPT Gift cards  /  Vendor availability SANDBOX CONCEPT    /    13
+Reloadly integration concept. The current store stays locked without credentials. The example card has no cash value. ‹ ••• ›
+alio Store API services Gift cards Purchases Stellar Testnet $ 10.00 S
+Gift cards
+Only products available for the selected redemption country should appear here.
+Current state
+Gift cards unavailable
+The supplier catalog is offline. You can
+still browse digital downloads and APIs.
+No payment has been taken.
+Browse the store
+Example after connection
+SAMPLE VOUCHER
+$5 US only   /   Sandbox
+Sold by Alio Supplied by Reloadly
+Price 5 test USDC
+Review sample order

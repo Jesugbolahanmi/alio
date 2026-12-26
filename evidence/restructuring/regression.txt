@@ -1,0 +1,72 @@
+﻿
+> alio@1.0.0 test
+> node --test smart/test.mjs tests/*.test.mjs
+
+Signed wallet setup and purchase verified for pride-and-prejudice e578c18bb1285bdae1ecf0b3799b26c7351a659b20013943c325d9854b7b9865
+club 100000 base units of test USDC fa4b527ebf231aa760d1c799db796ef5f9c2c7d3e30734732d4fd81274b85a21
+remote 500000 base units of test USDC fbf848aaf487934d87309d6865a64cc8b80a8bece2102ff0d8570b98ba02379f
+Verified QR Studio checkout 49c128e978ec77ccc7c47bd5358c92f66fcd70256b676dd062cdef40b6c8157b
+✔ All twenty bundle digests and sizes match (75.7556ms)
+✔ Signed setup, purchase result, seller and file (1389.2938ms)
+✔ Buyer needs zero XLM (0.86ms)
+✔ Limit below the remaining cost stops checkout (1.5967ms)
+✔ Missing or inadequate exchange offer stops checkout (1.0727ms)
+✔ USDC alone requires no conversion (1.2068ms)
+✔ Same asset code with different issuer does not count (2.5883ms)
+✔ No download for altered order, seller, sponsor, or bundle (93.3331ms)
+✔ Failure, changed fee, operation count or missing proof blocks delivery (142.012ms)
+✔ Invalid buyer signature rejected (12.1044ms)
+✔ Expiry alone cannot free a pending order for retry (5.7336ms)
+✔ Wallet login binds account, session, expiry and a single-use challenge (329.151ms)
+✔ merchant credentials are isolated and never authorize another merchant (12.7686ms)
+✔ persistent intent creation is idempotent and immutable for the same key (49.0558ms)
+✔ intent retrieval enforces merchant isolation and checkout capability (59.1164ms)
+✔ unsettled payments cannot fulfil or cancel a submitted payment (30.0946ms)
+✔ webhook verifier binds timestamp body signature and event identity (4.672ms)
+✔ Missing credentials cannot make any vendor request (9.6391ms)
+✔ Only matching USD cards within the demo range (1.5707ms)
+✔ Variable prices still honor credit caps (2.3683ms)
+✔ Sandbox order and long card numbers survive recovery (113.5103ms)
+✔ No release for vendor result unknown (5.5858ms)
+✔ No release for vendor result pending (5.3746ms)
+✔ No release for vendor result mismatch (2.7389ms)
+✔ No release for vendor result stale (1.681ms)
+✔ No release for vendor result empty (2.5623ms)
+✔ x402 rejects changed price, network, sponsorship, recipient or resource (1.7172ms)
+✔ x402 rejects a receipt for another payer, amount or authorization (83.7528ms)
+✔ The paid club API only contains books (4.7363ms)
+✔ Only a verified QR order for this wallet grants a key (258.8356ms)
+✔ Rotation invalidates the previous key and keeps usage (333.7225ms)
+✔ Exactly 100 requests, including after repeat retrieval (1221.8896ms)
+✔ allocation combines three assets into exact settlement (80.897ms)
+✔ direct asset takes priority over conversion (0.753ms)
+✔ manual exclusions are never spent (3.9306ms)
+✔ manual caps are enforced at base-unit precision (2.0904ms)
+✔ missing executable depth rejects theoretical buying power (2.3311ms)
+✔ slippage is included in the spendable cap (1.509ms)
+✔ duplicate asset identities are rejected before allocation (3.3085ms)
+✔ asset identity distinguishes two USDC issuers (1.5104ms)
+✔ Stellar precision and int64 amount bounds are enforced (1.3969ms)
+✔ zero price and excessive slippage are refused (1.4638ms)
+✔ asset type must match its code and issuer (3.6912ms)
+✔ operation budget is enforced (1.5175ms)
+✔ reserve discovery subtracts liabilities and sponsorship (5.3533ms)
+✔ unknown and unauthorized assets remain visible but ineligible (3.9529ms)
+✔ buyer signs one classic transaction with three settlement operations (55.7144ms)
+✔ sponsor accepts only the exact quoted buyer transaction (187.7341ms)
+✔ sponsor rejects unsigned transactions and excessive fee bids (54.7148ms)
+✔ Mainnet transaction configuration is rejected without submission (16.8888ms)
+✔ an expired quote is rejected before any account or liquidity request (3.2223ms)
+✔ allocation preserves precision across 150 deterministic cases (46.8978ms)
+✔ direct routes and legacy links resolve to the same product views (5.1429ms)
+✔ private activity ignores another buyer even if a stale index contains its payment (68.7054ms)
+✔ sponsorship budgets are persistent, idempotent, per buyer and global (90.3291ms)
+✔ gift supplier is never contacted without a verified matching paid order (3.5086ms)
+ℹ tests 56
+ℹ suites 0
+ℹ pass 56
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9428.7348

@@ -1,0 +1,11 @@
+ALIO    /    UI CONCEPT File delivery  /  Audio pack DESKTOP    /    09
+Alternate purchase example. A buyer can preview a sound and download the complete pack again from Purchases. ‹ ••• ›
+alio Store API services Gift cards Purchases Stellar Testnet $ 0.00 S
+Purchased
+Signal soundsAlio Studio    /    12 WAV files
+II Notification 0:01
+› Transition 0:02
+› Confirmation 0:03
+Download all 12 sounds   ↓
+Back to purchases
+Unzip the download to use the sounds offline. Keep a copy if you plan to clear this browser.

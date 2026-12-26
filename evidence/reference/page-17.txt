@@ -1,0 +1,23 @@
+ALIO    /    UI CONCEPT Small details  /  Feedback and controls UI DETAILS    /    17
+These proposed states clarify what changed, what stays private and what the buyer can do next. ‹ ••• ›
+alio Store API services Gift cards Purchases Stellar Testnet $ 9.95 S
+Search
+No matches for “fonts”
+Try another term or clear the filters.
+All 20 products will appear again.
+Clear filters
+API delivery
+Response received
+402.md returned a test confirmation.
+Payment confirmed for 0.05 test USDC.
+Save JSON response
+Key settings
+Replace your API key?
+The old key will stop working. Your 99
+remaining calls will move to the new key.
+Cancel and keep key Replace key
+Usage limit
+No calls left
+You’ve used all 100 calls. Existing SVG
+downloads are still yours to keep.
+View purchases

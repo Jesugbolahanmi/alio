@@ -1,0 +1,15 @@
+ALIO    /    UI CONCEPT API delivery  /  First use DESKTOP    /    08
+Scan the example code to read “Hello from Alio”. One successful request leaves 99 of the original 100 calls. ‹ ••• ›
+alio Store API services Gift cards Purchases Stellar Testnet $ 0.00 S
+QR Studio API
+AL-1042    /    Alio Studio    /    Local server only
+Your API key 99 calls left
+•••••••••••••••••••• Reveal     Copy
+Replace key
+Text or URL
+Hello from Alio
+Generate another code   ·   1 call
+Starter files
+Download Python and JavaScript clients   ↓
+Your SVG is ready
+Download SVG

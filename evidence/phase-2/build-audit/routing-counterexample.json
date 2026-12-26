@@ -1,0 +1,32 @@
+{
+  "case": "Feasible alternate disjoint route is missed by greedy selection",
+  "classification": "Deterministic mocked routing counterexample, not a live market observation",
+  "total": "1",
+  "actual": "Insufficient executable liquidity for the permitted caps, or routes compete for liquidity. Exclude competing assets or requote.",
+  "feasibleAlternative": [
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "INK",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "id": "credit_alphanum4:INK:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+      "expected": "0.5",
+      "max": "0.5",
+      "out": "0.5",
+      "path": []
+    },
+    {
+      "asset": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "id": "native",
+      "expected": "0.3",
+      "max": "0.3",
+      "out": "0.5",
+      "path": []
+    }
+  ],
+  "explanation": "The cheaper INK route consumes the XLM/USDC pair, blocking the second source. Selecting the available direct INK route instead would allow exact settlement within both source caps."
+}

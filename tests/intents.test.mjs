@@ -1,0 +1,18 @@
+import test,{after} from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync,rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join,resolve } from 'node:path';
+import { createHash,createHmac } from 'node:crypto';
+import { Keypair } from '@stellar/stellar-sdk';
+import { createIntent, loadIntent, checkoutIntent, cancelIntent, acknowledgeFulfilment, authenticateMerchant, verifyWebhook } from '../payment/intents.mjs';
+import { locked } from '../smart/storage.mjs';
+const previous=process.cwd(),root=resolve(mkdtempSync(join(tmpdir(),'alio-intents-')));process.chdir(root);
+after(()=>{process.chdir(previous);if(root.startsWith(resolve(tmpdir())+'\\')||root.startsWith(resolve(tmpdir())+'/'))rmSync(root,{recursive:true,force:true})});
+const merchant={id:'example',name:'Example',destination:Keypair.random().publicKey()};
+const request={amount:'0.1',orderReference:'order-1',description:'Independent resource',idempotencyKey:'unique-order-001'};
+test('merchant credentials are isolated and never authorize another merchant',()=>{process.env.ALIO_MERCHANTS=JSON.stringify([{...merchant,tokenHash:createHash('sha256').update('example-secret').digest('hex')}]);assert.equal(authenticateMerchant('example','example-secret').id,'example');assert.throws(()=>authenticateMerchant('other','example-secret'));assert.throws(()=>authenticateMerchant('example','wrong'));delete process.env.ALIO_MERCHANTS});
+test('persistent intent creation is idempotent and immutable for the same key',async()=>{const first=await createIntent(merchant,request),second=await createIntent(merchant,request);assert.equal(first.intent.id,second.intent.id);assert.equal(first.checkoutToken,second.checkoutToken);assert.equal(first.intent.status,'CREATED');await assert.rejects(createIntent(merchant,{...request,amount:'0.2'}),/different terms/)});
+test('intent retrieval enforces merchant isolation and checkout capability',async()=>{const created=await createIntent(merchant,{...request,idempotencyKey:'unique-order-002'});await locked(async()=>{await assert.rejects(loadIntent(created.intent.id,{id:'another'}),/not found/);await assert.rejects(checkoutIntent(created.intent.id,'bad-token'),/refused/);assert.equal((await checkoutIntent(created.intent.id,created.checkoutToken)).id,created.intent.id)})});
+test('unsettled payments cannot fulfil or cancel a submitted payment',async()=>{const created=await createIntent(merchant,{...request,idempotencyKey:'unique-order-003'});await locked(async()=>{const i=await loadIntent(created.intent.id,merchant);await assert.rejects(acknowledgeFulfilment(i,'resource'),/not settled/);i.signed='signed-envelope';await assert.rejects(cancelIntent(i),/reconciled/)})});
+test('webhook verifier binds timestamp body signature and event identity',()=>{const timestamp=String(Math.floor(Date.now()/1000)),body=JSON.stringify({id:'event-1',type:'payment.settled'}),signature=createHmac('sha256','secret').update(timestamp+'.'+body).digest('hex');const headers={'x-alio-timestamp':timestamp,'x-alio-signature':signature,'x-alio-event':'event-1'};assert.equal(verifyWebhook(body,headers,'secret').id,'event-1');assert.throws(()=>verifyWebhook(body+' ',headers,'secret'));assert.throws(()=>verifyWebhook(body,headers,'secret',Date.now()+301000));assert.throws(()=>verifyWebhook(body,{...headers,'x-alio-event':'another'},'secret'))});

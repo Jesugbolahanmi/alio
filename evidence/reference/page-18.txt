@@ -1,0 +1,25 @@
+ALIO    /    UI CONCEPT Screen index GUIDE    /    18
+Design proposal for Alio’s local testnet marketplace. Example balances, timestamps and order IDs illustrate different journeys. ‹ ••• ›
+Choose a screen
+Tap a title to jump there. Use the three dots on any page to return here.
+Shop and pay
+01 Landing page ›
+02 Catalog ›
+03 Product details ›
+04 Create a wallet ›
+05 Payment split ›
+06 Final approval ›
+Delivery and support
+07 Receipt ›
+08 QR Studio ›
+09 File download ›
+10 Purchase history ›
+11 Pay per request ›
+12 Payment help ›
+More experiences
+13 Gift card catalog ›
+14 Voucher delivery ›
+15 Mobile shopping ›
+16 Mobile checkout ›
+17 Interface details ›
+These screens are mockups. PDF buttons navigate the design only. No funds move and no keys are created.

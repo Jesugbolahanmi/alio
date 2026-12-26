@@ -1,0 +1,12 @@
+ALIO    /    UI CONCEPT Confirmation  /  Receipt DESKTOP    /    07
+The receipt links to a verified Stellar Testnet transaction. The order number is an example. ‹ ••• ›
+alio Store API services Gift cards Purchases Stellar Testnet $ 0.00 S
+Your API pass is ready
+Payment confirmed on Stellar Testnet. You have 100 calls available.
+QR Studio API
+Developer   /   100 calls
+Paid
+Order AL-1042
+Paid with 0.60 test USDC + 0.40 INK
+Stellar receipt 84924008…0423f5d  ›
+View my purchases Open QR Studio

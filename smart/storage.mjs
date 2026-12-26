@@ -1,0 +1,39 @@
+﻿import { AsyncLocalStorage } from 'node:async_hooks';
+import { randomBytes, createCipheriv, createDecipheriv } from 'node:crypto';
+import { existsSync, mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { load, save } from '../network.mjs';
+import pg from 'pg';
+const url=process.env.ALIO_DATABASE_URL;
+export const durable=Boolean(url);
+const scope=new AsyncLocalStorage();
+const databaseName=name=>(process.env.VERCEL_ENV==='preview'?'preview/':'')+name;
+let queue=Promise.resolve();
+const pool=url?new pg.Pool({connectionString:url,max:3,connectionTimeoutMillis:10000,idleTimeoutMillis:10000}):null;
+function key(){const v=process.env.ALIO_STORAGE_KEY;if(!/^[a-fA-F0-9]{64}$/.test(v||''))throw Error('Set ALIO_STORAGE_KEY to 32 random bytes encoded as hex');return Buffer.from(v,'hex')}
+export function seal(value,name){const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key(),iv);cipher.setAAD(Buffer.from(name));const data=Buffer.concat([cipher.update(JSON.stringify(value),'utf8'),cipher.final()]);return Buffer.concat([iv,cipher.getAuthTag(),data]).toString('base64')}
+export function unseal(value,name){const data=Buffer.from(value,'base64');if(data.length<29)throw Error('Invalid stored record');const cipher=createDecipheriv('aes-256-gcm',key(),data.subarray(0,12));cipher.setAAD(Buffer.from(name));cipher.setAuthTag(data.subarray(12,28));return JSON.parse(Buffer.concat([cipher.update(data.subarray(28)),cipher.final()]).toString('utf8'))}
+export async function locked(fn){
+ if(scope.getStore())return fn();
+ if(pool){
+  key();const client=await pool.connect();let held=false;
+  try{const {rows}=await client.query('SELECT pg_try_advisory_lock(470019, 4319) AS acquired');held=rows[0].acquired;if(!held)throw Error('Another request is being checked. Try its status shortly.');return await scope.run({client},fn)}
+  finally{let failed=false;if(held)try{await client.query('SELECT pg_advisory_unlock(470019, 4319)')}catch{failed=true}client.release(failed)}
+ }
+ const prior=queue;let done;queue=new Promise(r=>done=r);await prior;
+ try{return await scope.run({local:true},fn)}finally{done()}
+}
+export async function readState(name){
+ if(!pool)return existsSync(name)?load(name):null;
+ name=databaseName(name);
+ const client=scope.getStore()?.client;if(!client)throw Error('Persistent reads require the request lock');
+ const {rows}=await client.query('SELECT ciphertext FROM alio_private.records WHERE record_key=$1',[name]);return rows.length?unseal(rows[0].ciphertext,name):null;
+}
+export async function writeState(name,value){
+ if(!pool){mkdirSync(dirname(name),{recursive:true,mode:0o700});save(name,value);return}
+ name=databaseName(name);
+ const client=scope.getStore()?.client;if(!client)throw Error('Persistent writes require the request lock');
+ await client.query('INSERT INTO alio_private.records(record_key,ciphertext) VALUES ($1,$2) ON CONFLICT(record_key) DO UPDATE SET ciphertext=excluded.ciphertext, updated_at=now()',[name,seal(value,name)]);
+}
+export async function checkStorage(){if(pool)await locked(async()=>{await scope.getStore().client.query('SELECT 1 FROM alio_private.records LIMIT 1')})}
+export async function closeStorage(){await pool?.end()}

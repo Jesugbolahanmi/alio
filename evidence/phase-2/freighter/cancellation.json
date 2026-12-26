@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-12-26T09:55:32.877Z",
+  "network": "Stellar Testnet",
+  "buyer": "GCAJFOO2EKOTNB477AHCTRAGYI4UJ4GOZVL6DXMI267UREP4ONRJ4WAN",
+  "product": "outline",
+  "unsignedTransactionHash": "c54ab1d4fcdc365e848c6a73103074c5eb1e6b47ffdb0ea1c24b78b5cf4bb580",
+  "transactionLookupHTTP": 404,
+  "buyerSequence": "27705807529312258",
+  "quotedTransactionSequence": "27705807529312259",
+  "sequenceUnchanged": true,
+  "buyerNativeBalance": "9998.8240273",
+  "spendableBefore": "9997.8240273",
+  "unchangedOrders": [
+    "qr-studio",
+    "signal"
+  ],
+  "submittedSignatureStored": false,
+  "walletAction": "Native UI click on Cancel in Varial transaction prompt",
+  "uiMessage": "Wallet signature cancelled or account changed",
+  "scope": "Single cancellation test; not proof of all wallet error states"
+}

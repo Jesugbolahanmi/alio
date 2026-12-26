@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-25T22:19:16.344Z",
+  "network": "testnet",
+  "issuerSources": [
+    "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+    "https://developers.circle.com/stablecoins/eurc-contract-addresses"
+  ],
+  "liquidity": "A: Pre-existing public SDEX liquidity, not provisioned by Alio in this assignment. Ultimate counterparty ownership is not independently established.",
+  "tests": [
+    {
+      "name": "Independently issued EURC converted to USDC",
+      "status": "blocked",
+      "reason": "EURC-to-USDC asks exist, but no executable XLM-to-EURC acquisition path for the disposable buyer. Circle faucet funding is required."
+    },
+    {
+      "name": "USDC plus EURC plus XLM atomically",
+      "status": "blocked",
+      "reason": "Buyer EURC acquisition unavailable"
+    }
+  ],
+  "error": "Independent EURC acquisition is unavailable; no replacement token or artificial liquidity was created"
+}

@@ -1,0 +1,531 @@
+{
+  "at": "2026-12-25T22:43:59.796Z",
+  "network": "testnet",
+  "baseline": {
+    "passed": 27,
+    "failed": 0,
+    "skipped": 0
+  },
+  "localSoftware": {
+    "passed": 52,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "regression-log.txt",
+    "note": "Fixture/unit/integration assertions; not live payment count"
+  },
+  "liveEngine": [
+    {
+      "name": "direct USDC",
+      "status": "pass",
+      "hash": "edbb3dfa5811c006b4d414c9e72c3111c4ac785f08138deaa4482f204aaeb3af"
+    },
+    {
+      "name": "native XLM conversion",
+      "status": "pass",
+      "hash": "29d5e0809b2b86b1fc18017291bcba743c5f0ebcbea64bb528998983c0542863"
+    },
+    {
+      "name": "two assets atomically",
+      "status": "pass",
+      "hash": "7dfb8583ec1c15e5c974d0c0bbb032496e3027b532716834537b5e7f0de8212f"
+    },
+    {
+      "name": "three assets atomically",
+      "status": "pass",
+      "hash": "a1f7b6df1d6ba2ef8c445c7808a1f22589deee2e1022f199898322e2e0a95f10"
+    }
+  ],
+  "liveRecovery": [
+    {
+      "name": "Independent merchant exact settlement",
+      "status": "pass",
+      "proof": {
+        "network": "testnet",
+        "paymentId": "46908c4e-a320-4e44-8b47-7eab190453c0",
+        "buyer": "GCHHAM3MUSTCGPTJEPKJD7HVTV3AAVOMDJ26D5TUBRNOWZIKBYILFSMN",
+        "merchant": "GA5GF6ISAPRZQR27U3RHP7DKQEHFQSWROO2HOXXQN2XYORPOYNQBRKNJ",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "spent": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "amount": "0.0300000",
+            "maximum": "0.0300000",
+            "delivered": "0.0300000"
+          }
+        ],
+        "hash": "3a021237c46bcf56c98ef03e2889f61dc2e0eb160fac8c2b1519aecfceb54eb5",
+        "innerHash": "bdd12c2423a988dafb2e2f924b8420898f8d8df6db5106fd3b743e80afcf9090",
+        "ledger": 6442584,
+        "at": "2026-12-25T22:09:39Z",
+        "fee": "200",
+        "feePayer": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+        "verified": true,
+        "settled": true
+      },
+      "merchantSource": "Separate automation-controlled merchant account; not a third-party business",
+      "webhook": "not configured; not claimed verified"
+    },
+    {
+      "name": "Duplicate submission and durable recovery",
+      "status": "pass",
+      "hash": "3a021237c46bcf56c98ef03e2889f61dc2e0eb160fac8c2b1519aecfceb54eb5",
+      "intent": "fd7df06b-ee61-4266-9157-3b0844639057"
+    },
+    {
+      "name": "Zero-XLM checkout and sponsored reserves",
+      "status": "pass",
+      "startingXLM": "0.0000000",
+      "finalXLM": "0.0000000",
+      "numSponsored": 4,
+      "feePayer": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+      "fee": "200"
+    },
+    {
+      "name": "Atomic failure after controlled liquidity withdrawal",
+      "status": "pass",
+      "hash": "c988b36df9209da037b49fad2dbb079bc5e0e49ed66755973594e3db596c0aa9",
+      "ledger": 6442587,
+      "merchantReceived": "0.0000000",
+      "customerAssetDebit": "0.0000000",
+      "fee": "300",
+      "feePayer": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+      "buyerSequenceBefore": "27670674696830977",
+      "buyerSequenceAfter": "27670674696830978",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c988b36df9209da037b49fad2dbb079bc5e0e49ed66755973594e3db596c0aa9",
+      "liquidity": "C: Alio-controlled INK offer deliberately withdrawn"
+    }
+  ],
+  "controlledFaults": [
+    {
+      "name": "Lost submission response",
+      "status": "pass",
+      "classification": "Real Testnet payment; application transport response deliberately failed after network success",
+      "submissions": 1,
+      "proof": {
+        "network": "testnet",
+        "paymentId": "318b5c45-af1b-418c-9c83-be710f10b97e",
+        "buyer": "GC6NGLXUL2ZCDRTA4AYCUPC72XWRT73RV55UO3J4KTCIAE7MHSO6TNZV",
+        "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "spent": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "amount": "0.0300000",
+            "maximum": "0.0300000",
+            "delivered": "0.0300000"
+          }
+        ],
+        "hash": "1d2ac8a33af7392c8f6d85f0964b34c76575d351ba14a3c7896df7c5f770f438",
+        "innerHash": "e4228081cff94b78a394e8896b7a393ef20139bd891d6f635102c13899bffd25",
+        "ledger": 6442863,
+        "at": "2026-12-25T22:32:54Z",
+        "fee": "200",
+        "feePayer": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+        "verified": true,
+        "settled": true
+      }
+    },
+    {
+      "name": "Paid product unavailable then restored",
+      "status": "pass",
+      "classification": "Existing actual settled Testnet receipt; local original bundle temporarily removed and restored in finally",
+      "hash": "3fec5e775819e96168cbbc9ccc774ecbe198467840e2ae778a9603c9170c896b",
+      "paidStatusRetained": true,
+      "deliveryPendingRecorded": true,
+      "redownloadDigest": "0387bd29ed8f7bb4215a51c51cdfcdb59ac64b1dcd41d1dce42dac2d2d42df60",
+      "newPaymentSubmissions": 0
+    }
+  ],
+  "merchantHTTP": [
+    {
+      "name": "Merchant API idempotent create",
+      "status": "pass"
+    },
+    {
+      "name": "Live quote, signing, submission and exact merchant settlement through HTTP",
+      "status": "pass"
+    },
+    {
+      "name": "Merchant receipt access isolation",
+      "status": "pass"
+    },
+    {
+      "name": "Duplicate HTTP submit returns original settlement",
+      "status": "pass"
+    },
+    {
+      "name": "Separate merchant fulfilment acknowledgement",
+      "status": "pass"
+    },
+    {
+      "name": "Concurrent checkouts using one buyer sequence",
+      "status": "pass",
+      "settled": 1,
+      "rejected": 1,
+      "merchantReceived": "0.0300000",
+      "hash": "da8df7d82f4cf3a9ba24aac7337bca874d28495a860929d346b346f8b17518f8"
+    }
+  ],
+  "previewBrowser": {
+    "origin": "https://alio-hb55sawg7-jesugbolahanmis-projects.vercel.app",
+    "mode": "live Testnet; no API mocking",
+    "checks": [
+      {
+        "name": "Browse product without wallet",
+        "status": "pass"
+      },
+      {
+        "name": "Disposable zero-XLM wallet funded on Testnet",
+        "status": "pass"
+      },
+      {
+        "name": "Actual balances discovered",
+        "status": "pass"
+      },
+      {
+        "name": "Real quote rendered on desktop and mobile",
+        "status": "pass"
+      },
+      {
+        "name": "Atomic split settled and product unlocked",
+        "status": "pass"
+      },
+      {
+        "name": "Original book bundle downloaded and SHA-256 verified",
+        "status": "pass"
+      },
+      {
+        "name": "Purchase history recovered after refresh",
+        "status": "pass"
+      }
+    ],
+    "downloadDigest": "0387bd29ed8f7bb4215a51c51cdfcdb59ac64b1dcd41d1dce42dac2d2d42df60"
+  },
+  "productionBrowser": {
+    "origin": "https://alio-sage.vercel.app",
+    "mode": "live Testnet; no API mocking",
+    "checks": [
+      {
+        "name": "Browse product without wallet",
+        "status": "pass"
+      },
+      {
+        "name": "Disposable zero-XLM wallet funded on Testnet",
+        "status": "pass"
+      },
+      {
+        "name": "Actual balances discovered",
+        "status": "pass"
+      },
+      {
+        "name": "Real quote rendered on desktop and mobile",
+        "status": "pass"
+      },
+      {
+        "name": "Atomic split settled and product unlocked",
+        "status": "pass"
+      },
+      {
+        "name": "Original book bundle downloaded and SHA-256 verified",
+        "status": "pass"
+      },
+      {
+        "name": "Purchase history recovered after refresh",
+        "status": "pass"
+      }
+    ],
+    "downloadDigest": "0387bd29ed8f7bb4215a51c51cdfcdb59ac64b1dcd41d1dce42dac2d2d42df60"
+  },
+  "productionRecovery": {
+    "origin": "https://alio-sage.vercel.app",
+    "status": "pass",
+    "newBrowserSession": true,
+    "afterDeployment": "https://alio-f3eo3kpma-jesugbolahanmis-projects.vercel.app",
+    "afterRedeployment": true,
+    "downloadDigest": "0387bd29ed8f7bb4215a51c51cdfcdb59ac64b1dcd41d1dce42dac2d2d42df60",
+    "additionalPayments": 0,
+    "responsiveWidths": [
+      320,
+      375,
+      390,
+      430,
+      768,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "orders": [
+      {
+        "sku": "pride-and-prejudice",
+        "hash": "cc8a150126146ae99c90383a610139a64afedacdc51420f07aac18b4dfaddf7d"
+      }
+    ]
+  },
+  "qr": {
+    "origin": "https://alio-hb55sawg7-jesugbolahanmis-projects.vercel.app",
+    "checks": [
+      {
+        "name": "QR Studio purchased with real Testnet settlement",
+        "status": "pass"
+      },
+      {
+        "name": "Verified entitlement issued a masked API key",
+        "status": "pass"
+      },
+      {
+        "name": "Real QR generated and one usage credit consumed",
+        "status": "pass"
+      },
+      {
+        "name": "Key replacement revoked old credential and preserved credits",
+        "status": "pass"
+      },
+      {
+        "name": "Real purchased Studio rendered at desktop and mobile widths",
+        "status": "pass"
+      }
+    ]
+  },
+  "qrScan": {
+    "status": "pass",
+    "decoder": "jsQR",
+    "decoded": "https://example.com/alio-testnet-verification",
+    "width": 230,
+    "height": 231
+  },
+  "dependencyAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "requiredScenarioCounts": {
+    "LIVE_TESTNET_VERIFIED": 13,
+    "BLOCKED": 2,
+    "HOSTED_PREVIEW_VERIFIED": 2,
+    "LOCALLY_VERIFIED": 7,
+    "NOT_RUN": 1,
+    "LIVE_SETTLEMENT_WITH_CONTROLLED_FAULT": 2,
+    "PARTIALLY_VERIFIED": 1,
+    "HOSTED_PRODUCTION_VERIFIED": 2
+  },
+  "requiredScenarios": [
+    {
+      "id": 1,
+      "name": "Direct USDC",
+      "status": "LIVE_TESTNET_VERIFIED",
+      "evidence": "stellar-testnet/payment-engine.json"
+    },
+    {
+      "id": 2,
+      "name": "Native XLM conversion",
+      "status": "LIVE_TESTNET_VERIFIED",
+      "evidence": "stellar-testnet/payment-engine.json"
+    },
+    {
+      "id": 3,
+      "name": "Independent third-party credit asset",
+      "status": "BLOCKED",
+      "evidence": "liquidity/independent-assets.json",
+      "note": "EURC acquisition path unavailable"
+    },
+    {
+      "id": 4,
+      "name": "Two-asset checkout",
+      "status": "LIVE_TESTNET_VERIFIED",
+      "evidence": "stellar-testnet/payment-engine.json"
+    },
+    {
+      "id": 5,
+      "name": "Three-asset checkout",
+      "status": "LIVE_TESTNET_VERIFIED",
+      "evidence": "stellar-testnet/payment-engine.json",
+      "note": "INK is controlled liquidity"
+    },
+    {
+      "id": 6,
+      "name": "Partial balance consumption",
+      "status": "LIVE_TESTNET_VERIFIED",
+      "evidence": "stellar-testnet/payment-engine.json"
+    },
+    {
+      "id": 7,
+      "name": "Automatic allocation",
+      "status": "HOSTED_PREVIEW_VERIFIED",
+      "evidence": "hosted-checkout/preview/browser.json"
+    },
+    {
+      "id": 8,
+      "name": "Manual exclusions and caps",
+      "status": "LIVE_TESTNET_VERIFIED",
+      "evidence": "stellar-testnet/payment-engine.json",
+      "note": "Engine/API preferences verified; full manual UI incomplete"
+    },
+    {
+      "id": 9,
+      "name": "Sponsored network fees",
+      "status": "LIVE_TESTNET_VERIFIED",
+      "evidence": "recovery/live-results.json"
+    },
+    {
+      "id": 10,
+      "name": "Zero-XLM buyer",
+      "status": "LIVE_TESTNET_VERIFIED",
+      "evidence": "recovery/live-results.json"
+    },
+    {
+      "id": 11,
+      "name": "Insufficient balance",
+      "status": "LOCALLY_VERIFIED",
+      "evidence": "regression-log.txt"
+    },
+    {
+      "id": 12,
+      "name": "Insufficient liquidity",
+      "status": "LOCALLY_VERIFIED",
+      "evidence": "regression-log.txt",
+      "note": "Live liquidity withdrawal separately tested under atomic failure"
+    },
+    {
+      "id": 13,
+      "name": "Expired quote",
+      "status": "LOCALLY_VERIFIED",
+      "evidence": "regression-log.txt"
+    },
+    {
+      "id": 14,
+      "name": "Price movement and maxima",
+      "status": "LOCALLY_VERIFIED",
+      "evidence": "regression-log.txt",
+      "note": "Controlled book-depth/slippage and envelope checks; live price-movement test not run"
+    },
+    {
+      "id": 15,
+      "name": "Atomic failure",
+      "status": "LIVE_TESTNET_VERIFIED",
+      "evidence": "recovery/live-results.json"
+    },
+    {
+      "id": 16,
+      "name": "Duplicate submission",
+      "status": "LIVE_TESTNET_VERIFIED",
+      "evidence": "merchant/http-results.json"
+    },
+    {
+      "id": 17,
+      "name": "Transaction replay into another intent",
+      "status": "LOCALLY_VERIFIED",
+      "evidence": "regression-log.txt",
+      "note": "Sponsor rejects reusing the signed transaction with another intent ID; not a separate live replay submission"
+    },
+    {
+      "id": 18,
+      "name": "Actual wallet rejection",
+      "status": "NOT_RUN",
+      "evidence": null,
+      "note": "Requires supported wallet extension interaction"
+    },
+    {
+      "id": 19,
+      "name": "Post-submit network interruption",
+      "status": "LIVE_SETTLEMENT_WITH_CONTROLLED_FAULT",
+      "evidence": "recovery/fault-results.json",
+      "note": "Application response deliberately failed after actual Testnet settlement; reconciled with exactly one submission"
+    },
+    {
+      "id": 20,
+      "name": "Browser refresh",
+      "status": "HOSTED_PREVIEW_VERIFIED",
+      "evidence": "hosted-checkout/preview/browser.json"
+    },
+    {
+      "id": 21,
+      "name": "Forced fulfilment failure",
+      "status": "LIVE_SETTLEMENT_WITH_CONTROLLED_FAULT",
+      "evidence": "recovery/fault-results.json",
+      "note": "Existing actual settled receipt reconciled while the local bundle was unavailable; bundle restored and digest checked without another charge"
+    },
+    {
+      "id": 22,
+      "name": "Protected purchase access",
+      "status": "LOCALLY_VERIFIED",
+      "evidence": "marketplace-checkout/public-order.json",
+      "note": "Authorized bundle downloaded and unrelated generated account refused"
+    },
+    {
+      "id": 23,
+      "name": "Independent merchant",
+      "status": "PARTIALLY_VERIFIED",
+      "evidence": "merchant/http-results.json",
+      "note": "Separate recipient and API verified; external webhook delivery outstanding"
+    },
+    {
+      "id": 24,
+      "name": "Internal x402",
+      "status": "LIVE_TESTNET_VERIFIED",
+      "evidence": "x402-live/browser.json"
+    },
+    {
+      "id": 25,
+      "name": "External x402",
+      "status": "LIVE_TESTNET_VERIFIED",
+      "evidence": "x402-live/browser.json"
+    },
+    {
+      "id": 26,
+      "name": "Reloadly sandbox",
+      "status": "BLOCKED",
+      "evidence": null,
+      "note": "Missing private sandbox credentials; supplier sequence also needs refactor"
+    },
+    {
+      "id": 27,
+      "name": "Concurrent checkout",
+      "status": "LIVE_TESTNET_VERIFIED",
+      "evidence": "merchant/http-results.json",
+      "note": "Two simultaneous submissions with one buyer sequence produce one settlement and one stale-quote rejection"
+    },
+    {
+      "id": 28,
+      "name": "Hosted buyer checkout",
+      "status": "HOSTED_PRODUCTION_VERIFIED",
+      "evidence": "hosted-checkout/production/browser.json"
+    },
+    {
+      "id": 29,
+      "name": "Network isolation",
+      "status": "LOCALLY_VERIFIED",
+      "evidence": "regression-log.txt",
+      "note": "Mainnet transaction configuration rejected without submission"
+    },
+    {
+      "id": 30,
+      "name": "Hosted new session and restart recovery",
+      "status": "HOSTED_PRODUCTION_VERIFIED",
+      "evidence": "hosted-checkout/production/recovery.json",
+      "note": "New browser session and protected re-download succeeded after a subsequent production deployment, with zero additional payments"
+    }
+  ],
+  "note": "Assertions overlap and sometimes share a transaction. Counts must not be represented as unique payments. Missing scenarios are not completion claims."
+}

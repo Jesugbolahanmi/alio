@@ -1,0 +1,35 @@
+{
+  "origin": "http://127.0.0.1:4319",
+  "mode": "live Testnet; no API mocking",
+  "checks": [
+    {
+      "name": "Browse product without wallet",
+      "status": "pass"
+    },
+    {
+      "name": "Disposable zero-XLM wallet funded on Testnet",
+      "status": "pass"
+    },
+    {
+      "name": "Actual balances discovered",
+      "status": "pass"
+    },
+    {
+      "name": "Real quote rendered on desktop and mobile",
+      "status": "pass"
+    },
+    {
+      "name": "Atomic split settled and product unlocked",
+      "status": "pass"
+    },
+    {
+      "name": "Original book bundle downloaded and SHA-256 verified",
+      "status": "pass"
+    },
+    {
+      "name": "Purchase history recovered after refresh",
+      "status": "pass"
+    }
+  ],
+  "downloadDigest": "0387bd29ed8f7bb4215a51c51cdfcdb59ac64b1dcd41d1dce42dac2d2d42df60"
+}

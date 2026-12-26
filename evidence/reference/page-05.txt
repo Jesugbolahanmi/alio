@@ -1,0 +1,20 @@
+ALIO    /    UI CONCEPT Wallet  /  Choose a payment split DESKTOP    /    05
+The top-right amount shows spending power. The buyer can cap the INK used for this purchase. ‹ ••• ›
+alio Store API services Gift cards Purchases Stellar Testnet $ 1.00 S
+How would you like to pay?
+Alio uses your test USDC first. INK is store credit that can cover the difference.
+Available balances
+$ Test USDC 0.60
+I INK store credit 0.40
+Maximum store credit to use
+0.40 INK    /    Max
+At this rate, 0.40 INK covers 0.40 test USDC.
+You’ll review the final amount before signing.
+QR Studio API
+Developer   /   100 calls
+Product price 1.00 test USDC
+Pay from wallet 0.60 test USDC
+Use store credit 0.40 INK
+Network fee Alio pays
+Review payment
+See a low balance example

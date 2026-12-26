@@ -1,0 +1,29 @@
+{
+  "pub": {
+    "s": "GCJURHTDAZXGUEWRMC674LUHH5O4H4BYD66AHGEIAOTHS2KGTGKKKU3T",
+    "i": "GA4O7J3UDCKZU56XJGTLCHRROT3URJZNVWB2AKYX5AMPRHJ2SEYEWEYE",
+    "m": "GBUF3GWQ66TMZPHDZ4YDVSHQLBRKAMOMEPE5CCQTSO5I7OQIGTC34KMB",
+    "v": "GBRQ2ZOO454PO54ZCADVQM4BQYZ5NHUCMCOG57O7MHXVAAAHNIG24Z5K"
+  },
+  "mode": "demo",
+  "status": "ready",
+  "b": "GBOYSF5ZGI6A3EXK2Y2K6BJTS3PKUPPZVF675JZA7NBZIVXLCSSAK4FU",
+  "reason": null,
+  "cards": [],
+  "services": [],
+  "active": null,
+  "orders": [
+    {
+      "sku": "pride-and-prejudice",
+      "hash": "cc8a150126146ae99c90383a610139a64afedacdc51420f07aac18b4dfaddf7d",
+      "fee": "300",
+      "spent": {
+        "USDC": "0.6000000",
+        "INK": "0.4000000"
+      },
+      "fulfilment": "ready",
+      "paymentId": "c7d85cea-7f43-4264-a9cf-d05ccad5c754",
+      "ledger": 6442926
+    }
+  ]
+}

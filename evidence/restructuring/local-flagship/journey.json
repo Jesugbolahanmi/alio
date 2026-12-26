@@ -1,0 +1,89 @@
+{
+  "origin": "http://127.0.0.1:4319",
+  "network": "Stellar Testnet",
+  "checks": [
+    {
+      "name": "Homepage CTA reaches standalone Checkout",
+      "status": "pass"
+    },
+    {
+      "name": "Actual zero-XLM disposable Testnet wallet set up",
+      "status": "pass"
+    },
+    {
+      "name": "Two real asset balances prepared; neither can pay 10 USDC alone; controlled INK liquidity disclosed",
+      "status": "pass"
+    },
+    {
+      "name": "Live allocation review includes expected and maximum source spending",
+      "status": "pass"
+    },
+    {
+      "name": "Atomic payment independently settled and resource unlocked",
+      "status": "pass"
+    },
+    {
+      "name": "Actual paid resource downloaded",
+      "status": "pass"
+    },
+    {
+      "name": "Authenticated receipt displays verified ledger execution",
+      "status": "pass"
+    },
+    {
+      "name": "Activity restores merchant payment after refresh",
+      "status": "pass"
+    },
+    {
+      "name": "Activity deep link opens private payment details",
+      "status": "pass"
+    },
+    {
+      "name": "No browser JavaScript errors during complete journey",
+      "status": "pass"
+    }
+  ],
+  "proof": {
+    "network": "testnet",
+    "paymentId": "3249b3a1-ac05-476a-90eb-91b021166908",
+    "buyer": "GCQ5UW3VQJQ36AV5OI5DKNS7JRIYLMKQDYNYSIA4S77MCF562BXLY5P7",
+    "merchant": "GAYVQW3UQGK2G434JAKLTV6KT6FPCBC7WRM4BNBGTCM2YNVRJWQZWJA7",
+    "settlement": {
+      "type": "credit_alphanum4",
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "amount": "10.0000000",
+    "spent": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "3.0000000",
+        "maximum": "3.0000000",
+        "delivered": "3.0000000"
+      },
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "INK",
+          "issuer": "GDVNSIEYPBJ7CNKGAZWOZDPCLD237B4C5QZXPD34JGVST7HBEQPQNS5T"
+        },
+        "amount": "7.0000000",
+        "maximum": "7.0000000",
+        "delivered": "7.0000000"
+      }
+    ],
+    "hash": "e606bb34aa217db838d1570ae02f58ef2e77b10ee6a2bf4858049fef7ca9f810",
+    "innerHash": "381afa50a50285f0eb418e8fb55aa1d064a7e20eabe0a2fdf92ba7043ec8a614",
+    "ledger": 6450126,
+    "at": "2026-12-26T08:38:10Z",
+    "fee": "300",
+    "feePayer": "GAN73JQB5V3ZMSATNQOPEUDCXX2WP7WYX4C22Q5PINMRFH56CBVKFTHH",
+    "verified": true,
+    "settled": true
+  },
+  "paymentURL": "http://127.0.0.1:4319/receipt/85af9dab-a92c-4201-8e28-517a93238084"
+}

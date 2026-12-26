@@ -1,0 +1,18 @@
+{
+  "origin": "http://127.0.0.1:4319",
+  "mode": "live Testnet",
+  "tests": [
+    {
+      "name": "club",
+      "status": "pass",
+      "responseVisible": true,
+      "receiptURL": "https://horizon-testnet.stellar.org/transactions/c656f188ab69ee5581a516abc22d2299e151d226e5bd8b73f82f3a2f378fc385"
+    },
+    {
+      "name": "remote",
+      "status": "pass",
+      "responseVisible": true,
+      "receiptURL": "https://horizon-testnet.stellar.org/transactions/ff1f37cb0e5c0d7f3a94e2ce409918eaefdc44fd27996119160b37117b7da98e"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-25",
+  "command": "npm test",
+  "kind": "local automated regression tests using existing fixture data",
+  "baselineCommit": "c4c2f74",
+  "passed": 27,
+  "failed": 0,
+  "skipped": 0,
+  "liveNetworkTests": false
+}

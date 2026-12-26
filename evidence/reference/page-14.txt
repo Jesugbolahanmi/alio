@@ -1,0 +1,26 @@
+ALIO    /    UI CONCEPT Gift cards  /  From approval to code SANDBOX CONCEPT    /    14
+Simulated supplier journey. If the supplier accepts the order but Stellar payment fails, Alio carries the inventory cost. ‹ ••• ›
+alio Store API services Gift cards Purchases Stellar Testnet $ 10.00 S
+A $5 sample voucher
+Check the redemption country before signing. The preview below shows three stages of the same order.
+01    Review
+US only
+Pay 5 test USDC from your
+10 test USDC balance. The
+voucher is a sandbox sample.
+US   /   $5 voucher
+Sign and authorize
+02    Supplier check
+Waiting for a code
+Alio requests the voucher
+before submitting payment.
+Do not order it again.
+Payment not submitted
+Check existing order
+03    Confirmed
+Voucher ready
+Payment confirmed. You
+have 5 test USDC left. Reveal
+the sample code privately.
+••••  ••••  ••••
+Show sandbox code

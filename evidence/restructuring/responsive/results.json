@@ -1,0 +1,465 @@
+{
+  "origin": "http://127.0.0.1:4319",
+  "viewports": [
+    {
+      "route": "/",
+      "width": 320,
+      "noOverflow": true
+    },
+    {
+      "route": "/",
+      "width": 375,
+      "noOverflow": true
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "noOverflow": true
+    },
+    {
+      "route": "/",
+      "width": 430,
+      "noOverflow": true
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "noOverflow": true
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "noOverflow": true
+    },
+    {
+      "route": "/",
+      "width": 1280,
+      "noOverflow": true
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "noOverflow": true
+    },
+    {
+      "route": "/",
+      "width": 1920,
+      "noOverflow": true
+    },
+    {
+      "route": "/checkout",
+      "width": 320,
+      "noOverflow": true
+    },
+    {
+      "route": "/checkout",
+      "width": 375,
+      "noOverflow": true
+    },
+    {
+      "route": "/checkout",
+      "width": 390,
+      "noOverflow": true
+    },
+    {
+      "route": "/checkout",
+      "width": 430,
+      "noOverflow": true
+    },
+    {
+      "route": "/checkout",
+      "width": 768,
+      "noOverflow": true
+    },
+    {
+      "route": "/checkout",
+      "width": 1024,
+      "noOverflow": true
+    },
+    {
+      "route": "/checkout",
+      "width": 1280,
+      "noOverflow": true
+    },
+    {
+      "route": "/checkout",
+      "width": 1440,
+      "noOverflow": true
+    },
+    {
+      "route": "/checkout",
+      "width": 1920,
+      "noOverflow": true
+    },
+    {
+      "route": "/store",
+      "width": 320,
+      "noOverflow": true
+    },
+    {
+      "route": "/store",
+      "width": 375,
+      "noOverflow": true
+    },
+    {
+      "route": "/store",
+      "width": 390,
+      "noOverflow": true
+    },
+    {
+      "route": "/store",
+      "width": 430,
+      "noOverflow": true
+    },
+    {
+      "route": "/store",
+      "width": 768,
+      "noOverflow": true
+    },
+    {
+      "route": "/store",
+      "width": 1024,
+      "noOverflow": true
+    },
+    {
+      "route": "/store",
+      "width": 1280,
+      "noOverflow": true
+    },
+    {
+      "route": "/store",
+      "width": 1440,
+      "noOverflow": true
+    },
+    {
+      "route": "/store",
+      "width": 1920,
+      "noOverflow": true
+    },
+    {
+      "route": "/store/products/qr-studio",
+      "width": 320,
+      "noOverflow": true
+    },
+    {
+      "route": "/store/products/qr-studio",
+      "width": 375,
+      "noOverflow": true
+    },
+    {
+      "route": "/store/products/qr-studio",
+      "width": 390,
+      "noOverflow": true
+    },
+    {
+      "route": "/store/products/qr-studio",
+      "width": 430,
+      "noOverflow": true
+    },
+    {
+      "route": "/store/products/qr-studio",
+      "width": 768,
+      "noOverflow": true
+    },
+    {
+      "route": "/store/products/qr-studio",
+      "width": 1024,
+      "noOverflow": true
+    },
+    {
+      "route": "/store/products/qr-studio",
+      "width": 1280,
+      "noOverflow": true
+    },
+    {
+      "route": "/store/products/qr-studio",
+      "width": 1440,
+      "noOverflow": true
+    },
+    {
+      "route": "/store/products/qr-studio",
+      "width": 1920,
+      "noOverflow": true
+    },
+    {
+      "route": "/developers",
+      "width": 320,
+      "noOverflow": true
+    },
+    {
+      "route": "/developers",
+      "width": 375,
+      "noOverflow": true
+    },
+    {
+      "route": "/developers",
+      "width": 390,
+      "noOverflow": true
+    },
+    {
+      "route": "/developers",
+      "width": 430,
+      "noOverflow": true
+    },
+    {
+      "route": "/developers",
+      "width": 768,
+      "noOverflow": true
+    },
+    {
+      "route": "/developers",
+      "width": 1024,
+      "noOverflow": true
+    },
+    {
+      "route": "/developers",
+      "width": 1280,
+      "noOverflow": true
+    },
+    {
+      "route": "/developers",
+      "width": 1440,
+      "noOverflow": true
+    },
+    {
+      "route": "/developers",
+      "width": 1920,
+      "noOverflow": true
+    },
+    {
+      "route": "/merchants",
+      "width": 320,
+      "noOverflow": true
+    },
+    {
+      "route": "/merchants",
+      "width": 375,
+      "noOverflow": true
+    },
+    {
+      "route": "/merchants",
+      "width": 390,
+      "noOverflow": true
+    },
+    {
+      "route": "/merchants",
+      "width": 430,
+      "noOverflow": true
+    },
+    {
+      "route": "/merchants",
+      "width": 768,
+      "noOverflow": true
+    },
+    {
+      "route": "/merchants",
+      "width": 1024,
+      "noOverflow": true
+    },
+    {
+      "route": "/merchants",
+      "width": 1280,
+      "noOverflow": true
+    },
+    {
+      "route": "/merchants",
+      "width": 1440,
+      "noOverflow": true
+    },
+    {
+      "route": "/merchants",
+      "width": 1920,
+      "noOverflow": true
+    },
+    {
+      "route": "/activity",
+      "width": 320,
+      "noOverflow": true
+    },
+    {
+      "route": "/activity",
+      "width": 375,
+      "noOverflow": true
+    },
+    {
+      "route": "/activity",
+      "width": 390,
+      "noOverflow": true
+    },
+    {
+      "route": "/activity",
+      "width": 430,
+      "noOverflow": true
+    },
+    {
+      "route": "/activity",
+      "width": 768,
+      "noOverflow": true
+    },
+    {
+      "route": "/activity",
+      "width": 1024,
+      "noOverflow": true
+    },
+    {
+      "route": "/activity",
+      "width": 1280,
+      "noOverflow": true
+    },
+    {
+      "route": "/activity",
+      "width": 1440,
+      "noOverflow": true
+    },
+    {
+      "route": "/activity",
+      "width": 1920,
+      "noOverflow": true
+    },
+    {
+      "route": "/gift-cards",
+      "width": 320,
+      "noOverflow": true
+    },
+    {
+      "route": "/gift-cards",
+      "width": 375,
+      "noOverflow": true
+    },
+    {
+      "route": "/gift-cards",
+      "width": 390,
+      "noOverflow": true
+    },
+    {
+      "route": "/gift-cards",
+      "width": 430,
+      "noOverflow": true
+    },
+    {
+      "route": "/gift-cards",
+      "width": 768,
+      "noOverflow": true
+    },
+    {
+      "route": "/gift-cards",
+      "width": 1024,
+      "noOverflow": true
+    },
+    {
+      "route": "/gift-cards",
+      "width": 1280,
+      "noOverflow": true
+    },
+    {
+      "route": "/gift-cards",
+      "width": 1440,
+      "noOverflow": true
+    },
+    {
+      "route": "/gift-cards",
+      "width": 1920,
+      "noOverflow": true
+    },
+    {
+      "route": "/services",
+      "width": 320,
+      "noOverflow": true
+    },
+    {
+      "route": "/services",
+      "width": 375,
+      "noOverflow": true
+    },
+    {
+      "route": "/services",
+      "width": 390,
+      "noOverflow": true
+    },
+    {
+      "route": "/services",
+      "width": 430,
+      "noOverflow": true
+    },
+    {
+      "route": "/services",
+      "width": 768,
+      "noOverflow": true
+    },
+    {
+      "route": "/services",
+      "width": 1024,
+      "noOverflow": true
+    },
+    {
+      "route": "/services",
+      "width": 1280,
+      "noOverflow": true
+    },
+    {
+      "route": "/services",
+      "width": 1440,
+      "noOverflow": true
+    },
+    {
+      "route": "/services",
+      "width": 1920,
+      "noOverflow": true
+    },
+    {
+      "route": "/help",
+      "width": 320,
+      "noOverflow": true
+    },
+    {
+      "route": "/help",
+      "width": 375,
+      "noOverflow": true
+    },
+    {
+      "route": "/help",
+      "width": 390,
+      "noOverflow": true
+    },
+    {
+      "route": "/help",
+      "width": 430,
+      "noOverflow": true
+    },
+    {
+      "route": "/help",
+      "width": 768,
+      "noOverflow": true
+    },
+    {
+      "route": "/help",
+      "width": 1024,
+      "noOverflow": true
+    },
+    {
+      "route": "/help",
+      "width": 1280,
+      "noOverflow": true
+    },
+    {
+      "route": "/help",
+      "width": 1440,
+      "noOverflow": true
+    },
+    {
+      "route": "/help",
+      "width": 1920,
+      "noOverflow": true
+    }
+  ],
+  "checks": [
+    "Store empty search",
+    "Preserved category filtering",
+    "Keyboard skip navigation",
+    "Mobile drawer routes and closes",
+    "Legacy product hash",
+    "Browser back and direct refresh"
+  ],
+  "errors": [],
+  "status": "pass"
+}

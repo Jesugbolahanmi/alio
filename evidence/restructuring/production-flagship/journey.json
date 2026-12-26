@@ -1,0 +1,256 @@
+{
+  "origin": "https://alio-sage.vercel.app",
+  "network": "Stellar Testnet",
+  "checks": [
+    {
+      "name": "Homepage CTA reaches standalone Checkout",
+      "status": "pass"
+    },
+    {
+      "name": "Actual zero-XLM disposable Testnet wallet set up",
+      "status": "pass"
+    },
+    {
+      "name": "Hosted Store purchase delivers original verified book bundle",
+      "status": "pass"
+    },
+    {
+      "name": "Two real asset balances prepared; neither can pay 10 USDC alone; controlled INK liquidity disclosed",
+      "status": "pass"
+    },
+    {
+      "name": "Live allocation review includes expected and maximum source spending",
+      "status": "pass"
+    },
+    {
+      "name": "Atomic payment independently settled and resource unlocked",
+      "status": "pass"
+    },
+    {
+      "name": "Actual paid resource downloaded",
+      "status": "pass"
+    },
+    {
+      "name": "Authenticated receipt displays verified ledger execution",
+      "status": "pass"
+    },
+    {
+      "name": "Activity restores merchant payment after refresh",
+      "status": "pass"
+    },
+    {
+      "name": "Activity deep link opens private payment details",
+      "status": "pass"
+    },
+    {
+      "name": "No browser JavaScript errors during complete journey",
+      "status": "pass"
+    }
+  ],
+  "storeDownloadDigest": "0387bd29ed8f7bb4215a51c51cdfcdb59ac64b1dcd41d1dce42dac2d2d42df60",
+  "startingBalances": {
+    "balances": {
+      "USDC": "9.6000000",
+      "INK": "0.4000000",
+      "XLM": "0.0000000"
+    },
+    "floor": "0.0000000",
+    "discovered": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "INK",
+          "issuer": "GA4O7J3UDCKZU56XJGTLCHRROT3URJZNVWB2AKYX5AMPRHJ2SEYEWEYE"
+        },
+        "balance": "0.4000000",
+        "spendable": "0.4000000",
+        "sellingLiabilities": "0.0000000",
+        "buyingLiabilities": "0.0000000",
+        "receivingCapacity": "19.6000000",
+        "reserve": null,
+        "authorized": true,
+        "trustline": "present",
+        "eligible": true,
+        "reason": null
+      },
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "balance": "9.6000000",
+        "spendable": "9.6000000",
+        "sellingLiabilities": "0.0000000",
+        "buyingLiabilities": "0.0000000",
+        "receivingCapacity": "10.4000000",
+        "reserve": null,
+        "authorized": true,
+        "trustline": "present",
+        "eligible": true,
+        "reason": null
+      },
+      {
+        "asset": {
+          "type": "native",
+          "code": "XLM"
+        },
+        "balance": "0.0000000",
+        "spendable": "0.0000000",
+        "sellingLiabilities": "0.0000000",
+        "buyingLiabilities": "0.0000000",
+        "receivingCapacity": null,
+        "reserve": "0.0000000",
+        "authorized": true,
+        "trustline": "not required",
+        "eligible": false,
+        "reason": "No spendable balance"
+      }
+    ],
+    "assets": [
+      {
+        "asset_type": "credit_alphanum4",
+        "asset_code": "INK",
+        "asset_issuer": "GA4O7J3UDCKZU56XJGTLCHRROT3URJZNVWB2AKYX5AMPRHJ2SEYEWEYE",
+        "balance": "0.4000000",
+        "is_authorized": true
+      },
+      {
+        "asset_type": "credit_alphanum4",
+        "asset_code": "USDC",
+        "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+        "balance": "9.6000000",
+        "is_authorized": true
+      },
+      {
+        "asset_type": "native",
+        "balance": "0.0000000"
+      }
+    ],
+    "mode": "demo"
+  },
+  "finalBalances": {
+    "balances": {
+      "USDC": "0.0000000",
+      "INK": "0.0000000",
+      "XLM": "0.0000000"
+    },
+    "floor": "0.0000000",
+    "discovered": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "INK",
+          "issuer": "GA4O7J3UDCKZU56XJGTLCHRROT3URJZNVWB2AKYX5AMPRHJ2SEYEWEYE"
+        },
+        "balance": "0.0000000",
+        "spendable": "0.0000000",
+        "sellingLiabilities": "0.0000000",
+        "buyingLiabilities": "0.0000000",
+        "receivingCapacity": "20.0000000",
+        "reserve": null,
+        "authorized": true,
+        "trustline": "present",
+        "eligible": false,
+        "reason": "No spendable balance"
+      },
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "balance": "0.0000000",
+        "spendable": "0.0000000",
+        "sellingLiabilities": "0.0000000",
+        "buyingLiabilities": "0.0000000",
+        "receivingCapacity": "20.0000000",
+        "reserve": null,
+        "authorized": true,
+        "trustline": "present",
+        "eligible": false,
+        "reason": "No spendable balance"
+      },
+      {
+        "asset": {
+          "type": "native",
+          "code": "XLM"
+        },
+        "balance": "0.0000000",
+        "spendable": "0.0000000",
+        "sellingLiabilities": "0.0000000",
+        "buyingLiabilities": "0.0000000",
+        "receivingCapacity": null,
+        "reserve": "0.0000000",
+        "authorized": true,
+        "trustline": "not required",
+        "eligible": false,
+        "reason": "No spendable balance"
+      }
+    ],
+    "assets": [
+      {
+        "asset_type": "credit_alphanum4",
+        "asset_code": "INK",
+        "asset_issuer": "GA4O7J3UDCKZU56XJGTLCHRROT3URJZNVWB2AKYX5AMPRHJ2SEYEWEYE",
+        "balance": "0.0000000",
+        "is_authorized": true
+      },
+      {
+        "asset_type": "credit_alphanum4",
+        "asset_code": "USDC",
+        "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+        "balance": "0.0000000",
+        "is_authorized": true
+      },
+      {
+        "asset_type": "native",
+        "balance": "0.0000000"
+      }
+    ],
+    "mode": "demo"
+  },
+  "proof": {
+    "network": "testnet",
+    "paymentId": "0f43051c-9973-4752-8454-3ec76382f6a6",
+    "buyer": "GBOKSPRVK4O2WTGH35LPLOMUGIWIZLO74556H5VQKFIYG4WJJQPXXCRP",
+    "merchant": "GBRQ2ZOO454PO54ZCADVQM4BQYZ5NHUCMCOG57O7MHXVAAAHNIG24Z5K",
+    "settlement": {
+      "type": "credit_alphanum4",
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "amount": "10.0000000",
+    "spent": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "9.6000000",
+        "maximum": "9.6000000",
+        "delivered": "9.6000000"
+      },
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "INK",
+          "issuer": "GA4O7J3UDCKZU56XJGTLCHRROT3URJZNVWB2AKYX5AMPRHJ2SEYEWEYE"
+        },
+        "amount": "0.4000000",
+        "maximum": "0.4000000",
+        "delivered": "0.4000000"
+      }
+    ],
+    "hash": "0bfb57fa16ed492741cf189a2226a3da8655c888293a06192b0a2d9b84f9e177",
+    "innerHash": "303946c5f2f5d946c518bebd5c47a7e7f7ba41e5988065287d3248d15150634a",
+    "ledger": 6450351,
+    "at": "2026-12-26T08:56:55Z",
+    "fee": "300",
+    "feePayer": "GCJURHTDAZXGUEWRMC674LUHH5O4H4BYD66AHGEIAOTHS2KGTGKKKU3T",
+    "verified": true,
+    "settled": true
+  },
+  "paymentURL": "https://alio-sage.vercel.app/receipt/7e7eccad-40ba-4f38-a2a7-d9d467b5414c"
+}

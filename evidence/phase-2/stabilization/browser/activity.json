@@ -1,0 +1,15 @@
+{
+  "classification": "Mocked UI state; no real supplier order or payment",
+  "checks": [
+    {
+      "name": "Ready filter excludes delivery-pending gift",
+      "pass": true,
+      "visibleText": "Activity\n\nYour store purchases, API responses and merchant payments. Payment and delivery are tracked separately.\n\nAll orders\nStore\nMerchant payments\nAPI services\nGift cards\nReady\nNeeds review\nNo completed deliveries yet\n\nYour purchases and delivery updates will appear here.\n\nNo completed deliveries yet\n\nYour purchases and delivery updates will appear here."
+    },
+    {
+      "name": "Needs review includes paid delivery-pending gift",
+      "pass": true,
+      "visibleText": "Activity\n\nYour store purchases, API responses and merchant payments. Payment and delivery are tracked separately.\n\nAll orders\nStore\nMerchant payments\nAPI services\nGift cards\nReady\nNeeds review\nGift card\nSynthetic pending gift\n\nSandbox voucher\n\naaaaaaaaaaaa\nProcessing delivery\nCheck delivery\nReceipt"
+    }
+  ]
+}

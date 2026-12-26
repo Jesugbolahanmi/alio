@@ -1,0 +1,21 @@
+ALIO    /    UI CONCEPT API services  /  Pay per request DESKTOP    /    11
+Separate demo after a test top-up. The external endpoint returns a test confirmation. It does not issue a reusable key. ‹ ••• ›
+alio Store API services Gift cards Purchases Stellar Testnet $ 10.00 S
+Pay for one response
+Choose a service. Each request needs your approval and uses test USDC only.
+Book club kit
+Alio  /  Ten reading activities
+0.01 test USDC
+402.md test response
+wallet.402.md  /  Test confirmation
+0.05 test USDC
+Review API payment
+Provider wallet.402.md
+Price 0.05 test USDC
+Network fee Sponsored
+Balance if paid 9.95 test USDC
+Stellar records the transfer. The provider sends
+its JSON response separately.
+Pay 0.05 test USDCWhat is x402?
+An API can ask for payment before it sends data.
+Alio shows the price before you approve it.

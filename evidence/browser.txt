@@ -1,0 +1,114 @@
+http://127.0.0.1:4319 | Alio · Testnet only
+WALLET · GD5AF2…TFERBF
+Pride and Prejudice
+
+Seller price · 1 test USDC
+
+Maximum store credit to use (INK)
+
+Alio uses available USDC first. Store credit covers the rest at up to 1 INK per test USDC.
+
+Review paymentAdd 10 test USDC (once)
+Order not confirmed
+PASS. Unpaid download refused for pride-and-prejudice
+No affordable split. Check store credit, your limit and available offers. Nothing submitted.
+WALLET · GD5AF2…TFERBF
+Pride and Prejudice
+
+Seller price · 1 test USDC
+
+Maximum store credit to use (INK)
+
+Alio uses available USDC first. Store credit covers the rest at up to 1 INK per test USDC.
+
+No affordable split. Check store credit, your limit and available offers. Nothing submitted.
+Check wallet and orders
+WALLET · GD5AF2…TFERBF
+Pride and Prejudice
+
+Seller price · 1 test USDC
+
+Maximum store credit to use (INK)
+
+Alio uses available USDC first. Store credit covers the rest at up to 1 INK per test USDC.
+
+Review paymentAdd 10 test USDC (once)
+WALLET · GD5AF2…TFERBF
+Pride and Prejudice
+
+Available · 0.6 USDC · 0.4 INK · 0 XLM
+
+MAXIMUM YOU PAY
+0.6 USDC
+→ 0.6 USDC
+0.4 INK
+→ 0.4 USDC
+Your network fee
+0 XLM
+
+Alio receives
+
+1 test USDC
+Alio covers the fee
+Payment details
+
+Approve within 86 seconds.
+
+Sign and pay on TestnetCancel quote
+WALLET · GD5AF2…TFERBF
+Pride and Prejudice
+
+Seller price · 1 test USDC
+
+Maximum store credit to use (INK)
+
+Alio uses available USDC first. Store credit covers the rest at up to 1 INK per test USDC.
+
+Review paymentAdd 10 test USDC (once)
+WALLET · GD5AF2…TFERBF
+Pride and Prejudice
+
+Available · 0.6 USDC · 0.4 INK · 0 XLM
+
+MAXIMUM YOU PAY
+0.6 USDC
+→ 0.6 USDC
+0.4 INK
+→ 0.4 USDC
+Your network fee
+0 XLM
+
+Alio receives
+
+1 test USDC
+Alio covers the fee
+Payment details
+
+Approve within 86 seconds.
+
+Sign and pay on TestnetCancel quote
+WALLET · GD5AF2…TFERBF
+Pride and Prejudice
+
+Payment confirmed. The seller received 1 test USDC.
+
+You paid 0.6 USDC + 0.4 INK. Alio paid the network fee of 0.00003 XLM.
+
+View Stellar receipt
+Download book + guide
+http://127.0.0.1:4319 | Alio · Testnet only
+Order not confirmed
+PASS. Unpaid download refused for emma
+No affordable split. Check store credit, your limit and available offers. Nothing submitted.
+WALLET · GD5AF2…TFERBF
+Emma
+
+Seller price · 1 test USDC
+
+Maximum store credit to use (INK)
+
+Alio uses available USDC first. Store credit covers the rest at up to 1 INK per test USDC.
+
+No affordable split. Check store credit, your limit and available offers. Nothing submitted.
+Check wallet and orders
+PASS. Purchase, restart, file recovery and overspending check.

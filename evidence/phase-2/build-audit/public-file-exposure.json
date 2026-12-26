@@ -1,0 +1,29 @@
+[
+  {
+    "path": "/bundles/signal.zip",
+    "status": 200,
+    "contentType": "application/zip",
+    "bytes": 493480,
+    "sha256": "c49a2ce60c216ec4146c473bca63e8331254cfed9879483c8fdf4f6b0dd1de90",
+    "matchesPaidCatalogueBundle": true,
+    "authentication": "No cookies or Authorization header sent"
+  },
+  {
+    "path": "/smart/server.mjs",
+    "status": 200,
+    "contentType": "application/javascript; charset=utf-8",
+    "bytes": 18401,
+    "sha256": "2f0dfbcf24838d5e01668e468cca3bce72514f21633f0af7dc9719859de934d7",
+    "looksLikeSource": true,
+    "authentication": "No cookies or Authorization header sent"
+  },
+  {
+    "path": "/payment/intents.mjs",
+    "status": 200,
+    "contentType": "application/javascript; charset=utf-8",
+    "bytes": 9332,
+    "sha256": "9f60c588d797311d07f06314f595b7cc34689437a40636fb7e18f2adfb5b68d6",
+    "looksLikeSource": true,
+    "authentication": "No cookies or Authorization header sent"
+  }
+]

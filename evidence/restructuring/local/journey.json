@@ -1,0 +1,85 @@
+{
+  "origin": "http://127.0.0.1:4319",
+  "network": "Stellar Testnet",
+  "checks": [
+    {
+      "name": "Homepage CTA reaches standalone Checkout",
+      "status": "pass"
+    },
+    {
+      "name": "Actual zero-XLM disposable Testnet wallet set up",
+      "status": "pass"
+    },
+    {
+      "name": "Live allocation review includes expected and maximum source spending",
+      "status": "pass"
+    },
+    {
+      "name": "Atomic payment independently settled and resource unlocked",
+      "status": "pass"
+    },
+    {
+      "name": "Actual paid resource downloaded",
+      "status": "pass"
+    },
+    {
+      "name": "Authenticated receipt displays verified ledger execution",
+      "status": "pass"
+    },
+    {
+      "name": "Activity restores merchant payment after refresh",
+      "status": "pass"
+    },
+    {
+      "name": "Activity deep link opens private payment details",
+      "status": "pass"
+    },
+    {
+      "name": "No browser JavaScript errors during complete journey",
+      "status": "pass"
+    }
+  ],
+  "proof": {
+    "network": "testnet",
+    "paymentId": "33c83d66-335e-49b3-b68f-72f78deed0a0",
+    "buyer": "GA4P3KWQJTPZ644OR5FOEMXHR2J4XKQXTNIF4HLOXS6NKZPUQKISJTR5",
+    "merchant": "GAYVQW3UQGK2G434JAKLTV6KT6FPCBC7WRM4BNBGTCM2YNVRJWQZWJA7",
+    "settlement": {
+      "type": "credit_alphanum4",
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "amount": "1.0000000",
+    "spent": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.6000000",
+        "maximum": "0.6000000",
+        "delivered": "0.6000000"
+      },
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "INK",
+          "issuer": "GDVNSIEYPBJ7CNKGAZWOZDPCLD237B4C5QZXPD34JGVST7HBEQPQNS5T"
+        },
+        "amount": "0.4000000",
+        "maximum": "0.4000000",
+        "delivered": "0.4000000"
+      }
+    ],
+    "hash": "5c898934e4884f37d30c215ca175bc14402d06b39655d98e80acfe158de321ab",
+    "innerHash": "46a8ae11e5ee432dfd93314e8a689fd5c9895d00cff1bc668e88b678fd999b0c",
+    "ledger": 6450077,
+    "at": "2026-12-26T08:34:05Z",
+    "fee": "300",
+    "feePayer": "GAN73JQB5V3ZMSATNQOPEUDCXX2WP7WYX4C22Q5PINMRFH56CBVKFTHH",
+    "verified": true,
+    "settled": true
+  },
+  "paymentURL": "http://127.0.0.1:4319/receipt/c24c5eac-126b-440c-b72c-2f8f42d98174"
+}

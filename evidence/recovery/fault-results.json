@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-25T22:32:38.176Z",
+  "network": "testnet",
+  "tests": [
+    {
+      "name": "Lost submission response",
+      "status": "pass",
+      "classification": "Real Testnet payment; application transport response deliberately failed after network success",
+      "submissions": 1,
+      "proof": {
+        "network": "testnet",
+        "paymentId": "318b5c45-af1b-418c-9c83-be710f10b97e",
+        "buyer": "GC6NGLXUL2ZCDRTA4AYCUPC72XWRT73RV55UO3J4KTCIAE7MHSO6TNZV",
+        "merchant": "GA4ZXNKPHEHD2US5PXOG2APTX3YV5QO5ZQZFIKLOZ2Y4KFYTFW5DST6N",
+        "settlement": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "spent": [
+          {
+            "asset": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "amount": "0.0300000",
+            "maximum": "0.0300000",
+            "delivered": "0.0300000"
+          }
+        ],
+        "hash": "1d2ac8a33af7392c8f6d85f0964b34c76575d351ba14a3c7896df7c5f770f438",
+        "innerHash": "e4228081cff94b78a394e8896b7a393ef20139bd891d6f635102c13899bffd25",
+        "ledger": 6442863,
+        "at": "2026-12-25T22:32:54Z",
+        "fee": "200",
+        "feePayer": "GBIGH2SZWIGSHUIUZASMSUVT6BNXUWNK43BEKWDKW3L2V6R5O3MPWCDI",
+        "verified": true,
+        "settled": true
+      }
+    },
+    {
+      "name": "Paid product unavailable then restored",
+      "status": "pass",
+      "classification": "Existing actual settled Testnet receipt; local original bundle temporarily removed and restored in finally",
+      "hash": "3fec5e775819e96168cbbc9ccc774ecbe198467840e2ae778a9603c9170c896b",
+      "paidStatusRetained": true,
+      "deliveryPendingRecorded": true,
+      "redownloadDigest": "0387bd29ed8f7bb4215a51c51cdfcdb59ac64b1dcd41d1dce42dac2d2d42df60",
+      "newPaymentSubmissions": 0
+    }
+  ]
+}

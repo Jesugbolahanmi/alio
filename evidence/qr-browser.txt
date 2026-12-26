@@ -1,0 +1,157 @@
+http://127.0.0.1:4319 | Alio · Testnet only
+WALLET · GBMCZ5…SOFFXH
+QR Studio API
+
+Alio Studio · Generate 100 SVG QR codes with a personal key on your local Alio server. Includes Python and JavaScript clients.
+
+Seller price · 1 test USDC
+
+Maximum store credit to use (INK)
+
+Alio uses available USDC first. Store credit covers the rest at up to 1 INK per test USDC.
+
+Review paymentAdd 10 test USD
+Order not confirmed
+PASS. Unpaid download refused for qr-studio
+No affordable split. Check store credit, your limit and available offers. Nothing submitted.
+WALLET · GBMCZ5…SOFFXH
+QR Studio API
+
+Alio Studio · Generate 100 SVG QR codes with a personal key on your local Alio server. Includes Python and JavaScript clients.
+
+Seller price · 1 test USDC
+
+Maximum store credit to use (INK)
+
+Alio uses available USDC first. Store credit covers the rest at up to 1 INK per test USDC.
+
+No affordable split. Check st
+WALLET · GBMCZ5…SOFFXH
+QR Studio API
+
+Alio Studio · Generate 100 SVG QR codes with a personal key on your local Alio server. Includes Python and JavaScript clients.
+
+Seller price · 1 test USDC
+
+Maximum store credit to use (INK)
+
+Alio uses available USDC first. Store credit covers the rest at up to 1 INK per test USDC.
+
+Review paymentAdd 10 test USD
+WALLET · GBMCZ5…SOFFXH
+QR Studio API
+
+Alio Studio · Generate 100 SVG QR codes with a personal key on your local Alio server. Includes Python and JavaScript clients.
+
+Available · 0.6 USDC · 0.4 INK · 0 XLM
+
+MAXIMUM YOU PAY
+0.6 USDC
+→ 0.6 USDC
+0.4 INK
+→ 0.4 USDC
+Your network fee
+0 XLM
+
+Alio receives
+
+1 test USDC
+Alio covers the fee
+Payment details
+
+A
+WALLET · GBMCZ5…SOFFXH
+QR Studio API
+
+Alio Studio · Generate 100 SVG QR codes with a personal key on your local Alio server. Includes Python and JavaScript clients.
+
+Seller price · 1 test USDC
+
+Maximum store credit to use (INK)
+
+Alio uses available USDC first. Store credit covers the rest at up to 1 INK per test USDC.
+
+Review paymentAdd 10 test USD
+WALLET · GBMCZ5…SOFFXH
+QR Studio API
+
+Alio Studio · Generate 100 SVG QR codes with a personal key on your local Alio server. Includes Python and JavaScript clients.
+
+Available · 0.6 USDC · 0.4 INK · 0 XLM
+
+MAXIMUM YOU PAY
+0.6 USDC
+→ 0.6 USDC
+0.4 INK
+→ 0.4 USDC
+Your network fee
+0 XLM
+
+Alio receives
+
+1 test USDC
+Alio covers the fee
+Payment details
+
+A
+WALLET · GBMCZ5…SOFFXH
+QR Studio API
+
+Alio Studio · Generate 100 SVG QR codes with a personal key on your local Alio server. Includes Python and JavaScript clients.
+
+Payment confirmed. The seller received 1 test USDC.
+
+You paid 0.6 USDC + 0.4 INK. Alio paid the network fee of 0.00003 XLM.
+
+View Stellar receipt
+Open API keyDownload client kit
+http://127.0.0.1:4319 | Alio · Testnet only
+WALLET · GBMCZ5…SOFFXH
+QR Studio API
+
+Alio Studio · Generate 100 SVG QR codes with a personal key on your local Alio server. Includes Python and JavaScript clients.
+
+Payment confirmed. The seller received 1 test USDC.
+
+You paid 0.6 USDC + 0.4 INK. Alio paid the network fee of 0.00003 XLM.
+
+View Stellar receipt
+Private local API key · keep it secret
+WALLET · GBMCZ5…SOFFXH
+QR Studio API
+
+Alio Studio · Generate 100 SVG QR codes with a personal key on your local Alio server. Includes Python and JavaScript clients.
+
+Payment confirmed. The seller received 1 test USDC.
+
+You paid 0.6 USDC + 0.4 INK. Alio paid the network fee of 0.00003 XLM.
+
+View Stellar receipt
+Private local API key · keep it secret
+WALLET · GBMCZ5…SOFFXH
+QR Studio API
+
+Alio Studio · Generate 100 SVG QR codes with a personal key on your local Alio server. Includes Python and JavaScript clients.
+
+Payment confirmed. The seller received 1 test USDC.
+
+You paid 0.6 USDC + 0.4 INK. Alio paid the network fee of 0.00003 XLM.
+
+View Stellar receipt
+Private local API key · keep it secret
+Order not confirmed
+PASS. Unpaid download refused for signal
+No affordable split. Check store credit, your limit and available offers. Nothing submitted.
+WALLET · GBMCZ5…SOFFXH
+Signal sounds
+
+Alio Studio · Twelve original interface sounds for notifications, transitions and checkout. Includes a listening page and 44.1 kHz audio.
+
+Seller price · 1 test USDC
+
+Maximum store credit to use (INK)
+
+Alio uses available USDC first. Store credit covers the rest at up to 1 INK per test USDC.
+
+No affordable spli
+PASS. Paid API, download, recovery, QR generation, quota, unpaid product and overspending.

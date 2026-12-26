@@ -1,0 +1,18 @@
+ALIO    /    UI CONCEPT First visit  /  Create a wallet DESKTOP    /    04
+This wallet lives in the current browser. The buyer never needs to enter a personal wallet key. ‹ ••• ›
+alio Store API services Gift cards Purchases Stellar Testnet Create wallet
+STELLAR TESTNET
+Your starter balance
+1.00test USDC value
+0.60 test USDC
+0.40 INK store credit
+0.00 XLM needed
+Create a test wallet
+Alio creates a wallet in this browser and adds
+test funds so you can try your first purchase.
+Keep this browser profile
+Clearing site data can remove your access.
+There is no account recovery in this demo.
+Use test funds only.
+Create wallet and continue
+Back to the store

@@ -1,0 +1,55 @@
+{
+  "local": {
+    "config": {
+      "network": "testnet",
+      "x402": true,
+      "storage": "local"
+    },
+    "passed": 137,
+    "failed": 1,
+    "errors": [],
+    "failures": [
+      {
+        "name": "Unknown product has a useful error",
+        "pass": false,
+        "detail": null
+      }
+    ],
+    "giftState": "Gift cards\n\nOnly eligible products returned by Reloadly sandbox can be purchased.\n\nGift cards unavailable\n\nSandbox access required. Set the test credentials on the local server. The store and x402 services work separately.\n\nBrowse the store\nChoose a wallet\nReloadly sandbox\n\nCheckout is locked until Reloadly returns an eligible product. No payment can be taken here.\n\nRefresh catalog",
+    "servicesState": "Pay for one response\n\nChoose a service. Each request needs your approval and uses test USDC only.\n\nBook club kit\n\nAlio / Ten reading activities\n\n0.01 test USDC\n402.md test response\n\nwallet.402.md / Test confirmation\n\n0.05 test USDC\nWhat is x402?\n\nAn API can ask for payment before sending data. Alio shows its price before you approve. These are Testnet demonstration endpoints, not commercial subscriptions.\n\nChoose a wallet\nStellar x402\n\nCreate a disposable wallet to try Alio with sponsored Testnet funds, or connect an existing funded Freighter wallet. No real funds are used here.\n\nThe disposable wallet starts with 0.60 test USDC and 0.40 INK store credit. Setup approves two test token trustlines; purchases need separate approval.\n\nConnect Freighter wallet\nCreate disposable test wallet"
+  },
+  "production": {
+    "config": {
+      "network": "testnet",
+      "x402": false,
+      "storage": "postgresql"
+    },
+    "passed": 135,
+    "failed": 3,
+    "errors": [],
+    "failures": [
+      {
+        "name": "Unknown product has a useful error",
+        "pass": false,
+        "detail": null
+      },
+      {
+        "name": "Private path refused /smart/server.mjs",
+        "pass": false,
+        "detail": 200
+      },
+      {
+        "name": "Private path refused /bundles/signal.zip",
+        "pass": false,
+        "detail": 200
+      }
+    ],
+    "giftState": "Gift cards\n\nOnly eligible products returned by Reloadly sandbox can be purchased.\n\nGift cards unavailable\n\nSandbox access required. Set the test credentials on the local server. The store and x402 services work separately.\n\nBrowse the store\nChoose a wallet\nReloadly sandbox\n\nCheckout is locked until Reloadly returns an eligible product. No payment can be taken here.\n\nRefresh catalog",
+    "servicesState": "Pay for one response\n\nChoose a service. Each request needs your approval and uses test USDC only.\n\nBook club kit\n\nAlio / Ten reading activities\n\n0.01 test USDC\n402.md test response\n\nwallet.402.md / Test confirmation\n\n0.05 test USDC\nWhat is x402?\n\nAn API can ask for payment before sending data. Alio shows its price before you approve. These are Testnet demonstration endpoints, not commercial subscriptions.\n\nChoose a wallet\nStellar x402\n\nCreate a disposable wallet to try Alio with sponsored Testnet funds, or connect an existing funded Freighter wallet. No real funds are used here.\n\nThe disposable wallet starts with 0.60 test USDC and 0.40 INK store credit. Setup approves two test token trustlines; purchases need separate approval.\n\nConnect Freighter wallet\nCreate disposable test wallet"
+  },
+  "deploymentComparison": {
+    "productionEngineHTTP": 200,
+    "productionHasVersion2RouteAllocation": false,
+    "localHasVersion2RouteAllocation": true
+  }
+}

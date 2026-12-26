@@ -1,0 +1,82 @@
+http://127.0.0.1:4319 | Alio · Testnet only
+click Create test wallet
+WALLET · GDRTA3…4VY4Z5
+Pride and Prejudice
+
+Seller price · 1 test USDC
+
+Maximum store credit to use (INK)
+
+Alio uses available USDC first. Store credit covers the rest at up to 1 INK per test USDC.
+
+Review payment
+click Stellar x402
+WALLET · GDRTA3…4VY4Z5
+Book club kit
+
+0.01 test USDC · Sponsored network fee
+
+Review API payment
+click Review API payment
+WALLET · GDRTA3…4VY4Z5
+Book club kit
+
+0.01 test USDC · Sponsored network fee
+
+Pay Alio once. Only the transfer is recorded on Stellar. The service returns the response separately.
+
+RECIPIENT · GCKQ63ITRNDJ6UGATINUU7X3IFWCBAWBQEV3WMXXRHGCZFWOCYO6AZVK
+Pay 0.01 test USDCCancel quote
+click Pay 0.01 test USDC
+WALLET · GDRTA3…4VY4Z5
+Book club kit
+
+Confirmed · 0.01 test USDC
+
+View Stellar receipt
+5 min — Everyone shares one line they marked.
+15 min — Compare two passages using the question for your book.
+10 min — Argue the opposite reading. End with a vote.
+
+Pride and Prejudice · Look at Darcy’s first proposal and his letter. Which of Elizabeth’s judgments change, and which survive?
+
+Frankenstein · Compare Victor’s account of the creation with the creat
+PASS club
+click Review API payment
+WALLET · GDRTA3…4VY4Z5
+402.md test response
+
+0.05 test USDC · Sponsored network fee
+
+Pay wallet.402.md once. Only the transfer is recorded on Stellar. The service returns the response separately.
+
+RECIPIENT · GDV2XCLJFHTORWDB2QL4XPZPOGQNNPVODX3KHZNQOBX6FHEP35PBE3GS
+Pay 0.05 test USDCCancel quote
+click Pay 0.05 test USDC
+WALLET · GDRTA3…4VY4Z5
+402.md test response
+
+Confirmed · 0.05 test USDC
+
+View Stellar receipt
+
+Payment verified on Stellar Testnet!
+
+Save API response
+PASS remote
+http://127.0.0.1:4319 | Alio · Testnet only
+click Stellar x402
+WALLET · GDRTA3…4VY4Z5
+Book club kit
+
+Confirmed · 0.01 test USDC
+
+View Stellar receipt
+5 min — Everyone shares one line they marked.
+15 min — Compare two passages using the question for your book.
+10 min — Argue the opposite reading. End with a vote.
+
+Pride and Prejudice · Look at Darcy’s first proposal and his letter. Which of Elizabeth’s judgments change, and which survive?
+
+Frankenstein · Compare Victor’s account of the creation with the creat
+PASS recovery

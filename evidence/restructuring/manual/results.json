@@ -1,0 +1,8 @@
+{
+  "mode": "Actual Testnet balances and live quotes; no payment submitted",
+  "checks": [
+    "Excluded assets stay unchecked and capped selection cannot cover order",
+    "Updated source cap produces a live quote using only the authorized USDC asset"
+  ],
+  "status": "pass"
+}

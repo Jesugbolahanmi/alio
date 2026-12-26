@@ -1,0 +1,25 @@
+{
+  "verifiedAt": "2026-12-26T09:50:58.555Z",
+  "evidence": [
+    {
+      "product": "qr-studio",
+      "hash": "3d0cfb879c8fdf80820816ff8639a09fc2f1334ff4b659cfa52821c3056d4e38",
+      "successful": true,
+      "ledger": 6450813,
+      "createdAt": "2026-12-26T09:35:25Z",
+      "feeCharged": "200",
+      "network": "Stellar Testnet",
+      "independentlyVerified": true
+    },
+    {
+      "product": "signal",
+      "hash": "7e21e99ae00fd56c0b8f358901758026a2e16b74de1fdc11db9a66678fb99cd9",
+      "successful": true,
+      "ledger": 6450969,
+      "createdAt": "2026-12-26T09:48:25Z",
+      "feeCharged": "200",
+      "network": "Stellar Testnet",
+      "independentlyVerified": true
+    }
+  ]
+}

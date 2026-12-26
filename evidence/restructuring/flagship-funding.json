@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-26T08:37:56.244Z",
+  "network": "testnet",
+  "buyer": "GCQ5UW3VQJQ36AV5OI5DKNS7JRIYLMKQDYNYSIA4S77MCF562BXLY5P7",
+  "merchant": "GAYVQW3UQGK2G434JAKLTV6KT6FPCBC7WRM4BNBGTCM2YNVRJWQZWJA7",
+  "sponsor": "GAN73JQB5V3ZMSATNQOPEUDCXX2WP7WYX4C22Q5PINMRFH56CBVKFTHH",
+  "before": [
+    {
+      "balance": "0.4000000",
+      "limit": "20.0000000",
+      "buying_liabilities": "0.0000000",
+      "selling_liabilities": "0.0000000",
+      "sponsor": "GAN73JQB5V3ZMSATNQOPEUDCXX2WP7WYX4C22Q5PINMRFH56CBVKFTHH",
+      "last_modified_ledger": 6450120,
+      "is_authorized": true,
+      "is_authorized_to_maintain_liabilities": true,
+      "asset_type": "credit_alphanum4",
+      "asset_code": "INK",
+      "asset_issuer": "GDVNSIEYPBJ7CNKGAZWOZDPCLD237B4C5QZXPD34JGVST7HBEQPQNS5T"
+    },
+    {
+      "balance": "0.6000000",
+      "limit": "20.0000000",
+      "buying_liabilities": "0.0000000",
+      "selling_liabilities": "0.0000000",
+      "sponsor": "GAN73JQB5V3ZMSATNQOPEUDCXX2WP7WYX4C22Q5PINMRFH56CBVKFTHH",
+      "last_modified_ledger": 6450120,
+      "is_authorized": true,
+      "is_authorized_to_maintain_liabilities": true,
+      "asset_type": "credit_alphanum4",
+      "asset_code": "USDC",
+      "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    {
+      "balance": "0.0000000",
+      "buying_liabilities": "0.0000000",
+      "selling_liabilities": "0.0000000",
+      "asset_type": "native"
+    }
+  ],
+  "after": [
+    {
+      "balance": "7.0000000",
+      "limit": "20.0000000",
+      "buying_liabilities": "0.0000000",
+      "selling_liabilities": "0.0000000",
+      "sponsor": "GAN73JQB5V3ZMSATNQOPEUDCXX2WP7WYX4C22Q5PINMRFH56CBVKFTHH",
+      "last_modified_ledger": 6450123,
+      "is_authorized": true,
+      "is_authorized_to_maintain_liabilities": true,
+      "asset_type": "credit_alphanum4",
+      "asset_code": "INK",
+      "asset_issuer": "GDVNSIEYPBJ7CNKGAZWOZDPCLD237B4C5QZXPD34JGVST7HBEQPQNS5T"
+    },
+    {
+      "balance": "3.0000000",
+      "limit": "20.0000000",
+      "buying_liabilities": "0.0000000",
+      "selling_liabilities": "0.0000000",
+      "sponsor": "GAN73JQB5V3ZMSATNQOPEUDCXX2WP7WYX4C22Q5PINMRFH56CBVKFTHH",
+      "last_modified_ledger": 6450123,
+      "is_authorized": true,
+      "is_authorized_to_maintain_liabilities": true,
+      "asset_type": "credit_alphanum4",
+      "asset_code": "USDC",
+      "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    {
+      "balance": "0.0000000",
+      "buying_liabilities": "0.0000000",
+      "selling_liabilities": "0.0000000",
+      "asset_type": "native"
+    }
+  ],
+  "scenario": "3 USDC + 7 Alio INK; zero XLM. Neither balance covers 10 USDC alone.",
+  "liquidity": "USDC independently issued; INK Alio issued with controlled liquidity; XLM public SDEX offers, ownership not established"
+}

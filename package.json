@@ -1,0 +1,37 @@
+{
+  "name": "alio",
+  "version": "1.0.0",
+  "description": "Alio Checkout | Multi-asset Testnet payments, merchant API and Alio Store",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env smart/server.mjs",
+    "test": "node --test smart/test.mjs tests/*.test.mjs",
+    "auditnet": "node smart/audit.mjs --online",
+    "reloadly": "node --env-file-if-exists=.env smart/health.mjs",
+    "build:wallet": "esbuild ./smart/freighter-entry.mjs --bundle --format=esm --platform=browser --outfile=smart/freighter.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/inter": "5.3.2",
+    "@fontsource/space-grotesk": "5.3.1",
+    "@stellar/freighter-api": "6.0.2",
+    "@stellar/stellar-sdk": "17.5.0",
+    "@x402/core": "2.35.0",
+    "@x402/stellar": "2.35.0",
+    "pg": "8.23.1",
+    "qrcode": "1.5.4"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "overrides": {
+    "axios": "1.22.0",
+    "semver": "7.8.6"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "jsqr": "1.4.0"
+  }
+}

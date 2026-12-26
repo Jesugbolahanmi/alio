@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "framework": null,
+  "buildCommand": "node scripts/build-release.mjs",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.mjs": {
+      "maxDuration": 300,
+      "includeFiles": "{smart/**,payment/**,private/catalogue/**,catalog.json,node_modules/@fontsource/**,node_modules/@stellar/stellar-sdk/dist/stellar-sdk.min.js}",
+      "excludeFiles": "{.alio-*/**,.python/**,evidence/**,tests/**}"
+    }
+  },
+  "rewrites": [{"source":"/(.*)","destination":"/api/index"}]
+}

@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-26T08:42:51.115Z",
+  "origin": "http://127.0.0.1:4319",
+  "network": "testnet",
+  "tests": [
+    {
+      "name": "Merchant API idempotent create",
+      "status": "pass"
+    },
+    {
+      "name": "Live quote, signing, submission and exact merchant settlement through HTTP",
+      "status": "pass"
+    },
+    {
+      "name": "Merchant receipt access isolation",
+      "status": "pass"
+    },
+    {
+      "name": "Duplicate HTTP submit returns original settlement",
+      "status": "pass"
+    },
+    {
+      "name": "Separate merchant fulfilment acknowledgement",
+      "status": "pass"
+    },
+    {
+      "name": "Concurrent checkouts using one buyer sequence",
+      "status": "pass",
+      "settled": 1,
+      "rejected": 1,
+      "merchantReceived": "0.0300000",
+      "hash": "00a0957fa098aec77c4976eb30bf63253ac8ac35e9f8ad054b4d87dcda814342"
+    }
+  ],
+  "proof": {
+    "network": "testnet",
+    "paymentId": "b7cfcec0-4866-463d-bb4d-643ca7f1417f",
+    "buyer": "GA6R7WKRNZVUKZTOEOGLS7MWYSYFADBSTRCZ4ZQ2PKXPVHPHVXYHQE5X",
+    "merchant": "GA7ITV3MV4BSLDPFXLDBO4EGGRRQWN3PBB6EA2UOEQ4SJBXLG4C5GVUE",
+    "settlement": {
+      "type": "credit_alphanum4",
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "amount": "0.0300000",
+    "spent": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "maximum": "0.0300000",
+        "delivered": "0.0300000"
+      }
+    ],
+    "hash": "a07ccb3e403cbd2906ce0d36a48e796112d73666fac6ae32def8e509a5562217",
+    "innerHash": "c43609204b05ac0d2058f418f7ceaf2e4c0f4abe3c58b9cce3c7f13cc7e6e895",
+    "ledger": 6450188,
+    "at": "2026-12-26T08:43:20Z",
+    "fee": "200",
+    "feePayer": "GAN73JQB5V3ZMSATNQOPEUDCXX2WP7WYX4C22Q5PINMRFH56CBVKFTHH",
+    "verified": true,
+    "settled": true
+  }
+}

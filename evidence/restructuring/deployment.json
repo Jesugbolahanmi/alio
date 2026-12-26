@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-26",
+  "runtimeCommit": "e2e8a3b",
+  "production": "https://alio-sage.vercel.app",
+  "deployment": "https://alio-5acm5f7sf-jesugbolahanmis-projects.vercel.app",
+  "deploymentId": "dpl_95D1amCUVkMBUZw8vAGejPjA3LJi",
+  "readyState": "READY",
+  "previewSmoke": "latest-preview-smoke.json",
+  "paymentPreview": "https://alio-6dtszpx9c-jesugbolahanmis-projects.vercel.app",
+  "temporaryPreviewAccess": "revoked; Vercel authentication preserved",
+  "productionPaymentVerification": {
+    "status": "passed",
+    "journeyChecks": 11,
+    "transaction": "0bfb57fa16ed492741cf189a2226a3da8655c888293a06192b0a2d9b84f9e177",
+    "ledger": 6450351,
+    "amount": "10.0000000",
+    "evidence": "production-flagship/journey.json"
+  },
+  "productionRecoveryVerification": {
+    "status": "passed",
+    "checks": 5,
+    "additionalPayments": 0,
+    "evidence": "production-flagship/recovery.json",
+    "survivedProductionRedeployment": true
+  },
+  "paymentVerifiedDeployment": "https://alio-etkd8leq7-jesugbolahanmis-projects.vercel.app",
+  "gitCommit": "fef7cfe"
+}

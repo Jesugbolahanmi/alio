@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-26T08:44:54.638Z",
+  "network": "testnet",
+  "classification": "Controlled separate sample merchant, separate settlement account; not a commercial partnership",
+  "checks": [
+    "Separate merchant button creates and launches the shared hosted Checkout",
+    "Resource locked before independently verified settlement",
+    "Authorized automation signer pays separate merchant through shared API and engine",
+    "Separate merchant independently retrieves receipt and delivers real downloadable guide",
+    "Merchant delivery acknowledged without a second payment"
+  ],
+  "proof": {
+    "network": "testnet",
+    "paymentId": "17ec0a55-b92b-47bb-a17f-1c29820d3d1a",
+    "buyer": "GA4YIAOKYTQ7O3RGKZX57WZR5BQXYXWRLYZT2PEDKID4Q2QZRVHPU3S4",
+    "merchant": "GDOOK47OSWYHBFJXUR7CV6HCV6L43P577B6APECU2FL347F6LVD3K4H2",
+    "settlement": {
+      "type": "credit_alphanum4",
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "amount": "0.0300000",
+    "spent": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.0300000",
+        "maximum": "0.0300000",
+        "delivered": "0.0300000"
+      }
+    ],
+    "hash": "13b9f567687f2d44fcb6501d94fe6100b51316f115f04de323b28ba22d5fcca0",
+    "innerHash": "32bb177eacf2d6d35c51f00f066eb08ef491480575d3494b0e79b58146e7c589",
+    "ledger": 6450212,
+    "at": "2026-12-26T08:45:20Z",
+    "fee": "200",
+    "feePayer": "GAN73JQB5V3ZMSATNQOPEUDCXX2WP7WYX4C22Q5PINMRFH56CBVKFTHH",
+    "verified": true,
+    "settled": true
+  },
+  "status": "pass"
+}

@@ -1,0 +1,68 @@
+import * as Freighter from '/freighter.mjs';
+import { paymentCommitment, reviewPayment } from '/payment/review.mjs';
+import { raw } from '/planner.mjs';
+const $=s=>document.querySelector(s),S=StellarSdk;
+const id=location.pathname.startsWith('/pay/')?location.pathname.split('/')[2]:location.hash.slice(1).split('/')[0];
+const checkoutToken=location.pathname.startsWith('/pay/')?location.hash.slice(1):location.hash.slice(1).split('/')[1];
+let wallet,quote,intent,busy=false,clock,preferences={excluded:[],limits:{},order:[]},manual=false;
+function text(root,value,tag='p',cls){const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;root.append(n);return n}
+function status(message){$('#checkout-status').textContent=message}
+function stage(message){$('#stage').textContent=message;status(message)}
+async function storage(key,value){return new Promise((resolve,reject)=>{const open=indexedDB.open('alio-store-v5',1);open.onupgradeneeded=()=>open.result.createObjectStore('keys');open.onerror=()=>reject(open.error);open.onsuccess=()=>{const db=open.result,tx=db.transaction('keys',value?'readwrite':'readonly'),s=tx.objectStore('keys'),r=value?s.put(value,key):s.get(key);tx.oncomplete=()=>{db.close();resolve(r.result)};tx.onerror=()=>reject(tx.error)}})}
+async function api(action,body={},attempt=0){const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id,checkoutToken,...(wallet?{b:wallet.b,token:wallet.token}:{}),...body})});const v=await r.json();if(!r.ok){if(['checkoutInfo','balances','paymentDetails'].includes(action)&&/Another request is being checked/.test(v.error||'')&&attempt<20){await new Promise(r=>setTimeout(r,750));return api(action,body,attempt+1)}throw Error(v.error||'Checkout request refused')}return v}
+function button(label,fn,light=false){const b=text($('#checkout-actions'),label,'button');b.className=light?'light':'';b.onclick=async()=>{if(busy)return;busy=true;b.disabled=true;try{await fn()}catch(e){status(e.message);if(!$('#checkout-actions button'))button('Check existing payment',load,true)}finally{busy=false;b.disabled=false}};return b}
+async function approval(promise){let timeout;try{return await Promise.race([promise,new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Wallet approval timed out. Check this payment before trying again.')),120000)})])}finally{clearTimeout(timeout)}}
+async function network(){const n=await Freighter.getNetworkDetails();if(n.error||n.networkPassphrase!==S.Networks.TESTNET)throw Error('Select Stellar Testnet in Freighter');const a=await Freighter.getAddress();if(wallet&&a.address!==wallet.b)throw Error('Wallet account changed. Reconnect and review again.')}
+async function connect(){
+ const previous=wallet;try{const a=await approval(Freighter.requestAccess());if(a.error||!a.address)throw Error('Wallet connection cancelled');wallet={kind:'freighter',b:a.address,token:Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('')};await network();const c=await api('challenge');const r=await approval(Freighter.signMessage(c.message,{networkPassphrase:S.Networks.TESTNET,address:wallet.b}));if(r.error||r.signerAddress!==wallet.b)throw Error('Wallet ownership was not confirmed');const signature=typeof r.signedMessage==='string'?r.signedMessage:btoa(String.fromCharCode(...r.signedMessage));await api('connect',{id:c.id,signature});await storage('active',wallet);preferences={excluded:[],limits:{},order:[]};await load()}catch(e){wallet=previous;throw e}
+}
+function anchor(parent,label,href,cls){const a=text(parent,label,'a',cls);a.href=href;return a}
+function clear(){clearInterval(clock);$('#checkout-details').replaceChildren();$('#checkout-actions').replaceChildren()}
+async function load(){
+ clear();quote=null;stage('Loading your checkout');
+ const i=intent=await api('checkoutInfo');$('#merchant').replaceChildren();text($('#merchant'),'MERCHANT','small','eyebrow');text($('#merchant'),i.merchantName,'h2');text($('#merchant'),i.description);text($('#merchant'),'Amount due');text($('#merchant'),i.amount+' '+i.settlement.code,'h2');text($('#merchant'),'Order '+i.orderReference);const detail=text($('#merchant'),undefined,'details');text(detail,'Settlement details','summary');text(detail,i.merchant,'code');if(i.settlement.issuer)text(detail,'Issuer: '+i.settlement.issuer,'code');text($('#merchant'),'Stellar Testnet · No monetary value','small');
+ if(i.status==='SETTLED'){
+  stage('Payment independently confirmed');text($('#checkout-details'),'✓','div','confirmation-mark');text($('#checkout-details'),`The merchant received exactly ${i.proof.amount} ${i.settlement.code}.`);
+  text($('#checkout-details'),'Delivery: '+i.fulfilment);const execution=text($('#checkout-details'),undefined,'details');text(execution,'Actual payment details','summary');text(execution,JSON.stringify(i.proof,null,2),'pre');
+  anchor($('#checkout-details'),'View verified transaction','https://stellar.expert/explorer/testnet/tx/'+i.proof.hash,'text-link');
+  if(i.merchantId==='alio-sandbox'&&wallet)button('Download field guide',async()=>{const r=await api('checkoutResource');const u=URL.createObjectURL(new Blob([r.content],{type:'text/plain'})),a=document.createElement('a');a.href=u;a.download=r.filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);await load()});
+  anchor($('#checkout-actions'),'View receipt','/receipt/'+i.id,'btn light');anchor($('#checkout-actions'),'Activity','/activity','btn light');return;
+ }
+ if(['SUBMITTED','RECOVERY_REQUIRED'].includes(i.status)){stage('Checking your existing payment');text($('#checkout-details'),'Do not pay again while the payment status is uncertain.');button('Check payment',load);return}
+ if(i.status==='CANCELLED'){stage('Checkout cancelled');return}
+ stage('Choose how to pay');
+ text($('#checkout-details'),wallet?'Connected: '+wallet.b.slice(0,6)+'…'+wallet.b.slice(-6):'Connect a funded Testnet wallet to review real balances and payment options.');button(wallet?'Switch to Freighter':'Connect my wallet',connect,!wallet?false:true);
+ anchor($('#checkout-details'),'Try with a disposable Testnet wallet','/#wallet','text-link');
+ if(!wallet)return;
+ button('Find payment options',prepare);
+ const data=await api('balances');const mode=text($('#checkout-details'),undefined,'label');const toggle=document.createElement('input');toggle.type='checkbox';toggle.checked=manual;toggle.onchange=()=>{manual=toggle.checked;preferences={excluded:[],limits:{},order:[]};load().catch(e=>status(e.message))};mode.append(toggle,document.createTextNode(' Choose assets and limits myself'));text($('#checkout-details'),manual?'Limits are source asset units, not USDC equivalents. A quote calculates the executable result.':'Let Alio choose: settlement asset first, then a conservative allocation from live direct SDEX books.');
+ for(const row of data.discovered){
+  const a=row.asset,key=a.type==='native'?'native':a.type+':'+a.code+':'+a.issuer;
+  const box=text($('#checkout-details'),undefined,'div','asset-editor');const label=text(box,undefined,'label');const check=document.createElement('input');check.type='checkbox';check.checked=row.eligible&&!preferences.excluded.includes(key);check.disabled=!row.eligible||!manual;check.onchange=()=>{preferences.excluded=preferences.excluded.filter(x=>x!==key);if(!check.checked)preferences.excluded.push(key)};label.append(check,document.createTextNode(a.code||a.type));text(box,(row.spendable||'0')+' '+(a.code||'')+' spendable','b');text(box,row.reason||'Route and exact spending checked in your quote','small');
+  if(manual&&row.eligible){const controls=text(box,undefined,'div','asset-controls');const limitLabel=text(controls,'Maximum '+a.code+' to spend','label');limitLabel.style.display='block';const cap=document.createElement('input');cap.type='text';cap.inputMode='decimal';cap.value=preferences.limits[key]??row.spendable;cap.setAttribute('aria-label','Maximum '+a.code+' to spend');cap.onchange=()=>{preferences.limits[key]=cap.value};limitLabel.append(cap);const rankLabel=text(controls,'Preferred spending order','label');rankLabel.style.display='block';const rank=document.createElement('select');rank.setAttribute('aria-label',a.code+' spending order');for(let n=0;n<data.discovered.length;n++){const o=document.createElement('option');o.value=key;o.textContent=String(n+1);rank.append(o)}rank.selectedIndex=preferences.order.includes(key)?preferences.order.indexOf(key):data.discovered.indexOf(row);rank.onchange=()=>{const order=preferences.order.length?[...preferences.order]:data.discovered.filter(x=>x.eligible).map(x=>x.asset.type==='native'?'native':x.asset.type+':'+x.asset.code+':'+x.asset.issuer);const before=order.indexOf(key);if(before>=0)order.splice(before,1);order.splice(rank.selectedIndex,0,key);preferences.order=order};rankLabel.append(rank);text(box,'Uncheck to exclude. Set a cap to use a partial balance. Direct settlement retains priority.','small')}
+  const details=text(box,undefined,'details');text(details,'Asset details','summary');text(details,'Total balance: '+row.balance);if(a.issuer)text(details,'Issuer: '+a.issuer,'code');if(row.reserve)text(details,'Reserved XLM: '+row.reserve);text(details,'Sponsorship affects account and trustline reserves separately from transaction fees.');
+ }
+}
+async function prepare(){
+ if(wallet.kind==='freighter')await network();stage('Finding executable payment routes');
+ const q=await api('checkoutQuote',{preferences});quote=q;const tx=S.TransactionBuilder.fromXDR(q.xdr,S.Networks.TESTNET);
+ if(q.buyer!==wallet.b||q.merchant!==intent.merchant||JSON.stringify(q.settlement)!==JSON.stringify(intent.settlement)||raw(q.amount)!==raw(intent.amount))throw Error('Merchant checkout terms changed');
+ const memo=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(paymentCommitment(q))));reviewPayment(q,tx,memo);
+ clear();stage('Review payment');text($('#checkout-details'),'Merchant receives '+q.amount+' '+q.settlement.code,'h3');
+ for(const leg of q.legs){const row=text($('#checkout-details'),undefined,'div','quote-leg');text(row,leg.expected+' '+leg.asset.code,'b');text(row,'Maximum authorized: '+leg.max+' '+leg.asset.code);text(row,'Delivers '+leg.out+' '+q.settlement.code+' to the merchant.');if(leg.asset.issuer){const d=text(row,undefined,'details');text(d,'Conversion & issuer','summary');text(d,'Issuer: '+leg.asset.issuer,'code');text(d,leg.id===('credit_alphanum4:USDC:'+q.settlement.issuer)?'Direct payment':leg.liquidity||'Live direct SDEX conversion')}}
+ text($('#checkout-details'),'Network fee: covered by Alio. One atomic payment approval.');text($('#checkout-details'),q.liquidityDisclosure,'small');const expires=text($('#checkout-details'),'','p','quote-clock');
+ const approve=button('Approve payment',async()=>{
+  if(Date.now()/1000>=q.expires-3)throw Error('Quote expired. Edit and request a fresh quote.');reviewPayment(q,tx,memo);stage('Waiting for wallet approval');
+  let signed;
+  if(wallet.kind==='freighter'){await network();const r=await approval(Freighter.signTransaction(q.xdr,{networkPassphrase:S.Networks.TESTNET,address:wallet.b}));if(r.error||r.signerAddress!==wallet.b)throw Error('Signing cancelled or account changed');signed=r.signedTxXdr;await network()}
+  else{const sig=await crypto.subtle.sign('Ed25519',wallet.key,tx.hash());tx.addSignature(wallet.b,btoa(String.fromCharCode(...new Uint8Array(sig))));signed=tx.toXDR()}
+  const signedTx=S.TransactionBuilder.fromXDR(signed,S.Networks.TESTNET);if(BufferlessHex(signedTx.hash())!==q.hash)throw Error('Wallet changed the quoted transaction');
+  clear();stage('Submitting and verifying settlement');button('Check existing payment',load,true);
+  try{await api('checkoutSubmit',{signedXdr:signed});await load()}catch(e){stage('Payment needs a status check');text($('#checkout-details'),e.message+' Check this existing payment before approving anything else.');}
+ });
+ button('Edit payment',load,true);const tick=()=>{const left=Math.max(0,Math.floor(q.expires-Date.now()/1000-3));expires.textContent=left?'Quote valid for '+left+' seconds':'Quote expired. Edit payment to request a fresh quote.';approve.disabled=!left};tick();clock=setInterval(tick,1000);
+}
+const BufferlessHex=b=>Array.from(b,n=>n.toString(16).padStart(2,'0')).join('');
+window.addEventListener('offline',()=>status('Connection lost. Check this existing payment when you reconnect.'));
+window.addEventListener('focus',()=>{if(!busy&&wallet?.kind==='freighter')network().catch(e=>{quote=null;clear();status(e.message);button('Reconnect wallet',connect)})});
+try{wallet=await storage('active');await load()}catch(e){status(e.message);button('Check existing payment',load,true)}

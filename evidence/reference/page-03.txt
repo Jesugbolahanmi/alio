@@ -1,0 +1,14 @@
+ALIO    /    UI CONCEPT Product details DESKTOP    /    03
+The buyer sees the usage limit, file formats and local server requirement before creating a wallet. ‹ ••• ›
+alio Store API services Gift cards Purchases Stellar Testnet Create wallet
+Store    /    Developer    /    QR Studio API
+Developer
+QR Studio APISold by Alio Studio
+Turn text or a link into a downloadable SVG code.
+Your personal key works on this Alio server only.
+100 QR codes per pass
+Python and JavaScript examples
+Usage counter and key replacement
+1 test USDC Continue to checkout
+How delivery works
+After payment, open Purchases in this browser to generate your first code or download the sample clients.

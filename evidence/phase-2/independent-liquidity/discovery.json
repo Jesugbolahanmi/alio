@@ -1,0 +1,144 @@
+{
+  "at": "2026-12-26T09:17:01.969Z",
+  "network": "testnet",
+  "historical": [
+    {
+      "hash": "e606bb34aa217db838d1570ae02f58ef2e77b10ee6a2bf4858049fef7ca9f810",
+      "httpStatus": 200,
+      "successful": true,
+      "ledger": 6450126,
+      "createdAt": "2026-12-26T08:38:10Z"
+    },
+    {
+      "hash": "e95d2f45c91bf5133e7de35341f1ae4c64f3211cb0aaef55e3d71c0bb37bc497",
+      "httpStatus": 200,
+      "successful": true,
+      "ledger": 6450191,
+      "createdAt": "2026-12-26T08:43:35Z"
+    },
+    {
+      "hash": "0bfb57fa16ed492741cf189a2226a3da8655c888293a06192b0a2d9b84f9e177",
+      "httpStatus": 200,
+      "successful": true,
+      "ledger": 6450351,
+      "createdAt": "2026-12-26T08:56:55Z"
+    }
+  ],
+  "routes": [
+    {
+      "source": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "destination": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "out": "1",
+      "records": [
+        {
+          "source_asset_type": "native",
+          "source_amount": "0.5878465",
+          "destination_asset_type": "credit_alphanum4",
+          "destination_asset_code": "USDC",
+          "destination_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "destination_amount": "1.0000000",
+          "path": []
+        }
+      ],
+      "provenance": "U: public route does not establish issuer, liquidity or funding independence"
+    },
+    {
+      "source": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "destination": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "out": "1",
+      "records": [
+        {
+          "source_asset_type": "credit_alphanum4",
+          "source_asset_code": "EURC",
+          "source_asset_issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "source_amount": "0.0000476",
+          "destination_asset_type": "credit_alphanum4",
+          "destination_asset_code": "USDC",
+          "destination_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "destination_amount": "1.0000000",
+          "path": []
+        }
+      ],
+      "provenance": "U: public route does not establish issuer, liquidity or funding independence"
+    },
+    {
+      "source": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "destination": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "out": "1",
+      "records": [],
+      "provenance": "U: public route does not establish issuer, liquidity or funding independence"
+    }
+  ],
+  "pools": {
+    "_links": {
+      "self": {
+        "href": "https://horizon-testnet.stellar.org/liquidity_pools?cursor=&limit=100&order=asc&reserves=native%2CUSDC%3AGBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "next": {
+        "href": "https://horizon-testnet.stellar.org/liquidity_pools?cursor=4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f&limit=100&order=asc&reserves=native%2CUSDC%3AGBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "prev": {
+        "href": "https://horizon-testnet.stellar.org/liquidity_pools?cursor=4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f&limit=100&order=desc&reserves=native%2CUSDC%3AGBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      }
+    },
+    "_embedded": {
+      "records": [
+        {
+          "_links": {
+            "self": {
+              "href": "https://horizon-testnet.stellar.org/liquidity_pools/4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f"
+            },
+            "transactions": {
+              "href": "https://horizon-testnet.stellar.org/liquidity_pools/4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f/transactions{?cursor,limit,order}",
+              "templated": true
+            },
+            "operations": {
+              "href": "https://horizon-testnet.stellar.org/liquidity_pools/4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f/operations{?cursor,limit,order}",
+              "templated": true
+            }
+          },
+          "id": "4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f",
+          "paging_token": "4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f",
+          "fee_bp": 30,
+          "type": "constant_product",
+          "total_trustlines": "107",
+          "total_shares": "116072573.0148648",
+          "reserves": [
+            {
+              "asset": "native",
+              "amount": "91542069.0140279"
+            },
+            {
+              "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+              "amount": "156193033.9448887"
+            }
+          ],
+          "last_modified_ledger": 6450590,
+          "last_modified_time": "2026-12-26T09:16:50Z"
+        }
+      ]
+    }
+  }
+}

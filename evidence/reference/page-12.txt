@@ -1,0 +1,26 @@
+ALIO    /    UI CONCEPT When checkout needs attention DESKTOP    /    12
+Proposed recovery screens. A lost API response may still require manual review. Alio cannot promise an automatic refund. ‹ ••• ›
+alio Store API services Gift cards Purchases Stellar Testnet $ 0.00 S
+Payment help
+The next step depends on whether a payment could already have been sent.
+Before signing
+Balance too low
+This item costs 1 test USDC.
+You have no test funds left.
+The demo offers one top-up.
+No payment sent
+Add 10 test USDC once
+After signing
+Still checking
+We haven’t confirmed the
+transfer yet. Keep this order
+open and avoid paying again.
+Order AL-1040
+Check status
+Missing response
+Needs review
+The API response is missing.
+Save the order reference so
+the operator can investigate.
+Order AL-1040
+Copy order reference

@@ -1,0 +1,13 @@
+.git
+.alio-*
+.env*
+.python
+evidence
+tests
+scripts/**
+!scripts/build-release.mjs
+examples
+node_modules
+__pycache__
+public
+private/products

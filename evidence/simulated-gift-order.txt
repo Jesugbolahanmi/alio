@@ -1,0 +1,136 @@
+http://127.0.0.1:4319 | Alio · Testnet only
+click Create test wallet
+WALLET · GCHFVO…IGE2PG
+Pride and Prejudice
+
+Seller price · 1 test USDC
+
+Maximum store credit to use (INK)
+
+Alio uses available USDC first. Store credit covers the rest at up to 1 INK per test USDC.
+
+Review paymentAdd 10 test USDC (once)
+click Gift cards
+WALLET · GCHFVO…IGE2PG
+Fixture voucher
+
+Alio price · 5 test USDC for a $5 sandbox card (US).
+
+Signing authorizes one sandbox order. Alio uses its test wallet at Reloadly and submits your payment only after receiving the code.
+
+Maximum store credit to
+click Add 10 test USDC (once)
+WALLET · GCHFVO…IGE2PG
+Fixture voucher
+
+Alio price · 5 test USDC for a $5 sandbox card (US).
+
+Signing authorizes one sandbox order. Alio uses its test wallet at Reloadly and submits your payment only after receiving the code.
+
+Maximum store credit to
+click Review payment
+WALLET · GCHFVO…IGE2PG
+Fixture voucher
+
+Available · 10.6 USDC · 0.4 INK · 0 XLM
+
+MAXIMUM YOU PAY
+5 USDC
+→ 5 USDC
+Your network fee
+0 XLM
+
+Alio receives
+
+5 test USDC
+Alio covers the fee
+Payment details
+
+Approve within 86 seconds.
+
+Sign and pay on Testn
+click Sign and pay on Testnet
+SIMULATION. Vendor accepted the order, then the connection dropped.
+Reloadly sandbox unavailable. No Stellar payment submitted.
+WALLET · GCHFVO…IGE2PG
+Fixture voucher
+Reloadly sandbox unavailable. No Stellar payment submitted.
+Check wallet and orders
+click Check wallet and orders
+WALLET · GCHFVO…IGE2PG
+Fixture voucher
+
+Alio price · 5 test USDC for a $5 sandbox card (US).
+
+Signing authorizes one sandbox order. Alio uses its test wallet at Reloadly and submits your payment only after receiving the code.
+
+Maximum store credit to
+click Review payment
+WALLET · GCHFVO…IGE2PG
+Fixture voucher
+
+Available · 10.6 USDC · 0.4 INK · 0 XLM
+
+MAXIMUM YOU PAY
+5 USDC
+→ 5 USDC
+Your network fee
+0 XLM
+
+Alio receives
+
+5 test USDC
+Alio covers the fee
+Payment details
+
+Approve within 86 seconds.
+
+Sign and pay on Testn
+click Sign and pay on Testnet
+WALLET · GCHFVO…IGE2PG
+Fixture voucher
+
+Purchase confirmed · 5 test USDC
+
+View Stellar receipt
+Show sandbox code
+click Show sandbox code
+WALLET · GCHFVO…IGE2PG
+Fixture voucher
+
+Purchase confirmed · 5 test USDC
+
+View Stellar receipt
+
+Test order 777 · No cash value
+
+Code · SIMULATED-ONLY
+
+PIN · 0987
+
+Show sandbox code
+http://127.0.0.1:4319 | Alio · Testnet only
+click Gift cards
+WALLET · GCHFVO…IGE2PG
+Fixture voucher
+
+Purchase confirmed · 5 test USDC
+
+View Stellar receipt
+Show sandbox code
+click Show sandbox code
+WALLET · GCHFVO…IGE2PG
+Fixture voucher
+
+Purchase confirmed · 5 test USDC
+
+View Stellar receipt
+
+Test order 777 · No cash value
+
+Code · SIMULATED-ONLY
+
+PIN · 0987
+
+Show sandbox code
+PASS simulated vendor, lost response, single order, real Stellar payment, gated delivery and recovery

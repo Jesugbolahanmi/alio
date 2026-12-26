@@ -1,0 +1,13 @@
+{
+  "origin": "https://alio-6dtszpx9c-jesugbolahanmis-projects.vercel.app",
+  "expectedTransaction": "e95d2f45c91bf5133e7de35341f1ae4c64f3211cb0aaef55e3d71c0bb37bc497",
+  "checks": [
+    "Original private receipt restored in a new browser session",
+    "Same paid resource downloaded without a new payment",
+    "Activity restored after refresh",
+    "Preserved Store purchase opens its authenticated receipt",
+    "Private receipt has no horizontal overflow at nine widths"
+  ],
+  "additionalPayments": 0,
+  "status": "pass"
+}
