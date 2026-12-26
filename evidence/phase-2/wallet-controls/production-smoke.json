@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-26T22:21:19.348Z",
+  "origin": "https://alio-sage.vercel.app",
+  "commit": "f3a789162d7dba4808152ae39fabd974f02a0412",
+  "status": "pass",
+  "checks": [
+    "Exact release commit live",
+    "Testnet and durable PostgreSQL",
+    "Fortune available",
+    "Disconnect control served",
+    "All 20 authoritative product prices"
+  ],
+  "newPayments": 0,
+  "rollback": {
+    "id": "dpl_Ggn6TxTgLotuptUpqkXVQuKzTLSg",
+    "commit": "0666aef5b7bc0e216ce4e51eab996ca45d9bd1fe"
+  }
+}

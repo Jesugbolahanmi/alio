@@ -1,0 +1,1 @@
+99 regression tests passed; 0 failed; 0 skipped. Local and production wallet-control browser fixtures each passed 10 checks with no JavaScript errors or payment submissions. Real rejection was reported by the user; approved payment was independently verified on Stellar Testnet.

@@ -6,7 +6,7 @@
   "workingTreeSaved": true,
   "committed": true,
   "pushed": true,
-  "productionModified": false,
+  "productionModified": true,
   "pricing": {
     "products": 20,
     "tiers": [
@@ -55,6 +55,11 @@
       "status": "pass",
       "checks": 13,
       "javascriptErrors": 0
+    },
+    "production-wallet-release": {
+      "status": "pass",
+      "checks": 92,
+      "javascriptErrors": 0
     }
   },
   "syntheticWalletUi": {
@@ -97,11 +102,11 @@
   "deployment": {
     "previewUrl": "https://alio-bhws04813-jesugbolahanmis-projects.vercel.app",
     "productionUrl": "https://alio-sage.vercel.app",
-    "promoted": false,
+    "promoted": true,
     "liveAcceptanceUrl": "https://alio-hgyx70rtp-jesugbolahanmis-projects.vercel.app",
-    "unchangedProductionCommit": "0666aef5b7bc0e216ce4e51eab996ca45d9bd1fe",
     "temporaryAutomationBypassRevoked": true,
-    "previewProtectionPreserved": true
+    "previewProtectionPreserved": true,
+    "productionCommit": "f3a789162d7dba4808152ae39fabd974f02a0412"
   },
   "limitations": [
     "Personal browser attachment requires desktop app network policy/update",
@@ -128,5 +133,15 @@
     "approved": true,
     "independentlyVerifiedHash": "5f685e451dcc592e96755942d95c2fd1990d47594b6eb1afde1672c5ea9ce44d",
     "evidence": "../wallet-controls/manual-acceptance.json"
+  },
+  "productionHistoricalRecovery": {
+    "status": "pass",
+    "products": 20,
+    "newPurchases": 0
+  },
+  "productionWalletControls": {
+    "status": "pass",
+    "checks": 10,
+    "synthetic": true
   }
 }

@@ -1,10 +1,10 @@
 """Mocked UI states only. Separate browser context, no personal keys or payments."""
-import sys,json,re,subprocess
+import sys,json,re,subprocess,os
 from pathlib import Path
 sys.path.insert(0,str(Path('.python').resolve()))
 from playwright.sync_api import sync_playwright
 subprocess.run(['node','scripts/prepare-pricing-ui-fixture.mjs'],check=True)
-origin='http://127.0.0.1:4319';f=json.loads(Path('.alio-pricing-ui-fixture.json').read_text(encoding='utf-8'));out=Path('evidence/phase-2/wallet-controls');out.mkdir(parents=True,exist_ok=True)
+origin=os.getenv('ALIO_TEST_ORIGIN','http://127.0.0.1:4319');f=json.loads(Path('.alio-pricing-ui-fixture.json').read_text(encoding='utf-8'));out=Path(os.getenv('ALIO_WALLET_TEST_OUTPUT','evidence/phase-2/wallet-controls'));out.mkdir(parents=True,exist_ok=True)
 calls=[];errors=[]
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe',headless=True)

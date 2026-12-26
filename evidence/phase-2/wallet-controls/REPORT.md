@@ -11,3 +11,13 @@ Real wallet rejection: the user reported ?Wallet signature cancelled or refused.
 The actual user-approved split spent 0.0000006 Testnet EURC plus 0.5950931 XLM. This is observed Testnet liquidity with no monetary value, not a real-world EURC exchange-rate claim. The separate XLM/INK controlled demo remains documented in the pricing report.
 
 Rollback target recorded before release: `dpl_Ggn6TxTgLotuptUpqkXVQuKzTLSg` (`alio-p8bq0556q-jesugbolahanmis-projects.vercel.app`), commit `0666aef5b7bc0e216ce4e51eab996ca45d9bd1fe`. No persistent purchase records should be deleted during rollback.
+
+## Production release
+
+Published to https://alio-sage.vercel.app at commit `f3a789162d7dba4808152ae39fabd974f02a0412` after preview checks and real-wallet acceptance. The public site independently reports that commit, Testnet and PostgreSQL; all 20 catalogue prices match the authoritative file and the global disconnect control is served. Fortune remains available; portrait and gift suppliers remain gated. See `production-smoke.json`.
+
+The first production page probe during deployment propagation did not yet contain the new header; a fresh HTTP 200 response and repeated build/catalogue checks then passed. No payment was repeated. Post-release browser and historical-recovery reports are stored alongside this report.
+
+Rollback limitation: the archived pre-pricing release predates the new purchase commitment. Its compatibility with newly priced receipts is not verified. A rollback must retain compatible payment verification and persistent state for new orders; do not assume restoring the old UI alone can verify every new receipt.
+
+Final production acceptance passed: 92 responsive/page-price checks with no JavaScript errors, 10 isolated wallet-control UI checks, and original-price receipt verification, protected download and reconnect/re-download recovery for all 20 existing products. No replacement purchases were made. Sources: `production-ui/results.json`, `production-recovery/acceptance.json`, and `../pricing-polish/production-wallet-release/browser.json`. Final evidence follow-up changes only reports and the test harness; deployed application runtime remains `f3a789162d7dba4808152ae39fabd974f02a0412`.

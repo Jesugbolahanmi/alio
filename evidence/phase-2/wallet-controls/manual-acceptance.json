@@ -1,5 +1,4 @@
 {
-  "at": "2026-12-26T22:15:00Z",
   "rejection": {
     "classification": "User-reported real wallet prompt plus server state inspection",
     "message": "Wallet signature cancelled or refused. No payment was submitted by Alio.",
@@ -8,7 +7,8 @@
     "quoteHash": "f408a355815c90a92c5ab7950b220e9842624e43f2ab5a1b2fc9e477779b813f",
     "serverSigned": false,
     "serverStatus": "ready",
-    "existingOrders": 2
+    "existingOrders": 2,
+    "serverStateUpdatedAt": "2026-12-26T22:14:50.220Z"
   },
   "approval": {
     "classification": "User-reported extension approval plus independently fetched and verified Horizon receipt",
