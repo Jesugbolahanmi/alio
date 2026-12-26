@@ -1,0 +1,265 @@
+[
+  {
+    "sku": "qr-studio",
+    "title": "QR Studio API",
+    "format": "100 calls",
+    "bytes": 1673,
+    "files": [
+      "README.md",
+      "qr.py",
+      "qr.mjs",
+      "START.txt"
+    ]
+  },
+  {
+    "sku": "signal",
+    "title": "Signal sounds",
+    "format": "12 WAV files",
+    "bytes": 493480,
+    "files": [
+      "Arrival.wav",
+      "Coin.wav",
+      "Switch.wav",
+      "Bubble.wav",
+      "Done.wav",
+      "Back.wav",
+      "Open.wav",
+      "Tick.wav",
+      "Low.wav",
+      "Drop.wav",
+      "Twinkle.wav",
+      "Calm.wav",
+      "index.html",
+      "START.txt"
+    ]
+  },
+  {
+    "sku": "outline",
+    "title": "Outline icons",
+    "format": "24 SVG files",
+    "bytes": 8202,
+    "files": [
+      "plus.svg",
+      "minus.svg",
+      "close.svg",
+      "check.svg",
+      "arrow.svg",
+      "download.svg",
+      "mail.svg",
+      "home.svg",
+      "search.svg",
+      "pause.svg",
+      "play.svg",
+      "stop.svg",
+      "heart.svg",
+      "code.svg",
+      "calendar.svg",
+      "menu.svg",
+      "bolt.svg",
+      "bookmark.svg",
+      "image.svg",
+      "cart.svg",
+      "copy.svg",
+      "clock.svg",
+      "wallet.svg",
+      "send.svg",
+      "index.html",
+      "START.txt"
+    ]
+  },
+  {
+    "sku": "wave",
+    "title": "Wave backgrounds",
+    "format": "12 SVG + CSS",
+    "bytes": 13059,
+    "files": [
+      "wave-01.svg",
+      "wave-02.svg",
+      "wave-03.svg",
+      "wave-04.svg",
+      "wave-05.svg",
+      "wave-06.svg",
+      "wave-07.svg",
+      "wave-08.svg",
+      "wave-09.svg",
+      "wave-10.svg",
+      "wave-11.svg",
+      "wave-12.svg",
+      "index.html",
+      "gradients.css",
+      "START.txt"
+    ]
+  },
+  {
+    "sku": "invoice",
+    "title": "Invoice desk",
+    "format": "Offline app",
+    "bytes": 2174,
+    "files": [
+      "index.html",
+      "START.txt"
+    ]
+  },
+  {
+    "sku": "focus",
+    "title": "Focus clock",
+    "format": "Offline app",
+    "bytes": 1840,
+    "files": [
+      "index.html",
+      "START.txt"
+    ]
+  },
+  {
+    "sku": "deck",
+    "title": "Recall cards",
+    "format": "Offline app",
+    "bytes": 1827,
+    "files": [
+      "index.html",
+      "START.txt"
+    ]
+  },
+  {
+    "sku": "json",
+    "title": "JSON workbench",
+    "format": "Offline app",
+    "bytes": 1758,
+    "files": [
+      "index.html",
+      "START.txt"
+    ]
+  },
+  {
+    "sku": "folio",
+    "title": "Studio portfolio",
+    "format": "HTML + CSS",
+    "bytes": 2069,
+    "files": [
+      "index.html",
+      "EDIT.txt",
+      "START.txt"
+    ]
+  },
+  {
+    "sku": "launch",
+    "title": "Launch page",
+    "format": "HTML + CSS",
+    "bytes": 2072,
+    "files": [
+      "index.html",
+      "EDIT.txt",
+      "START.txt"
+    ]
+  },
+  {
+    "sku": "pride-and-prejudice",
+    "title": "Pride and Prejudice",
+    "format": "EPUB + PDF",
+    "bytes": 881071,
+    "files": [
+      "pride-and-prejudice.epub",
+      "Alio-reading-guide.pdf",
+      "SOURCE.txt"
+    ]
+  },
+  {
+    "sku": "frankenstein",
+    "title": "Frankenstein",
+    "format": "EPUB + PDF",
+    "bytes": 734848,
+    "files": [
+      "frankenstein.epub",
+      "Alio-reading-guide.pdf",
+      "SOURCE.txt"
+    ]
+  },
+  {
+    "sku": "the-picture-of-dorian-gray",
+    "title": "The Picture of Dorian Gray",
+    "format": "EPUB + PDF",
+    "bytes": 683283,
+    "files": [
+      "the-picture-of-dorian-gray.epub",
+      "Alio-reading-guide.pdf",
+      "SOURCE.txt"
+    ]
+  },
+  {
+    "sku": "the-adventures-of-sherlock-holmes",
+    "title": "The Adventures of Sherlock Holmes",
+    "format": "EPUB + PDF",
+    "bytes": 791332,
+    "files": [
+      "the-adventures-of-sherlock-holmes.epub",
+      "Alio-reading-guide.pdf",
+      "SOURCE.txt"
+    ]
+  },
+  {
+    "sku": "dracula",
+    "title": "Dracula",
+    "format": "EPUB + PDF",
+    "bytes": 683037,
+    "files": [
+      "dracula.epub",
+      "Alio-reading-guide.pdf",
+      "SOURCE.txt"
+    ]
+  },
+  {
+    "sku": "treasure-island",
+    "title": "Treasure Island",
+    "format": "EPUB + PDF",
+    "bytes": 769693,
+    "files": [
+      "treasure-island.epub",
+      "Alio-reading-guide.pdf",
+      "SOURCE.txt"
+    ]
+  },
+  {
+    "sku": "jane-eyre",
+    "title": "Jane Eyre",
+    "format": "EPUB + PDF",
+    "bytes": 982537,
+    "files": [
+      "jane-eyre.epub",
+      "Alio-reading-guide.pdf",
+      "SOURCE.txt"
+    ]
+  },
+  {
+    "sku": "emma",
+    "title": "Emma",
+    "format": "EPUB + PDF",
+    "bytes": 847846,
+    "files": [
+      "emma.epub",
+      "Alio-reading-guide.pdf",
+      "SOURCE.txt"
+    ]
+  },
+  {
+    "sku": "a-christmas-carol",
+    "title": "A Christmas Carol",
+    "format": "EPUB + PDF",
+    "bytes": 597736,
+    "files": [
+      "a-christmas-carol.epub",
+      "Alio-reading-guide.pdf",
+      "SOURCE.txt"
+    ]
+  },
+  {
+    "sku": "moby-dick",
+    "title": "Moby Dick",
+    "format": "EPUB + PDF",
+    "bytes": 1214646,
+    "files": [
+      "moby-dick.epub",
+      "Alio-reading-guide.pdf",
+      "SOURCE.txt"
+    ]
+  }
+]

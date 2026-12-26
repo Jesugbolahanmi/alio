@@ -13,3 +13,4 @@
 .funding-source code { display:block; font-size:.8rem }
 .funding-source input { display:block; width:min(100%,22rem); min-width:0; padding:12px; border:1px solid #cbc8da; border-radius:10px; font:inherit; margin:12px 0 4px }
 .services-page .funding-source button { background:#eeeafe; color:#4827be; font-size:.9rem }
+.service-price{display:block;font-size:2rem;line-height:1.2;margin:.75rem 0}

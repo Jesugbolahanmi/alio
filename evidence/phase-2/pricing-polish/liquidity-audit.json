@@ -1,0 +1,739 @@
+{
+  "at": "2026-12-26T21:09:36.137Z",
+  "network": "stellar:testnet",
+  "readOnly": true,
+  "results": [
+    {
+      "kind": "order_book",
+      "selling": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "buying": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "http": 200,
+      "bids": [
+        {
+          "price_r": {
+            "n": 243547,
+            "d": 1000000
+          },
+          "price": "0.2435470",
+          "amount": "2.7139992"
+        },
+        {
+          "price_r": {
+            "n": 121691,
+            "d": 500000
+          },
+          "price": "0.2433820",
+          "amount": "2.0737369"
+        },
+        {
+          "price_r": {
+            "n": 3029,
+            "d": 12500
+          },
+          "price": "0.2423200",
+          "amount": "24.9999998"
+        },
+        {
+          "price_r": {
+            "n": 11969,
+            "d": 50000
+          },
+          "price": "0.2393800",
+          "amount": "24.9999999"
+        },
+        {
+          "price_r": {
+            "n": 57299,
+            "d": 250000
+          },
+          "price": "0.2291960",
+          "amount": "1.0521222"
+        },
+        {
+          "price_r": {
+            "n": 224677,
+            "d": 1000000
+          },
+          "price": "0.2246770",
+          "amount": "15.0000000"
+        },
+        {
+          "price_r": {
+            "n": 220931,
+            "d": 1000000
+          },
+          "price": "0.2209310",
+          "amount": "6.1050720"
+        },
+        {
+          "price_r": {
+            "n": 54921,
+            "d": 250000
+          },
+          "price": "0.2196840",
+          "amount": "20.0000000"
+        },
+        {
+          "price_r": {
+            "n": 214691,
+            "d": 1000000
+          },
+          "price": "0.2146910",
+          "amount": "25.0000000"
+        },
+        {
+          "price_r": {
+            "n": 209699,
+            "d": 1000000
+          },
+          "price": "0.2096990",
+          "amount": "25.0000000"
+        },
+        {
+          "price_r": {
+            "n": 102353,
+            "d": 500000
+          },
+          "price": "0.2047060",
+          "amount": "25.0000000"
+        },
+        {
+          "price_r": {
+            "n": 99857,
+            "d": 500000
+          },
+          "price": "0.1997140",
+          "amount": "25.0000000"
+        },
+        {
+          "price_r": {
+            "n": 194721,
+            "d": 1000000
+          },
+          "price": "0.1947210",
+          "amount": "25.0000000"
+        },
+        {
+          "price_r": {
+            "n": 5929,
+            "d": 31250
+          },
+          "price": "0.1897280",
+          "amount": "25.0000000"
+        },
+        {
+          "price_r": {
+            "n": 93463,
+            "d": 500000
+          },
+          "price": "0.1869260",
+          "amount": "0.3333899"
+        },
+        {
+          "price_r": {
+            "n": 37369,
+            "d": 200000
+          },
+          "price": "0.1868450",
+          "amount": "0.1642827"
+        },
+        {
+          "price_r": {
+            "n": 93269,
+            "d": 500000
+          },
+          "price": "0.1865380",
+          "amount": "1.8994481"
+        },
+        {
+          "price_r": {
+            "n": 177479,
+            "d": 1000000
+          },
+          "price": "0.1774790",
+          "amount": "2.3861818"
+        },
+        {
+          "price_r": {
+            "n": 11083,
+            "d": 62500
+          },
+          "price": "0.1773280",
+          "amount": "0.7297514"
+        },
+        {
+          "price_r": {
+            "n": 174589,
+            "d": 1000000
+          },
+          "price": "0.1745890",
+          "amount": "1.7603266"
+        }
+      ],
+      "asks": [
+        {
+          "price_r": {
+            "n": 101,
+            "d": 400
+          },
+          "price": "0.2525000",
+          "amount": "647.5818191"
+        },
+        {
+          "price_r": {
+            "n": 253289,
+            "d": 1000000
+          },
+          "price": "0.2532890",
+          "amount": "7.2860006"
+        },
+        {
+          "price_r": {
+            "n": 127203,
+            "d": 500000
+          },
+          "price": "0.2544060",
+          "amount": "3.3343805"
+        },
+        {
+          "price_r": {
+            "n": 128327,
+            "d": 500000
+          },
+          "price": "0.2566540",
+          "amount": "46.5057577"
+        },
+        {
+          "price_r": {
+            "n": 51357,
+            "d": 200000
+          },
+          "price": "0.2567850",
+          "amount": "11.6828939"
+        },
+        {
+          "price_r": {
+            "n": 258329,
+            "d": 1000000
+          },
+          "price": "0.2583290",
+          "amount": "24.9999997"
+        },
+        {
+          "price_r": {
+            "n": 129581,
+            "d": 500000
+          },
+          "price": "0.2591620",
+          "amount": "1.0073483"
+        },
+        {
+          "price_r": {
+            "n": 2,
+            "d": 5
+          },
+          "price": "0.4000000",
+          "amount": "20.0000000"
+        },
+        {
+          "price_r": {
+            "n": 1,
+            "d": 2
+          },
+          "price": "0.5000000",
+          "amount": "300.0000000"
+        },
+        {
+          "price_r": {
+            "n": 3,
+            "d": 5
+          },
+          "price": "0.6000000",
+          "amount": "8.0000000"
+        },
+        {
+          "price_r": {
+            "n": 452843,
+            "d": 625000
+          },
+          "price": "0.7245488",
+          "amount": "2000.0000000"
+        },
+        {
+          "price_r": {
+            "n": 1456307,
+            "d": 2000000
+          },
+          "price": "0.7281535",
+          "amount": "2000.0000000"
+        },
+        {
+          "price_r": {
+            "n": 7353629,
+            "d": 10000000
+          },
+          "price": "0.7353629",
+          "amount": "2000.0000000"
+        },
+        {
+          "price_r": {
+            "n": 4406099,
+            "d": 5000000
+          },
+          "price": "0.8812198",
+          "amount": "15.0000000"
+        },
+        {
+          "price_r": {
+            "n": 9,
+            "d": 10
+          },
+          "price": "0.9000000",
+          "amount": "20.0000000"
+        },
+        {
+          "price_r": {
+            "n": 10,
+            "d": 11
+          },
+          "price": "0.9090909",
+          "amount": "11.0000000"
+        },
+        {
+          "price_r": {
+            "n": 1,
+            "d": 1
+          },
+          "price": "1.0000000",
+          "amount": "4391.2874207"
+        },
+        {
+          "price_r": {
+            "n": 11,
+            "d": 5
+          },
+          "price": "2.2000000",
+          "amount": "200.0000000"
+        },
+        {
+          "price_r": {
+            "n": 5657,
+            "d": 2500
+          },
+          "price": "2.2628000",
+          "amount": "200.0000000"
+        },
+        {
+          "price_r": {
+            "n": 25,
+            "d": 11
+          },
+          "price": "2.2727273",
+          "amount": "9.7700000"
+        }
+      ],
+      "base": {
+        "asset_type": "native"
+      },
+      "counter": {
+        "asset_type": "credit_alphanum4",
+        "asset_code": "USDC",
+        "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "depthLimit": 20,
+      "provenance": "Unknown operators/funding; public visibility is not independent liquidity evidence"
+    },
+    {
+      "kind": "order_book",
+      "selling": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "buying": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "http": 200,
+      "bids": [
+        {
+          "price_r": {
+            "n": 5000000,
+            "d": 4563239
+          },
+          "price": "1.0957129",
+          "amount": "1979.1814543"
+        },
+        {
+          "price_r": {
+            "n": 1,
+            "d": 1
+          },
+          "price": "1.0000000",
+          "amount": "20.0000000"
+        }
+      ],
+      "asks": [],
+      "base": {
+        "asset_type": "credit_alphanum4",
+        "asset_code": "EURC",
+        "asset_issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "counter": {
+        "asset_type": "credit_alphanum4",
+        "asset_code": "USDC",
+        "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "depthLimit": 20,
+      "provenance": "Unknown operators/funding; public visibility is not independent liquidity evidence"
+    },
+    {
+      "kind": "order_book",
+      "selling": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "buying": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "http": 200,
+      "bids": [],
+      "asks": [
+        {
+          "price_r": {
+            "n": 1,
+            "d": 10
+          },
+          "price": "0.1000000",
+          "amount": "800.3530650"
+        },
+        {
+          "price_r": {
+            "n": 27,
+            "d": 250
+          },
+          "price": "0.1080000",
+          "amount": "686.7009325"
+        },
+        {
+          "price_r": {
+            "n": 40000,
+            "d": 1
+          },
+          "price": "40000.0000000",
+          "amount": "0.9992250"
+        }
+      ],
+      "base": {
+        "asset_type": "native"
+      },
+      "counter": {
+        "asset_type": "credit_alphanum4",
+        "asset_code": "EURC",
+        "asset_issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "depthLimit": 20,
+      "provenance": "Unknown operators/funding; public visibility is not independent liquidity evidence"
+    },
+    {
+      "kind": "strict_receive",
+      "source": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "destination": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "amount": "0.01",
+      "http": 200,
+      "paths": [
+        {
+          "source_asset_type": "native",
+          "source_amount": "0.0059592",
+          "destination_asset_type": "credit_alphanum4",
+          "destination_asset_code": "USDC",
+          "destination_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "destination_amount": "0.0100000",
+          "path": [
+            {
+              "asset_type": "credit_alphanum4",
+              "asset_code": "USDC",
+              "asset_issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+            }
+          ]
+        },
+        {
+          "source_asset_type": "native",
+          "source_amount": "0.0060005",
+          "destination_asset_type": "credit_alphanum4",
+          "destination_asset_code": "USDC",
+          "destination_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "destination_amount": "0.0100000",
+          "path": []
+        }
+      ],
+      "provenance": "Class U: live executable quotes, operator independence unknown"
+    },
+    {
+      "kind": "strict_receive",
+      "source": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "destination": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "amount": "1",
+      "http": 200,
+      "paths": [
+        {
+          "source_asset_type": "native",
+          "source_amount": "0.6000438",
+          "destination_asset_type": "credit_alphanum4",
+          "destination_asset_code": "USDC",
+          "destination_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "destination_amount": "1.0000000",
+          "path": []
+        }
+      ],
+      "provenance": "Class U: live executable quotes, operator independence unknown"
+    },
+    {
+      "kind": "strict_receive",
+      "source": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "destination": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "amount": "2",
+      "http": 200,
+      "paths": [
+        {
+          "source_asset_type": "native",
+          "source_amount": "1.2000876",
+          "destination_asset_type": "credit_alphanum4",
+          "destination_asset_code": "USDC",
+          "destination_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "destination_amount": "2.0000000",
+          "path": []
+        }
+      ],
+      "provenance": "Class U: live executable quotes, operator independence unknown"
+    },
+    {
+      "kind": "strict_receive",
+      "source": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "destination": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "amount": "3",
+      "http": 200,
+      "paths": [
+        {
+          "source_asset_type": "native",
+          "source_amount": "1.8001314",
+          "destination_asset_type": "credit_alphanum4",
+          "destination_asset_code": "USDC",
+          "destination_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "destination_amount": "3.0000000",
+          "path": []
+        }
+      ],
+      "provenance": "Class U: live executable quotes, operator independence unknown"
+    },
+    {
+      "kind": "strict_receive",
+      "source": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "destination": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "amount": "5",
+      "http": 200,
+      "paths": [
+        {
+          "source_asset_type": "native",
+          "source_amount": "3.0002189",
+          "destination_asset_type": "credit_alphanum4",
+          "destination_asset_code": "USDC",
+          "destination_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "destination_amount": "5.0000000",
+          "path": []
+        }
+      ],
+      "provenance": "Class U: live executable quotes, operator independence unknown"
+    },
+    {
+      "kind": "strict_receive",
+      "source": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "destination": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "amount": "0.01",
+      "http": 200,
+      "paths": [
+        {
+          "source_asset_type": "credit_alphanum4",
+          "source_asset_code": "EURC",
+          "source_asset_issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "source_amount": "0.0000005",
+          "destination_asset_type": "credit_alphanum4",
+          "destination_asset_code": "USDC",
+          "destination_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "destination_amount": "0.0100000",
+          "path": []
+        }
+      ],
+      "provenance": "Class U: live executable quotes, operator independence unknown"
+    },
+    {
+      "kind": "strict_receive",
+      "source": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "destination": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "amount": "1",
+      "http": 200,
+      "paths": [
+        {
+          "source_asset_type": "credit_alphanum4",
+          "source_asset_code": "EURC",
+          "source_asset_issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "source_amount": "0.0000476",
+          "destination_asset_type": "credit_alphanum4",
+          "destination_asset_code": "USDC",
+          "destination_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "destination_amount": "1.0000000",
+          "path": []
+        }
+      ],
+      "provenance": "Class U: live executable quotes, operator independence unknown"
+    },
+    {
+      "kind": "strict_receive",
+      "source": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "destination": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "amount": "2",
+      "http": 200,
+      "paths": [
+        {
+          "source_asset_type": "credit_alphanum4",
+          "source_asset_code": "EURC",
+          "source_asset_issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "source_amount": "0.0000952",
+          "destination_asset_type": "credit_alphanum4",
+          "destination_asset_code": "USDC",
+          "destination_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "destination_amount": "2.0000000",
+          "path": []
+        }
+      ],
+      "provenance": "Class U: live executable quotes, operator independence unknown"
+    },
+    {
+      "kind": "strict_receive",
+      "source": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "destination": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "amount": "3",
+      "http": 200,
+      "paths": [
+        {
+          "source_asset_type": "credit_alphanum4",
+          "source_asset_code": "EURC",
+          "source_asset_issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "source_amount": "0.0001428",
+          "destination_asset_type": "credit_alphanum4",
+          "destination_asset_code": "USDC",
+          "destination_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "destination_amount": "3.0000000",
+          "path": []
+        }
+      ],
+      "provenance": "Class U: live executable quotes, operator independence unknown"
+    },
+    {
+      "kind": "strict_receive",
+      "source": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "destination": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "amount": "5",
+      "http": 200,
+      "paths": [
+        {
+          "source_asset_type": "credit_alphanum4",
+          "source_asset_code": "EURC",
+          "source_asset_issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+          "source_amount": "0.0002383",
+          "destination_asset_type": "credit_alphanum4",
+          "destination_asset_code": "USDC",
+          "destination_asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "destination_amount": "5.0000000",
+          "path": []
+        }
+      ],
+      "provenance": "Class U: live executable quotes, operator independence unknown"
+    }
+  ]
+}

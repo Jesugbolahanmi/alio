@@ -35,3 +35,6 @@
 .payment-confirmed .flow-grid{max-width:860px;margin:0 auto;grid-template-columns:1fr;gap:24px}
 .payment-confirmed .flow-grid aside{border:0;background:var(--soft)}
 .checkout-actions{display:grid;gap:12px;margin-top:24px}#checkout-details code{display:block;overflow-wrap:anywhere;font-size:12px}
+.asset-option .spending-cap{grid-column:1/-1;display:block;cursor:default}
+.asset-option .spending-cap input{display:block;width:100%;height:auto;box-sizing:border-box;margin-top:8px;padding:10px;border:1px solid var(--border);border-radius:10px;font:inherit;background:var(--paper,#fff)}
+.asset-option details{grid-column:1/-1}

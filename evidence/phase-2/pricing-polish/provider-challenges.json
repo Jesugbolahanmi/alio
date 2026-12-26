@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-26T21:09:27.754Z",
+  "providers": [
+    {
+      "id": "fortune",
+      "url": "https://try-cli-jukj.onrender.com/fortune",
+      "http": 402,
+      "amount": "100000",
+      "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "payTo": "GBCKZHYGFWRS77UVZCOGTST55OL3HHXDSAYZRKPNBQGO5DXHSCBGRL7B",
+      "network": "stellar:testnet",
+      "policyMatches": true,
+      "paid": false
+    },
+    {
+      "id": "portrait",
+      "url": "https://try-cli-1.onrender.com/sketch",
+      "http": 402,
+      "amount": "2500000",
+      "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "payTo": "GBCKZHYGFWRS77UVZCOGTST55OL3HHXDSAYZRKPNBQGO5DXHSCBGRL7B",
+      "network": "stellar:testnet",
+      "policyMatches": true,
+      "paid": false
+    }
+  ]
+}

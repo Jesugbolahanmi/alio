@@ -1,0 +1,5 @@
+{
+  "status": "pass",
+  "filesChecked": 42,
+  "scope": "Changed and new public text; Stellar seed and common plaintext credential patterns. Not a comprehensive security audit."
+}

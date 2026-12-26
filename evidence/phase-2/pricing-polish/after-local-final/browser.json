@@ -1,0 +1,469 @@
+{
+  "at": "2026-12-26T21:27:13Z",
+  "origin": "http://127.0.0.1:4319",
+  "checks": [
+    {
+      "route": "/",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "route": "/",
+      "width": 375,
+      "pass": true
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "route": "/",
+      "width": 430,
+      "pass": true
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "route": "/",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "route": "/",
+      "width": 1920,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 375,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 430,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "route": "/store",
+      "width": 1920,
+      "pass": true
+    },
+    {
+      "route": "/checkout",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "route": "/checkout",
+      "width": 375,
+      "pass": true
+    },
+    {
+      "route": "/checkout",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "route": "/checkout",
+      "width": 430,
+      "pass": true
+    },
+    {
+      "route": "/checkout",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "route": "/checkout",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "route": "/checkout",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "route": "/checkout",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "route": "/checkout",
+      "width": 1920,
+      "pass": true
+    },
+    {
+      "route": "/services",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "route": "/services",
+      "width": 375,
+      "pass": true
+    },
+    {
+      "route": "/services",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "route": "/services",
+      "width": 430,
+      "pass": true
+    },
+    {
+      "route": "/services",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "route": "/services",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "route": "/services",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "route": "/services",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "route": "/services",
+      "width": 1920,
+      "pass": true
+    },
+    {
+      "route": "/services/fortune",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "route": "/services/fortune",
+      "width": 375,
+      "pass": true
+    },
+    {
+      "route": "/services/fortune",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "route": "/services/fortune",
+      "width": 430,
+      "pass": true
+    },
+    {
+      "route": "/services/fortune",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "route": "/services/fortune",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "route": "/services/fortune",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "route": "/services/fortune",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "route": "/services/fortune",
+      "width": 1920,
+      "pass": true
+    },
+    {
+      "route": "/services/portrait",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "route": "/services/portrait",
+      "width": 375,
+      "pass": true
+    },
+    {
+      "route": "/services/portrait",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "route": "/services/portrait",
+      "width": 430,
+      "pass": true
+    },
+    {
+      "route": "/services/portrait",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "route": "/services/portrait",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "route": "/services/portrait",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "route": "/services/portrait",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "route": "/services/portrait",
+      "width": 1920,
+      "pass": true
+    },
+    {
+      "route": "/activity",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "route": "/activity",
+      "width": 375,
+      "pass": true
+    },
+    {
+      "route": "/activity",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "route": "/activity",
+      "width": 430,
+      "pass": true
+    },
+    {
+      "route": "/activity",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "route": "/activity",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "route": "/activity",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "route": "/activity",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "route": "/activity",
+      "width": 1920,
+      "pass": true
+    },
+    {
+      "route": "/#wallet",
+      "width": 320,
+      "pass": true
+    },
+    {
+      "route": "/#wallet",
+      "width": 375,
+      "pass": true
+    },
+    {
+      "route": "/#wallet",
+      "width": 390,
+      "pass": true
+    },
+    {
+      "route": "/#wallet",
+      "width": 430,
+      "pass": true
+    },
+    {
+      "route": "/#wallet",
+      "width": 768,
+      "pass": true
+    },
+    {
+      "route": "/#wallet",
+      "width": 1024,
+      "pass": true
+    },
+    {
+      "route": "/#wallet",
+      "width": 1280,
+      "pass": true
+    },
+    {
+      "route": "/#wallet",
+      "width": 1440,
+      "pass": true
+    },
+    {
+      "route": "/#wallet",
+      "width": 1920,
+      "pass": true
+    },
+    {
+      "sku": "qr-studio",
+      "price": "5 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "signal",
+      "price": "2 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "outline",
+      "price": "2 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "wave",
+      "price": "2 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "invoice",
+      "price": "3 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "focus",
+      "price": "1 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "deck",
+      "price": "1 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "json",
+      "price": "3 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "folio",
+      "price": "3 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "launch",
+      "price": "3 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "pride-and-prejudice",
+      "price": "1 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "frankenstein",
+      "price": "1 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "the-picture-of-dorian-gray",
+      "price": "1 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "the-adventures-of-sherlock-holmes",
+      "price": "1 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "dracula",
+      "price": "1 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "treasure-island",
+      "price": "1 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "jane-eyre",
+      "price": "1 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "emma",
+      "price": "1 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "a-christmas-carol",
+      "price": "1 test USDC",
+      "pass": true
+    },
+    {
+      "sku": "moby-dick",
+      "price": "1 test USDC",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "wallet": "No personal wallet accessed; no signatures or payments",
+  "status": "pass"
+}

@@ -1,0 +1,102 @@
+# Alio Stage 2.15 — pricing and payment clarity
+
+Implementation is on `codex/pricing-polish`, based on the inspected `codex/fortune-wallet-test` revision `c39482d`. The inherited two-step x402 funding implementation is preserved. Its tiny-EURC setup fixture stays restricted to its original preview branch; automatic funding remains opt-in. Production was not changed by this stage. The separate Stellar/Paystack escrow prototype was not modified.
+
+## Previous and new prices
+
+All prices below are Testnet USDC with no monetary value. The new values are local implementation values, not a claim that production has been repriced. The full content inspection and authority audit was written before implementation in [PRICING-AUDIT.md](PRICING-AUDIT.md). `prices.json` verifies that price is the only changed catalogue field; all original descriptions, authors, artwork metadata and file digests are preserved.
+
+| Product | Previous | New | Reason |
+|---|---:|---:|---|
+| QR Studio API | 1 | 5 | 100-code API quota and JS/Python clients |
+| Signal sounds | 1 | 2 | 12-WAV creative resource pack |
+| Outline icons | 1 | 2 | 24 editable SVG icons |
+| Wave backgrounds | 1 | 2 | 12 SVG backgrounds plus CSS |
+| Invoice desk | 1 | 3 | Offline invoice productivity tool |
+| Focus clock | 1 | 1 | Small timer; recommended inexpensive demo |
+| Recall cards | 1 | 1 | Small study resource |
+| JSON workbench | 1 | 3 | Small offline developer utility |
+| Studio portfolio | 1 | 3 | Editable HTML/CSS template |
+| Launch page | 1 | 3 | Editable HTML/CSS template |
+| Pride and Prejudice | 1 | 1 | EPUB and original reading guide |
+| Frankenstein | 1 | 1 | EPUB and original reading guide |
+| The Picture of Dorian Gray | 1 | 1 | EPUB and original reading guide |
+| The Adventures of Sherlock Holmes | 1 | 1 | EPUB and original reading guide |
+| Dracula | 1 | 1 | EPUB and original reading guide |
+| Treasure Island | 1 | 1 | EPUB and original reading guide |
+| Jane Eyre | 1 | 1 | EPUB and original reading guide |
+| Emma | 1 | 1 | EPUB and original reading guide |
+| A Christmas Carol | 1 | 1 | EPUB and original reading guide |
+| Moby Dick | 1 | 1 | EPUB and original reading guide |
+
+No current product was raised to 10 or 15 merely for variation. Those exact totals are covered by engine tests, but no such tier is advertised in this catalogue. The existing 0.60 USDC + 0.40 INK starter is preserved and clearly described as enough for a 1-USDC item, not every product. Larger purchases require actual additional eligible funds.
+
+## Price authority and exactness
+
+Alio controls Store/QR prices in `catalog.json`. Merchant checkout uses authenticated merchant terms; Fieldwork's separately hosted 0.03 price is unchanged. External providers control Fortune and portrait amounts. Live paths determine asset conversions; the network and sponsor policy determine fees/reserves. Landing-page sliders remain explicitly illustrative and cannot construct payments.
+
+Unpaid provider 402 challenges were verified directly: Fortune still requests 100,000 base units (0.01 USDC), and portraits 2,500,000 (0.25 USDC), with the pinned Testnet token and recipient. See `provider-challenges.json`. No external service payment was initiated in this stage. Fortune displays **1¢** and portraits **25¢**, each with its exact Testnet USDC amount and a no-monetary-value statement. Provider prices, settlement amounts and public portrait gating are unchanged.
+
+The shared display utility uses integer units. Whole prices lose redundant zeros; fractional currency keeps useful decimal precision. Balances can show `≈ 9,998.81 XLM`, while exact details retain `9,998.8112948`. Tiny nonzero balances show `<0.01` with the exact value available, never zero. Contributions may be marked approximate in their short display, with exact quantities in payment details. Exact total, signed source maximums, transaction construction and receipt verification never use rounded display strings.
+
+New Store quotes resolve price by SKU server-side, bind SKU/digest/price into the payment commitment and validate the snapshot before entitlement verification. Browser-supplied `price`, `amount`, `total` and `unit` fields are refused. Historical receipt commitments are unchanged. Purchased-product views and history show the original paid amount rather than today's price. An archived 1-USDC QR Studio purchase still verifies after the current catalogue price changes to 5.
+
+Payment review shows the total, each source's USDC contribution, actual source quantities, exact signed maximums, merchant receipt and sponsored network fee. Wallet controls support optional source-unit caps and exclusions. External funding retains its explicit conversion-then-service boundary; it is not presented as an atomic transaction. Saved recovery and uncertain-status safeguards remain in place.
+
+## Verification and classification
+
+| Result | Classification | Evidence |
+|---|---|---|
+| Original production baseline | Implemented and verified | 83 tests passed before branch changes |
+| Wallet branch baseline | Implemented and verified | 92 tests passed before pricing work |
+| Final automated suite | Implemented and verified | 99 passed, no failures/skips; `automated-tests.txt` |
+| All 20 product prices and original metadata | Implemented and verified | `prices.json`, local HTTP catalogue, unit quote tests |
+| Exact 1, 2, 3, 5, 10 and 15 settlement totals | Implemented and verified in mocked tests | Signed synthetic envelopes/results; not live transactions |
+| Price manipulation and protected HTTP paths | Implemented and verified locally | `local-http.json`; no payments |
+| Before-production browser checks | Implemented and verified | `before-production/browser.json`, 92 checks |
+| Local browser checks | Implemented and verified | `after-local/browser.json`, 92 checks, desktop/mobile screenshots |
+| Final local browser pass | Implemented and verified | `after-local-final/browser.json`, 92 checks |
+| Price history, source caps, review, cancellation and refresh UI | Implemented and verified with synthetic fixtures | `mocked-ui/results.json`, six checks; no real wallet acceptance |
+| External current requirements | Implemented and verified | Actual unpaid 402 responses; no purchases |
+| Liquidity investigation | Implemented and verified as a read-only snapshot | `liquidity-audit.json`, [findings](LIQUIDITY.md) |
+| New zero-USDC live purchase | Implemented and verified locally on Testnet | `local-live-tolerance/live.json`; actual combined XLM/INK settlement and protected delivery |
+| Hosted variable-price purchase and recovery | Implemented but unverified | Must pass on preview before any promotion |
+| Personal Freighter/Varial acceptance | Implemented but unverified | User must approve their own prompts; browser attachment also requires desktop-app update |
+| Vercel preview and production promotion | Blocked by external dependencies | Not deployed; do not infer a preview URL from older wallet branches |
+| Broader market/liquidity work | Deferred until after the hackathon | No new integration, liquidity manipulation or infrastructure |
+
+The all-product unit test resolves every actual SKU through the Store adapter. Separate synthetic receipt tests cover every supported tier and reject changed totals. Existing regressions cover expired quotes, duplicate prevention, issuer checks, caps, recovery and protected delivery. Mocked browser rejection/refresh tests, if present under `mocked-ui/`, are explicitly synthetic and do not prove real wallet acceptance. No old Testnet transaction hash is relabelled as a new pricing-stage payment.
+
+The synthetic browser test also found a pre-existing checkout-refresh issue: product selection could fall back to QR Studio. Product-specific wallet links now retain the SKU, so refreshing Focus clock checkout restores that product without a new connection or payment. Cancelling a quote and rejecting the synthetic wallet approval both resulted in zero submission requests.
+
+## Visual evidence
+
+Actual browser screenshots before/after are saved under `before-production/`, `after-local/` and the final local run. Fortune's cents presentation and QR Studio's new price were visually inspected. The original visual identity and layout remain; no full redesign was performed. The Store's obsolete “every product costs 1” statement was corrected. Local service availability reflects local environment flags; it is not proof that production provider availability changed.
+
+## Recommended demonstration
+
+Use **Focus clock, 1 Testnet USDC**. The automated local rehearsal passed with actual Testnet settlement; hosted and personal-wallet acceptance remain separate checks.
+
+1. Use a dedicated Testnet wallet with an authorized USDC receiving trustline, **zero USDC**, spendable XLM and Alio-issued INK. Verify full asset issuers. INK and its existing exchange offer must be labelled controlled demo credit.
+2. Refresh balances and open Focus clock. Keep the INK limit at 0.40 and, for the captured market, try an XLM cap of 0.37. Caps are source units. Exclude any other sources. A fresh quote must demonstrate that neither capped source alone can cover the item and both contribute to the combined payment. The market can change; never silently relax caps.
+3. Review the exact 1-USDC total, source quantities, contribution breakdown, merchant and sponsored fee. Both contributions must be positive. An unavailable quote is a failure to route, not permission to invent a rate.
+4. For the user's Freighter/Varial wallet, let the user personally reject one approval, check that no payment was submitted, then review a fresh quote and personally approve it.
+5. Confirm actual ledger settlement independently before downloading Focus clock. Refresh, reopen Activity and the receipt, and re-download through the protected flow without paying again.
+
+`scripts/verify-pricing-live.mjs` prepares a dedicated ephemeral automated Testnet account without requesting, storing or logging a private key. Its explicit setup removes only that test account's starter USDC and adds Testnet XLM; its INK uses the existing Alio-controlled offer. It then checks the zero-USDC purchase. `ALIO_PRICING_ALL_TIERS=1` additionally tests the 2/3/5 tiers. The rejected invocation was not executed and created no new payment. Do not run this automatically against the user's wallet or repeat an uncertain attempt.
+
+## Deployment status and remaining work
+
+**Preview URL: not created for this stage.** **Production: https://alio-sage.vercel.app — unchanged by this stage.** The working tree is saved but this stage has not been pushed or promoted. Preserve the existing secure production rollback path.
+
+Earlier automatic approval review returned: “Your workspace is out of credits. Ask your workspace owner to refill in order to continue.” It explicitly stated that the attempted live test was not executed and that this was a review failure, not an unsafe-action determination. No alternate route was used to bypass it. The user restored workspace access and verification resumed on 26 December 2026. That credit blocker is resolved.
+
+After that dependency is resolved: run the guarded Testnet test, commit/push the pricing branch, deploy a protected Vercel preview with Fortune available and preview funding explicitly gated, verify historical purchase recovery plus live 1/2/3/5 settlement and responsive views, obtain the user's real-wallet acceptance, and only then consider production promotion. New whole-price support is not yet claimed as hosted/live verified.
+
+## Resumed verification
+
+The first resumed attempt stopped during setup because the old local server lacked network access. The dedicated account remained absent from Horizon (404), with no submitted purchase. After restarting the server with network access, a combined payment reached Stellar but failed atomically with `op_over_source_max`; neither purchase leg debited the buyer. The sponsor paid the 300-stroop network fee. Independent failed-transaction evidence is in `local-live-network/failed-settlement.json`. No uncertain transaction was replayed.
+
+Investigation found that disposable-wallet mode disabled slippage for all sources. The correction retains exact pricing only for controlled INK credit and applies the existing 50-basis-point tolerance to market conversions, always within signed source caps. A new regression proves both bounded XLM tolerance and the unchanged 0.60-USDC/0.40-INK starter. All 99 tests pass after this correction.
+
+The corrected local zero-USDC test passed: Focus clock settled for exactly 1.0000000 USDC using two capped non-USDC sources. Transaction `66c7e9efa93c6e16962f9c50552f8242a36ba29ae37d21b5ba280ba3d8229f6a` was independently verified on Horizon; protected product bytes matched the catalogue digest, download-ticket replay and repeated submission were refused, and a fresh status restored the unique order. See `local-live-tolerance/live.json`. This uses a dedicated automated Testnet signer and does not claim personal Freighter acceptance.

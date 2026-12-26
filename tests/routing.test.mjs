@@ -18,6 +18,14 @@ test('R21 original three-source failure: book-only allocation rejects a cheaper 
 });
 test('pool-capable direct quote uses executable pricing rather than order-book estimates',async()=>{const q=await routeAllocation({settlement:USDC,total:'1',rows:[row(NATIVE,'0.6')],approved,slippageBps:0,router});assert.equal(q.legs[0].expected,'0.6000000')});
 
+test('controlled credit exact pricing preserves starter funds while market sources retain bounded tolerance',async()=>{
+ const q=await routeAllocation({settlement:USDC,total:'1',rows:[row(NATIVE,'3'),row(ink,'0.4')],approved,slippageBps:50,exactSources:[key(ink)],preferences:{order:['native',key(ink)],limits:{native:'0.37'}},router});
+ const native=q.legs.find(l=>l.id==='native'),credit=q.legs.find(l=>l.id===key(ink));
+ assert(native&&credit);assert(raw(native.max)>raw(native.expected));assert(raw(native.max)<=raw('0.37'));assert.equal(credit.max,credit.expected);assert(raw(credit.max)<=raw('0.4'));
+ const starter=await routeAllocation({settlement:USDC,total:'1',rows:[row(USDC,'0.6'),row(ink,'0.4')],approved,slippageBps:50,exactSources:[key(ink)],router});
+ assert.equal(starter.legs.find(l=>l.id===key(ink)).max,'0.4000000');
+});
+
 test('strict-receive responses must match the requested output even when extra assets could cover the shortfall',async()=>{
  const malformed={receive:async(a,d,out)=>[record(a,d,fmt(raw(out)/2n),'0.1')],send:async()=>[]};
  await assert.rejects(routeAllocation({settlement:USDC,total:'1',rows:[row(NATIVE,'2'),row(ink,'2')],approved,slippageBps:0,router:malformed}),/Insufficient/);

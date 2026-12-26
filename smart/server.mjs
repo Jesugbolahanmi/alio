@@ -12,6 +12,7 @@ import { settledFulfilment } from './entitlements.mjs';
 import {setupFortune,fundExternal,externalCapabilities,prepareExternal,payExternal,externalOrders} from './external.mjs';
 import {dispatchOutbox} from '../payment/outbox.mjs';
 import { reserveSponsorship } from '../payment/sponsorship.mjs';
+import {settledStorePrice} from './pricing.mjs';
 import { account, host, get } from '../network.mjs';
 import {issue,render} from "./access.mjs";
 import { reloadly } from "./reloadly.mjs";
@@ -41,6 +42,8 @@ const port = 4319,
   dir = ".alio-market";
 if(process.env.VERCEL_ENV==='preview')process.env.ALIO_ORIGIN=origin;
 const files = new Map([
+  ['/amounts.mjs','smart/amounts.mjs'],
+  ['/pricing.mjs','smart/pricing.mjs'],
   ['/fortune-setup.mjs','smart/fortune-setup.mjs'],
   ["/covers.png", "smart/covers.png"],
   ["/", "smart/index.html"],
@@ -89,6 +92,7 @@ function summary(state) {
     active: active && { hash: active.hash, sku: active.o?.sku, submitted:Boolean(active.signed) },
     orders: orders.map((order) => {const {o,r}=order;return ({
       sku: o.sku,
+      amount: settledStorePrice(o),
       card: o.card,
       hash: o.outer,
       fee: r.fee_charged,
@@ -100,7 +104,8 @@ function summary(state) {
     })}),
   };
 }
-async function api({ action, b, token, sku, limit, id, signature, preferences, checkoutToken, signedXdr, downloadToken }, res) {
+async function api({ action, b, token, sku, limit, id, signature, preferences, checkoutToken, signedXdr, downloadToken, ...extra }, res) {
+  if(action==='quote')requireThat(!['price','amount','total','unit'].some(k=>Object.hasOwn(extra,k)),'Store price is determined by the product SKU');
   if(action==='checkoutInfo')return publicIntent(await reconcileIntent(await checkoutIntent(id,checkoutToken)));
   requireThat(
     typeof token === "string" &&
@@ -144,7 +149,7 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
       const {o,r}=storeOrder;verify(o,r);
       const fulfilment=settledFulfilment(storeOrder,st.vendor);
       const proof=o.payment?verifySettlement({...o.payment,outer:o.outer},r):{network:'testnet',verified:true,settled:true,hash:o.outer,ledger:r.ledger,fee:r.fee_charged,spent:amounts(o,r),at:r.created_at};
-      return {id:o.id||o.outer,kind:'store',sku:o.sku,merchantName:'Alio Store',merchant:o.pub.v,description:catalogue.find(p=>p.sku===o.sku)?.title||o.card?.title||o.sku,amount:String(o.card?.unit||1),settlement:{code:'USDC'},status:'SETTLED',fulfilment:fulfilment||'ready',createdAt:r.created_at,orderReference:o.sku,proof};
+      return {id:o.id||o.outer,kind:'store',sku:o.sku,merchantName:'Alio Store',merchant:o.pub.v,description:catalogue.find(p=>p.sku===o.sku)?.title||o.card?.title||o.sku,amount:settledStorePrice(o),settlement:{code:'USDC'},status:'SETTLED',fulfilment:fulfilment||'ready',createdAt:r.created_at,orderReference:o.sku,proof};
     }
     const intent=await customerPayment(st,b,id);
     if(action==='paymentDetails')return publicIntent(intent);

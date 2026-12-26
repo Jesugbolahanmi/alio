@@ -3,7 +3,7 @@ import { raw } from '../smart/planner.mjs';
 // Browser and server use the same explicit transaction review. No Node imports.
 export function paymentCommitment(q) {
   const prefix=q.funding?['Alio/self-funding/v2',q.funding]:['Alio/checkout/v'+q.version];
-  return JSON.stringify([...prefix,q.id,q.buyer,q.merchant,q.settlement,q.amount,q.sequence,q.expires,q.fee,q.sponsor,q.genesis,q.legs]);
+  return JSON.stringify([...prefix,q.id,q.buyer,q.merchant,q.settlement,q.amount,q.sequence,q.expires,q.fee,q.sponsor,q.genesis,q.legs,...(q.purchase?[q.purchase]:[])]);
 }
 export function reviewPayment(q,tx,memo) {
   const check=(v)=>{if(!v)throw Error('Payment transaction differs from approved quote')};
@@ -14,6 +14,7 @@ export function reviewPayment(q,tx,memo) {
   check(tx.timeBounds.minTime==='0'&&tx.timeBounds.maxTime===String(q.expires));
   check(tx.operations.length===q.legs.length&&q.legs.length>0&&q.legs.length<=10&&BigInt(tx.fee)===BigInt(q.fee)*BigInt(q.legs.length));
   check(q.legs.reduce((sum,l)=>sum+raw(l.out),0n)===raw(q.amount));
+  if(q.purchase)check(/^[a-z0-9-]+$/.test(q.purchase.sku)&&/^[a-f0-9]{64}$/.test(q.purchase.digest)&&raw(q.purchase.price)===raw(q.amount));
   if(q.funding){
     check(q.version===2&&q.buyer===q.merchant&&q.sponsor!==q.buyer);
     check(q.settlement.type==='credit_alphanum4'&&q.settlement.code==='USDC'&&

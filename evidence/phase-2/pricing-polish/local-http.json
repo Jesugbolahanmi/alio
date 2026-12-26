@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-26T21:26:37.192Z",
+  "origin": "http://127.0.0.1:4319",
+  "status": "pass",
+  "checks": [
+    "All 20 HTTP catalogue prices and original product metadata match the authoritative source",
+    "Client price manipulation refused: price",
+    "Client price manipulation refused: amount",
+    "Client price manipulation refused: total",
+    "Client price manipulation refused: unit",
+    "Private HTTP path denied: /smart/server.mjs",
+    "Private HTTP path denied: /.env",
+    "Private HTTP path denied: /.git/config",
+    "Private HTTP path denied: /private/products/qr-studio.zip",
+    "Private HTTP path denied: /bundles/qr-studio.zip",
+    "Private HTTP path denied: /private/catalogue/qr-studio.enc",
+    "Unauthenticated product download refused"
+  ],
+  "newPayments": 0
+}

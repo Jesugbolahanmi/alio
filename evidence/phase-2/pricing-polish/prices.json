@@ -1,0 +1,128 @@
+{
+  "status": "pass",
+  "products": 20,
+  "onlyCatalogueFieldChanged": "price",
+  "allDescriptionsArtworkMetadataDigestsPreserved": true,
+  "prices": [
+    {
+      "sku": "qr-studio",
+      "title": "QR Studio API",
+      "previous": "1",
+      "new": "5"
+    },
+    {
+      "sku": "signal",
+      "title": "Signal sounds",
+      "previous": "1",
+      "new": "2"
+    },
+    {
+      "sku": "outline",
+      "title": "Outline icons",
+      "previous": "1",
+      "new": "2"
+    },
+    {
+      "sku": "wave",
+      "title": "Wave backgrounds",
+      "previous": "1",
+      "new": "2"
+    },
+    {
+      "sku": "invoice",
+      "title": "Invoice desk",
+      "previous": "1",
+      "new": "3"
+    },
+    {
+      "sku": "focus",
+      "title": "Focus clock",
+      "previous": "1",
+      "new": "1"
+    },
+    {
+      "sku": "deck",
+      "title": "Recall cards",
+      "previous": "1",
+      "new": "1"
+    },
+    {
+      "sku": "json",
+      "title": "JSON workbench",
+      "previous": "1",
+      "new": "3"
+    },
+    {
+      "sku": "folio",
+      "title": "Studio portfolio",
+      "previous": "1",
+      "new": "3"
+    },
+    {
+      "sku": "launch",
+      "title": "Launch page",
+      "previous": "1",
+      "new": "3"
+    },
+    {
+      "sku": "pride-and-prejudice",
+      "title": "Pride and Prejudice",
+      "previous": "1",
+      "new": "1"
+    },
+    {
+      "sku": "frankenstein",
+      "title": "Frankenstein",
+      "previous": "1",
+      "new": "1"
+    },
+    {
+      "sku": "the-picture-of-dorian-gray",
+      "title": "The Picture of Dorian Gray",
+      "previous": "1",
+      "new": "1"
+    },
+    {
+      "sku": "the-adventures-of-sherlock-holmes",
+      "title": "The Adventures of Sherlock Holmes",
+      "previous": "1",
+      "new": "1"
+    },
+    {
+      "sku": "dracula",
+      "title": "Dracula",
+      "previous": "1",
+      "new": "1"
+    },
+    {
+      "sku": "treasure-island",
+      "title": "Treasure Island",
+      "previous": "1",
+      "new": "1"
+    },
+    {
+      "sku": "jane-eyre",
+      "title": "Jane Eyre",
+      "previous": "1",
+      "new": "1"
+    },
+    {
+      "sku": "emma",
+      "title": "Emma",
+      "previous": "1",
+      "new": "1"
+    },
+    {
+      "sku": "a-christmas-carol",
+      "title": "A Christmas Carol",
+      "previous": "1",
+      "new": "1"
+    },
+    {
+      "sku": "moby-dick",
+      "title": "Moby Dick",
+      "previous": "1",
+      "new": "1"
+    }
+  ]
+}

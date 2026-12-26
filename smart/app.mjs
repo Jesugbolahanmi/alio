@@ -2,13 +2,15 @@ import * as Freighter from './freighter.mjs';
 import { pin, inspect } from "./xreview.mjs";
 import { review, reviewSetup, commitment, requireThat } from "./review.mjs";
 import { fmt, raw } from "./planner.mjs";
+import {exactAmount,formatUSDC,formatAsset,formatBalance} from './amounts.mjs';
+import {productPrice} from './pricing.mjs';
 import { routeFor, pathFor } from './routing.mjs';
 import { renderPlatform } from './platform.mjs';
 import {deliveryStatus} from './delivery.mjs';
 import {renderServices,externalCall} from './services-ui.mjs';
 const $ = (s) => document.querySelector(s),
   { Networks, StrKey, TransactionBuilder } = StellarSdk;
-const value = (s) => (s.includes(".") ? s.replace(/\.?0+$/, "") || "0" : s);
+const value = exactAmount;
 const hex = (buf) =>
   Array.from(new Uint8Array(buf), (v) => v.toString(16).padStart(2, "0")).join(
     "",
@@ -238,7 +240,7 @@ function paymentDisplay() {
     return displayGift(body);
   if (order && tab === "books") {
     body.innerHTML =
-      "<p>Payment confirmed. The seller received 1 test USDC.</p><p>You paid " +
+      '<p>Payment confirmed. The seller received '+formatUSDC(order.amount||'1')+'.</p><p>You paid ' +
       Object.entries(order.spent)
         .map(([c, v]) => value(v) + " " + c)
         .join(" + ") +
@@ -261,13 +263,14 @@ function paymentDisplay() {
   }
   if (state.status === "new") {
     body.innerHTML = "<p>Create a disposable wallet to try Alio with sponsored Testnet funds, or connect an existing funded Freighter wallet. No real funds are used here.</p><p>The disposable wallet starts with 0.60 test USDC and 0.40 INK store credit. Setup approves two test token trustlines; purchases need separate approval.</p>";
+    const inexpensive=textBlock(body,'Try Focus clock for 1 test USDC','a');inexpensive.href='/store/products/focus';
     button("Connect Freighter wallet", connectFreighter);
     button("Create disposable test wallet", setup, true);
     if(savedDemo)button('Use saved test wallet',useSavedDemo,true);
     return;
   }
   body.innerHTML =
-    '<p>Seller price · <b>1 test USDC</b></p><label for="budget">Maximum store credit to use (INK)</label><input id="budget" type="number" min="0" max="1" step="0.0000001"><p>Alio uses available USDC first, then eligible selected assets with live conversion routes. Refresh balances to choose assets. Your INK limit applies separately.</p>';
+    '<p>Total · <b>'+formatUSDC(productPrice(p))+'</b></p><label for="budget">Maximum store credit to use (INK)</label><input id="budget" type="number" min="0" max="1" step="0.0000001"><p>Alio uses available USDC first, then eligible selected assets with live conversion routes. Refresh balances to choose assets. Your INK limit applies separately. The starter balance covers a 1 test USDC product; higher prices need more eligible funds.</p>';
   $("#budget").value = limit;
   if (view === "wallet") showWalletIdentity(body);
   button("Review payment", compare);
@@ -299,7 +302,7 @@ async function compare() {
             o.card?.productId === p.productId &&
             o.card.country === p.country &&
             o.card.title === p.title
-          : !o.card) &&
+          : !o.card && o.payment?.purchase?.sku===p.sku && raw(o.payment.amount)===raw(productPrice(p))) &&
         o.input.limit === limit &&
         JSON.stringify(state.pub) === JSON.stringify(o.pub),
     );
@@ -318,26 +321,22 @@ async function compare() {
     .map(
       (l) =>
         '<div class="line"><b>' +
-        value(l.max) +
-        " " +
-        l.code +
-        "</b><span>→ " +
-        value(l.out) +
-        " USDC</span></div>",
+        formatAsset(l.max,l.code) +
+        '</b><span>Contributes '+formatUSDC(l.out,{approximate:true})+'</span></div>',
     )
     .join("");
   const balances = Object.entries(o.input.balances)
-    .map(([c, s]) => value(s) + " " + c)
+    .map(([c, s]) => formatBalance(s,c))
     .join(" · ");
 
   $("#quote").innerHTML =
     "<p>Available · " +
     balances +
-    "</p><small>Maximum you pay</small>" +
+    '</p><h3>Total · '+formatUSDC(o.payment?.amount||String(p.unit))+'</h3><small>Pay using · exact maximum amounts</small>' +
     rows +
-    '<div class="line"><span>Your network fee</span><b>0 XLM</b></div><div class="total"><p>Alio receives</p><h3>' +
-    (p.unit || 1) +
-    " test USDC</h3><div>Alio covers the fee</div></div><details><summary>Payment details</summary><p>Seller · " +
+    '<div class="line"><span>Network fee</span><b>Sponsored · 0 XLM for you</b></div><div class="total"><p>Merchant receives</p><h3>' +
+    formatUSDC(o.payment?.amount||String(p.unit)) +
+    '</h3><div>Alio covers the fee</div></div><details><summary>Exact payment and balance details</summary><pre>'+JSON.stringify({amount:o.payment?.amount||String(p.unit),balances:o.input.balances,legs:o.route.legs},null,2)+'</pre><p>Seller · ' +
     o.pub.v +
     "</p><p>Store credit issuer · " +
     o.pub.i +
@@ -397,7 +396,7 @@ function displayAPI(el) {
   el.replaceChildren();
   const purchased = state.services?.find((x) => x.kind === kind);
   if (purchased) {
-    textBlock(el, "Confirmed · " + cost + " test USDC");
+    textBlock(el, "Confirmed · " + formatUSDC(cost));
     receiptLink(el, purchased.hash);
     const data = purchased.data;
     if (own) {
@@ -430,7 +429,7 @@ function displayAPI(el) {
     button("Check API status", sync);
     return;
   }
-  textBlock(el, cost + " test USDC · Sponsored network fee");
+  textBlock(el, formatUSDC(cost) + " · Sponsored network fee");
   button("Review API payment", async () => {
     msg("Requesting the price and preparing your authorization…");
     const q = await call("xquote", { sku: kind });
@@ -452,7 +451,7 @@ function displayAPI(el) {
         " once. Only the transfer is recorded on Stellar. The service returns the response separately.",
     );
     textBlock(el, "Recipient · " + q.terms.accepts[0].payTo, "small");
-    button("Pay " + cost + " test USDC", async () => {
+    button("Pay " + formatUSDC(cost), async () => {
       const { digest } = check();
       const sig = await crypto.subtle.sign("Ed25519", wallet.key, digest);
       msg("Checking the API response and Stellar receipt…");
@@ -646,7 +645,7 @@ function renderShelf(selectFirst=false){
  $('#prev').hidden=pageNo===0;$('#next').hidden=pageNo+1>=pages;
  if(!list.length){nav.innerHTML='<div class="empty"><h2>No matching products</h2><p>Try another term or clear your filters.</p><button id="clear-search" class="dark">Clear filters</button></div>';$('#clear-search').onclick=()=>{$('#search').value='';$('#category').value='All';renderShelf();renderChips()}}
  for(const p of list.slice(pageNo*6,pageNo*6+6)){
-  const el=document.createElement('button');el.className="pick";el.dataset.sku=p.sku;el.setAttribute("aria-pressed",String(p.sku===product().sku));el.append(artwork(p));const name=textBlock(el,p.title,'div');name.className='card-title';textBlock(name,'1 USDC','b').className='price';textBlock(el,(paid(p)?'Purchased · ':'')+p.category+' / '+p.format,'div').className='card-meta';
+  const el=document.createElement('button');el.className="pick";el.dataset.sku=p.sku;el.setAttribute("aria-pressed",String(p.sku===product().sku));el.append(artwork(p));const name=textBlock(el,p.title,'div');name.className='card-title';textBlock(name,formatUSDC(productPrice(p),{testnet:false}),'b').className='price';textBlock(el,(paid(p)?'Purchased · ':'')+p.category+' / '+p.format,'div').className='card-meta';
   el.onclick=()=>{location.hash='product/'+p.sku};nav.append(el)
  }
 }
@@ -722,7 +721,7 @@ function artwork(p){
 }
 function card(p){
  const a=document.createElement('a');a.className='product-card';a.href='#product/'+p.sku;a.append(artwork(p));
- const title=textBlock(a,p.title,'div');title.className='card-title';textBlock(title,'1 USDC','b').className='price';
+ const title=textBlock(a,p.title,'div');title.className='card-title';textBlock(title,formatUSDC(productPrice(p),{testnet:false}),'b').className='price';
  textBlock(a,p.category+' / '+p.format,'div').className='card-meta';return a;
 }
 function display(){
@@ -768,16 +767,16 @@ function renderView(){
   if(view==='wallet'&&state.status==='new'){
    ctx.className='dark-panel';ctx.innerHTML='<span class="eyebrow">Disposable demo · Stellar Testnet</span><h2>Your starter balance</h2><div><span class="large">1.00</span> test USDC value</div><p>Requested from the demo sponsor. Availability is checked during setup.</p><div class="line"><b>0.60 test USDC</b></div><div class="line"><b>0.40 INK store credit</b></div><div class="line"><b>0.00 XLM needed</b></div><p>Keep this browser profile. Clearing site data can remove access to this disposable wallet.</p>';
   }else if(view==='api'){
-   ctx.className='';for(const [kind,title,sku,price] of [['club','Book club kit','frankenstein','0.01'],['remote','402.md test response','wave','0.05']]){const b=document.createElement('button');b.className='service-card'+(service()===kind?' selected':'');b.append(artwork(products.find(p=>p.sku===sku)));const content=document.createElement('div');textBlock(content,title,'h3');textBlock(content,kind==='club'?'Alio / Ten reading activities':'wallet.402.md / Test confirmation');textBlock(content,price+' test USDC','b');b.append(content);b.disabled=legacyX402!==true;b.onclick=()=>{$('#service').value=kind;display()};ctx.append(b)}textBlock(ctx,'What is x402?','h3');textBlock(ctx,'An API can ask for payment before sending data. Alio shows its price before you approve. These are Testnet demonstration endpoints, not commercial subscriptions.');
+   ctx.className='';for(const [kind,title,sku,price] of [['club','Book club kit','frankenstein','0.01'],['remote','402.md test response','wave','0.05']]){const b=document.createElement('button');b.className='service-card'+(service()===kind?' selected':'');b.append(artwork(products.find(p=>p.sku===sku)));const content=document.createElement('div');textBlock(content,title,'h3');textBlock(content,kind==='club'?'Alio / Ten reading activities':'wallet.402.md / Test confirmation');textBlock(content,formatUSDC(price,{cents:true})+' ('+formatUSDC(price)+')','b');b.append(content);b.disabled=legacyX402!==true;b.onclick=()=>{$('#service').value=kind;display()};ctx.append(b)}textBlock(ctx,'What is x402?','h3');textBlock(ctx,'An API can ask for payment before sending data. Alio shows its price before you approve. These are Testnet demonstration endpoints, not commercial subscriptions.');
   }else if(view==='gifts'){
    ctx.className='panel';textBlock(ctx,giftList.length?'Available gift cards':'Gift cards unavailable','h2');textBlock(ctx,giftInfo||'The supplier catalog is unavailable. You can still browse digital downloads and APIs. No payment has been taken.');
    if(giftList.length){const select=document.createElement('select');select.setAttribute('aria-label','Available gift cards');for(const c of giftList)select.add(new Option(c.title+' · '+c.country+' · $'+c.unit,c.sku));select.value=$('#card').value;select.onchange=()=>{$('#card').value=select.value;display()};ctx.append(select)}
    const a=textBlock(ctx,'Browse the store','a');a.href='#store';a.className='btn dark';
   }else{
    ctx.className=view==='checkout'?'dark-panel':'panel';mini(p,ctx);
-   if(view==='checkout'){textBlock(ctx,'SELLER RECEIVES','small').className='eyebrow';textBlock(ctx,(selectedGift()&&tab==='gifts'?selectedGift().unit:1)+' test USDC','h2');textBlock(ctx,'Alio Studio','h3');textBlock(ctx,'One purchase / No renewal');}
+   if(view==='checkout'){textBlock(ctx,'SELLER RECEIVES','small').className='eyebrow';textBlock(ctx,formatUSDC(String(selectedGift()&&tab==='gifts'?selectedGift().unit:productPrice(p))),'h2');textBlock(ctx,'Alio Studio','h3');textBlock(ctx,'One purchase / No renewal');}
    else if(view==='studio'){textBlock(ctx,'100 QR codes per pass','h2');textBlock(ctx,'Generate a scannable SVG from text or a URL. Each successful request uses one credit. Replacing a key preserves your remaining credits.');const b=textBlock(ctx,'Download Python and JavaScript clients','button');b.onclick=()=>download(p).catch(e=>msg(e.message));}
-   else{const order=state.orders.find(o=>o.sku===p.sku);if(order){textBlock(ctx,'Payment confirmed','h2');textBlock(ctx,'Paid with '+Object.entries(order.spent).map(([a,n])=>value(n)+' '+a).join(' + '));textBlock(ctx,'Order '+order.hash.slice(0,12),'p');receiptLink(ctx,order.hash)}else{textBlock(ctx,'1 test USDC','h2');textBlock(ctx,'A verified payment unlocks your '+p.format.toLowerCase()+'. Your purchase stays available in this browser.')}}
+   else{const order=state.orders.find(o=>o.sku===p.sku);if(order){textBlock(ctx,'Payment confirmed','h2');textBlock(ctx,'Paid with '+Object.entries(order.spent).map(([a,n])=>value(n)+' '+a).join(' + '));textBlock(ctx,'Order '+order.hash.slice(0,12),'p');receiptLink(ctx,order.hash)}else{textBlock(ctx,formatUSDC(productPrice(p)),'h2');textBlock(ctx,'A verified payment unlocks your '+p.format.toLowerCase()+'. Your purchase stays available in this browser.')}}
    const back=textBlock(ctx,'View purchases','a');back.href='#purchases';
   }
  }
@@ -786,7 +785,7 @@ function renderDetail(p){
  const root=$('#detail-view');root.replaceChildren();const crumb=textBlock(root,'Store / '+p.category+' / '+p.title,'div');crumb.className='breadcrumbs';
  const grid=document.createElement('div');grid.className='detail-grid';grid.append(artwork(p));const info=document.createElement('div');info.className='detail-info';textBlock(info,p.category,'span').className='badge';textBlock(info,p.title,'h1');textBlock(info,'Sold by '+p.author,'div').className='seller';textBlock(info,p.theme);
  const list=document.createElement('ul');list.className='features';for(const text of p.sku==='qr-studio'?['100 QR codes per pass','Python and JavaScript examples','Usage counter and key replacement']:[p.format,'Verified download after payment','Re-download from your purchases'])textBlock(list,text,'li');info.append(list);
- const buy=document.createElement('div');buy.className='purchase-line';textBlock(buy,'1 test USDC','b');const a=textBlock(buy,state.orders.some(o=>o.sku===p.sku)?'Access your purchase':'Continue to checkout','a');a.className='btn';a.href=state.orders.some(o=>o.sku===p.sku)?'#order/'+p.sku:'#wallet';info.append(buy);grid.append(info);root.append(grid);
+ const buy=document.createElement('div');buy.className='purchase-line';textBlock(buy,state.orders.some(o=>o.sku===p.sku)?'Purchased for '+formatUSDC(state.orders.find(o=>o.sku===p.sku).amount||'1'):formatUSDC(productPrice(p)),'b');const a=textBlock(buy,state.orders.some(o=>o.sku===p.sku)?'Access your purchase':'Continue to checkout','a');a.className='btn';a.href=state.orders.some(o=>o.sku===p.sku)?'#order/'+p.sku:'#wallet/'+p.sku;info.append(buy);grid.append(info);root.append(grid);
  const note=document.createElement('div');note.className='panel delivery-note';textBlock(note,'How delivery works','h3');textBlock(note,'After payment, open Purchases in this browser to '+(p.sku==='qr-studio'?'generate your first code or download the sample clients.':'download the original bundle. Extract the ZIP to use the files.'));root.append(note);
  textBlock(root,'More to explore','h2');const related=document.createElement('div');related.className='featured-grid';for(const next of products.filter(x=>x.sku!==p.sku).slice(0,4))related.append(card(next));root.append(related);
 }
@@ -804,7 +803,7 @@ function renderPurchases(){
   const status=deliveryStatus(order),kind=order.card?'gifts':'store';if(!matches(kind,status))continue;
   const p=products.find(p=>p.sku===order.sku),row=document.createElement('article');row.className='order-row';
   if(p)row.append(artwork(p));else textBlock(row,'Gift card','div');
-  const desc=document.createElement('div');textBlock(desc,p?.title||order.card?.title||order.sku,'h3');textBlock(desc,p?.format||'Sandbox voucher');textBlock(desc,order.hash.slice(0,12),'code');row.append(desc);badge(row,status);
+  const desc=document.createElement('div');textBlock(desc,p?.title||order.card?.title||order.sku,'h3');textBlock(desc,p?.format||'Sandbox voucher');textBlock(desc,'Paid '+formatUSDC(order.amount||String(order.card?.unit??1)),'b');textBlock(desc,order.hash.slice(0,12),'code');row.append(desc);badge(row,status);
   const access=textBlock(row,status.ready?(p?.sku==='qr-studio'?'Open API':'Files'):'Check delivery','a');access.className='btn light';access.href=p?'#order/'+p.sku:'#gifts';
   const receipt=textBlock(row,'Receipt','a');receipt.href='/receipt/'+(order.paymentId||order.hash);list.append(row);
  }
@@ -822,11 +821,11 @@ function renderPurchases(){
  const empty=document.createElement('div');empty.className='empty';
  const refreshEmpty=()=>{empty.remove();empty.replaceChildren();if(!list.children.length){textBlock(empty,purchasesFilter==='review'?'Nothing needs review':purchasesFilter==='ready'?'No completed deliveries yet':'No orders in this view','h2');textBlock(empty,'Your purchases and delivery updates will appear here.');root.append(empty)}};
  refreshEmpty();
- if(wallet)externalCall(wallet,'orders').then(orders=>{if(!list.isConnected)return;for(const order of orders){const status=deliveryStatus(order);if(!matches('api',status))continue;const row=document.createElement('article');row.className='order-row';textBlock(row,order.name,'h3');textBlock(row,order.provider,'p');textBlock(row,order.amount+' test USDC','b');badge(row,status);const open=textBlock(row,status.ready?'Open purchase':'Check order','a');open.href='/services/orders/'+order.id;list.append(row);}refreshEmpty();}).catch(()=>{});
+ if(wallet)externalCall(wallet,'orders').then(orders=>{if(!list.isConnected)return;for(const order of orders){const status=deliveryStatus(order);if(!matches('api',status))continue;const row=document.createElement('article');row.className='order-row';textBlock(row,order.name,'h3');textBlock(row,order.provider,'p');textBlock(row,formatUSDC(order.amount),'b');badge(row,status);const open=textBlock(row,status.ready?'Open purchase':'Check order','a');open.href='/services/orders/'+order.id;list.append(row);}refreshEmpty();}).catch(()=>{});
  if(wallet)call('activity').then(({payments})=>{
   if(!list.isConnected)return;
   for(const p of payments){const status=deliveryStatus(p);if(!matches('merchant',status))continue;
-   const row=document.createElement('article');row.className='order-row merchant-payment';textBlock(row,p.merchantName,'h3');textBlock(row,p.amount+' '+p.settlement.code,'b');badge(row,status);const details=textBlock(row,'Payment details','a');details.href='/activity/'+p.id;list.append(row);
+   const row=document.createElement('article');row.className='order-row merchant-payment';textBlock(row,p.merchantName,'h3');textBlock(row,p.settlement.code==='USDC'?formatUSDC(p.amount):formatAsset(p.amount,p.settlement.code),'b');badge(row,status);const details=textBlock(row,'Payment details','a');details.href='/activity/'+p.id;list.append(row);
   }refreshEmpty();
  }).catch(e=>{if(list.isConnected)textBlock(root,e.message)});
 }
@@ -898,7 +897,7 @@ async function useSavedDemo(){
 async function showBalances(){
  const data=await call('balances');const ctx=$('#flow-context');let existing=$('#actual-balances');if(existing)existing.remove();const box=document.createElement('div');box.id='actual-balances';textBlock(box,'Available balances','h3');
  if(data.discovered){
-  textBlock(box,'Choose which eligible assets Alio may use. A live quote checks conversion liquidity before you approve.');
+  textBlock(box,'Choose assets and optional spending caps in their own units. Your quote shows how much each contributes toward the USDC total.');
   for(const item of data.discovered){
    const a=item.asset,id=a.type==='native'?'native':a.type+':'+a.code+':'+a.issuer;
    const row=document.createElement('div');row.className='asset-option';
@@ -906,8 +905,14 @@ async function showBalances(){
    const check=document.createElement('input');check.type='checkbox';check.disabled=!item.eligible;check.checked=item.eligible&&!paymentPreferences.excluded.includes(id);
    check.onchange=()=>{paymentPreferences.excluded=paymentPreferences.excluded.filter(x=>x!==id);if(!check.checked)paymentPreferences.excluded.push(id)};
    label.append(check,document.createTextNode(a.code||a.type));row.append(label);
-   textBlock(row,item.spendable?value(item.spendable)+' available':'Unavailable','b');
+   textBlock(row,item.spendable?formatBalance(item.spendable,a.code||a.type)+' available':'Unavailable','b');
+   if(item.spendable){const exact=textBlock(row,undefined,'details');textBlock(exact,'Exact balance','summary');textBlock(exact,formatAsset(item.spendable,a.code||a.type));}
    textBlock(row,item.reason||'Route availability checked at checkout','small');
+   if(item.eligible&&a.code!=='INK'){
+    const capLabel=textBlock(row,'Maximum '+a.code+' to spend (optional)','label');capLabel.className='spending-cap';
+    const cap=document.createElement('input');cap.type='text';cap.inputMode='decimal';cap.placeholder='Use available balance';cap.value=paymentPreferences.limits?.[id]||'';cap.setAttribute('aria-label','Maximum '+a.code+' to spend');
+    cap.onchange=()=>{paymentPreferences.limits??={};if(cap.value.trim())paymentPreferences.limits[id]=cap.value.trim();else delete paymentPreferences.limits[id]};capLabel.append(cap);
+   }
    if(a.issuer)textBlock(row,'Issuer: '+a.issuer,'code');box.append(row);
   }
  }else for(const [asset,amount] of Object.entries(data.balances)){const row=document.createElement('div');row.className='line';textBlock(row,asset,'span');textBlock(row,value(amount),'b');box.append(row)}

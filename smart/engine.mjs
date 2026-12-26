@@ -20,6 +20,7 @@ import { commitment, review, requireThat } from "./review.mjs";
 import { createQuote, buildPayment, preflightPayment, verifySettlement } from '../payment/engine.mjs';
 import { policy, USDC, key } from '../payment/assets.mjs';
 import {productData} from './products.mjs';
+import {productPrice,validatePurchaseSnapshot} from './pricing.mjs';
 const now = () => Math.floor(Date.now() / 1000);
 export function inventory(o) {
   if (o.card) {
@@ -68,9 +69,12 @@ export async function quote(pub, b, sku, limit, card, preferences = {}, mode = '
   else inventory(p);
   if(!card){
     const ink={type:'credit_alphanum4',code:'INK',issuer:pub.i};
-    const payment=await createQuote({buyer:b,merchant:pub.v,settlement:USDC,total:'1',sponsor:pub.s,approved:policy(pub.i),
-      preferences:{...preferences,limits:{...preferences.limits,[key(ink)]:limit}},slippageBps:mode==='demo'?0:50});
-    return {id:payment.id,pub,b,sku,digest:p.digest,seq:payment.sequence,expires:payment.expires,ledger:payment.ledger,
+    const price=productPrice(p),purchase={sku:p.sku,digest:p.digest,price};
+    const payment=await createQuote({buyer:b,merchant:pub.v,settlement:USDC,total:price,purchase,sponsor:pub.s,approved:policy(pub.i),
+      // Only controlled INK retains exact pricing in demo mode. Live-market
+      // assets need the normal bounded tolerance even in a disposable wallet.
+      preferences:{...preferences,limits:{...preferences.limits,[key(ink)]:limit}},slippageBps:50,exactSources:mode==='demo'?[key(ink)]:[]});
+    return {id:payment.id,pub,b,sku,price,digest:p.digest,seq:payment.sequence,expires:payment.expires,ledger:payment.ledger,
       input:{limit,balances:Object.fromEntries(payment.assets.filter(a=>a.asset.code).map(a=>[a.asset.code,a.spendable||'0'])),preferences},
       route:{legs:payment.legs,feeMax:fmt(BigInt(payment.fee)*BigInt(payment.legs.length))},payment,hash:payment.hash,xdr:payment.xdr};
   }
@@ -129,7 +133,7 @@ export function decode(xdr) {
   return TransactionBuilder.fromXDR(xdr, Networks.TESTNET);
 }
 export function verify(o, r, success = true, checkInventory = true) {
-  if(o.payment){verifySettlement({...o.payment,outer:o.outer},r,{successful:success});return checkInventory?inventory(o):null}
+  if(o.payment){validatePurchaseSnapshot(o);verifySettlement({...o.payment,outer:o.outer},r,{successful:success});return checkInventory?inventory(o):null}
   const outer = decode(r.envelope_xdr),
     tx = outer.innerTransaction;
   requireThat(

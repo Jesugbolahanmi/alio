@@ -71,7 +71,7 @@ export async function quoteFunding({buyer,sponsor,approved,price,orderId,fingerp
     preferences:{...preferences,excluded:[...new Set([...(preferences.excluded||[]),key(USDC)])]}},funding,data);
 }
 
-async function quote({buyer,merchant,settlement,total,sponsor,approved,preferences={},slippageBps=50,ttl=90},funding,snapshotData) {
+async function quote({buyer,merchant,settlement,total,sponsor,approved,preferences={},slippageBps=50,exactSources=[],ttl=90,purchase},funding,snapshotData) {
   [buyer,merchant,sponsor].forEach(a=>check(StrKey.isValidEd25519PublicKey(a),'Invalid checkout account'));
   check((funding?buyer===merchant:buyer!==merchant)&&buyer!==sponsor,'Buyer must differ from merchant and sponsor');
   sdkAsset(settlement);amount(total);
@@ -81,8 +81,8 @@ async function quote({buyer,merchant,settlement,total,sponsor,approved,preferenc
   check(/^\d+$/.test(fee)&&BigInt(fee)>=100n&&BigInt(fee)<=1000n,'Network minimum fee exceeds sponsorship policy');
   const capacity=receivingCapacity(data.seller,settlement);
   check(capacity===null||capacity>=amount(total),'Merchant cannot receive the settlement amount');
-  const allocation=await routeAllocation({settlement,total,rows:data.rows,approved,preferences,slippageBps,router:discovery(json)});
-  const q={...(funding?{funding}:{}),version:2,id:randomUUID(),network:'testnet',buyer,merchant,settlement,amount:fmt(amount(total)),sponsor,
+  const allocation=await routeAllocation({settlement,total,rows:data.rows,approved,preferences,slippageBps,exactSources,router:discovery(json)});
+  const q={...(funding?{funding}:{}),...(purchase?{purchase}:{}),version:2,id:randomUUID(),network:'testnet',buyer,merchant,settlement,amount:fmt(amount(total)),sponsor,
     sequence:data.account.sequence,createdAt:new Date().toISOString(),expires:Math.floor(Date.now()/1000)+ttl,
     ledger:data.ledger.sequence,genesis:data.ledger.hash,fee,preferences,slippageBps,
     legs:allocation.legs,assets:data.rows,diagnostics:allocation.diagnostics,strategy:allocation.strategy,

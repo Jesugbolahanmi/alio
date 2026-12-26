@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "classification": "Synthetic API and wallet-cancellation browser fixtures; not real wallet acceptance or live payment",
+  "checks": [
+    "Historical QR purchase displays original 1 USDC despite current 5 USDC price",
+    "Readable source cap controls at mobile/tablet/desktop",
+    "Zero-USDC two-source review shows contributions, exact maximums, total and sponsored fee",
+    "Cancel quote makes no signing/submission request",
+    "Refresh restores the wallet screen",
+    "Rejected synthetic wallet prompt makes no submission request"
+  ],
+  "errors": [],
+  "newPayments": 0
+}

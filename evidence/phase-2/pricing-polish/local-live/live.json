@@ -1,0 +1,12 @@
+{
+  "origin": "http://127.0.0.1:4319",
+  "at": "2026-12-26T21:37:32.768Z",
+  "network": "stellar:testnet",
+  "signer": "Dedicated ephemeral automated signer; no private key stored; not a Freighter acceptance",
+  "checks": [],
+  "payments": [],
+  "liquidity": "INK is Alio-issued controlled demo credit at the existing controlled 1:1 offer. XLM route operators/funding unknown (Class U). No external liquidity modified.",
+  "status": "fail",
+  "error": "fetch failed\n\n409 !== 200\n",
+  "completedAt": "2026-12-26T21:37:45.583Z"
+}

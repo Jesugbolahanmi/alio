@@ -1,0 +1,70 @@
+{
+  "stage": "2.15",
+  "branch": "codex/pricing-polish",
+  "baseBranch": "codex/fortune-wallet-test",
+  "baseCommit": "c39482d",
+  "workingTreeSaved": true,
+  "committed": false,
+  "pushed": false,
+  "productionModified": false,
+  "pricing": {
+    "products": 20,
+    "tiers": [
+      "1",
+      "2",
+      "3",
+      "5"
+    ],
+    "historicalReceiptsPreserved": true,
+    "externalAmountsChanged": false
+  },
+  "regression": {
+    "productionBaselinePassed": 83,
+    "walletBranchBaselinePassed": 92,
+    "finalPassed": 99,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "before-production": {
+      "status": "pass",
+      "checks": 92,
+      "javascriptErrors": 0
+    },
+    "after-local": {
+      "status": "pass",
+      "checks": 92,
+      "javascriptErrors": 0
+    },
+    "after-local-final": {
+      "status": "pass",
+      "checks": 92,
+      "javascriptErrors": 0
+    }
+  },
+  "syntheticWalletUi": {
+    "status": "pass",
+    "checks": 6,
+    "realWalletAcceptance": false,
+    "newPayments": 0
+  },
+  "newLiveTestnetVerification": {
+    "status": "Implemented and verified locally",
+    "executed": true,
+    "newTransactionHashes": [
+      "66c7e9efa93c6e16962f9c50552f8242a36ba29ae37d21b5ba280ba3d8229f6a"
+    ],
+    "failedAtomicAttempt": "2dd7503d25d70540aeb712c1b23a9c9f7f4b7110faa786a1ddc156abce8733de"
+  },
+  "deployment": {
+    "previewUrl": null,
+    "productionUrl": "https://alio-sage.vercel.app",
+    "promoted": false
+  },
+  "limitations": [
+    "New prices are local only until protected preview/live payment acceptance",
+    "Personal browser attachment requires desktop app network policy/update",
+    "EURC Testnet liquidity is economically unrealistic; operator independence unknown",
+    "Controlled INK demonstration must be explicitly labelled"
+  ]
+}

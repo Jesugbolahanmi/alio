@@ -1,5 +1,6 @@
 import { plan, price, raw, issuer } from "./planner.mjs";
 import { paymentCommitment, reviewPayment } from '../payment/review.mjs';
+import {validatePurchaseSnapshot} from './pricing.mjs';
 export function requireThat(test, reason = "Unexpected payment details") {
   if (!test) throw Error(reason);
 }
@@ -30,6 +31,7 @@ export function commitment(o) {
 }
 export function review(o, tx, memo) {
   if(o.payment){
+    validatePurchaseSnapshot(o);
     requireThat(o.b===o.payment.buyer&&o.pub.v===o.payment.merchant&&o.pub.s===o.payment.sponsor&&o.hash===o.payment.hash&&o.expires===o.payment.expires&&JSON.stringify(o.route.legs)===JSON.stringify(o.payment.legs),'Payment quote binding changed');
     return reviewPayment(o.payment,tx,memo);
   }

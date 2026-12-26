@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-26T21:41:36.775Z",
+  "hash": "2dd7503d25d70540aeb712c1b23a9c9f7f4b7110faa786a1ddc156abce8733de",
+  "successful": false,
+  "ledger": 6459501,
+  "fee": "300",
+  "reason": "Network rejected the transaction. No purchase funds moved. Alio covers any network fee. Request a new quote.",
+  "terminal": true,
+  "purchaseFundsMoved": false
+}

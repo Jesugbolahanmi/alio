@@ -2,6 +2,7 @@ import {paymentCommitment,reviewPayment} from '../payment/review.mjs';
 import {externalRegistry,pinExternal} from './external-policy.mjs';
 import {inspect} from './xreview.mjs';
 import {deliveryStatus} from './delivery.mjs';
+import {formatUSDC,formatAsset} from './amounts.mjs';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const link=(text,href)=>{const a=el('a',text,'btn light');a.href=href;return a};
 function save(name,data,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=link('Download',url);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}
@@ -23,8 +24,8 @@ export async function renderServices(root,ctx){
   header.append(el('span','Private purchase · Stellar Testnet','badge'),el('h1','Your service purchase'),message);
   if(!ctx.wallet){header.append(el('p','Connect the wallet that approved this order.'),link('Connect wallet','/#wallet'));return;}
   const o=await externalCall(ctx.wallet,'orders',{id:orderId});if(generationId!==generation)return;
-  const status=deliveryStatus(o);header.append(el('h2',o.name),el('p',o.provider),el('span',status.label,'badge'),el('p',o.amount+' test USDC'));
-  if(o.conversion?.settled)header.append(el('p',o.conversion.amount+' test USDC converted into your wallet. This conversion is separate from the purchase.'),link('View conversion','https://stellar.expert/explorer/testnet/tx/'+o.conversion.hash));
+  const status=deliveryStatus(o);header.append(el('h2',o.name),el('p',o.provider),el('span',status.label,'badge'),el('p',formatUSDC(o.amount)));
+  if(o.conversion?.settled)header.append(el('p',formatUSDC(o.conversion.amount)+' converted into your wallet. This conversion is separate from the purchase.'),link('View conversion','https://stellar.expert/explorer/testnet/tx/'+o.conversion.hash));
   if(o.status==='FUNDING_SUBMITTED')header.append(el('p','Checking the conversion. Do not submit another transaction.'),link('View transaction','https://stellar.expert/explorer/testnet/tx/'+o.fundingHash));
   if(['FUNDED','FUNDING_FAILED','FUNDING_UNAVAILABLE','FUNDING_QUOTED','AWAITING_PAYMENT'].includes(o.status)){
     if(o.kind==='portrait')header.append(el('p','Select the same photo again to continue.'));
@@ -39,12 +40,12 @@ export async function renderServices(root,ctx){
  if(!id){
   header.append(el('span','Digital services · Stellar Testnet','badge'),el('h1','Something useful.\nOne simple payment.'),el('p','Explore independent digital services alongside Alio’s own tools. Each purchase shows its provider, price and delivery status.','lead'));
   const grid=el('div',undefined,'steps-grid');header.append(grid);
-  for(const service of catalogue.services){const card=el('article',undefined,'panel');card.append(el('small',service.category),el('h2',service.name),el('p',service.provider),el('p',service.id==='fortune'?'A short fortune and six lucky numbers. For entertainment.':'Turn a pet photo into a downloadable illustration.'),el('b',service.price+' test USDC'),el('p',service.state==='AVAILABLE'?'Available on Stellar Testnet':'Not available for public checkout'),link('View service','/services/'+service.id));grid.append(card);}
+  for(const service of catalogue.services){const card=el('article',undefined,'panel');card.append(el('small',service.category),el('h2',service.name),el('p',service.provider),el('p',service.id==='fortune'?'A short fortune and six lucky numbers. For entertainment.':'Turn a pet photo into a downloadable illustration.'),el('b',formatUSDC(service.price,{cents:true}),'service-price'),el('small',formatUSDC(service.price)+' · Testnet only, no monetary value'),el('p',service.state==='AVAILABLE'?'Available on Stellar Testnet':'Not available for public checkout'),link('View service','/services/'+service.id));grid.append(card);}
   const firstParty=el('section',undefined,'product-section');firstParty.append(el('h2','Made by Alio'),el('p','QR Studio generates scannable SVG codes with your purchased API access.'),link('Explore QR Studio','/store/products/qr-studio'),link('Browse 20 downloads','/store'),link('Protocol test endpoints','/#api'));root.append(firstParty);return;
  }
  const service=catalogue.services.find(s=>s.id===id),policy=externalRegistry[id];
  if(!service||!policy){header.append(el('h1','Service not found'),link('Explore services','/services'));return;}
- header.append(el('span',service.category+' · Stellar Testnet','badge'),el('h1',service.name),el('p',id==='fortune'?'A little surprise for your day.':'Turn your favourite pet photo into a keepsake.','lead'),el('p','Provided independently by '+service.provider),el('h2',service.price+' test USDC'),el('p',service.directAssetOnly?'This service requires Testnet USDC.':'Short on test USDC? Convert eligible assets in your wallet, then approve the service payment separately. An authorized USDC trustline is required.'),message);
+ header.append(el('span',service.category+' · Stellar Testnet','badge'),el('h1',service.name),el('p',id==='fortune'?'A little surprise for your day.':'Turn your favourite pet photo into a keepsake.','lead'),el('p','Provided independently by '+service.provider),el('h2',formatUSDC(service.price,{cents:true})),el('p',formatUSDC(service.price)+' · Testnet only, no monetary value'),el('p',service.directAssetOnly?'This service requires Testnet USDC.':'Short on test USDC? Convert eligible assets in your wallet, then approve the service payment separately. An authorized USDC trustline is required. These are two transactions, not one atomic purchase.'),message);
  if(service.state!=='AVAILABLE'){header.append(el('p',id==='portrait'?'Generation was tested with a synthetic image. Public uploads remain disabled while provider privacy, recovery and hosted delivery checks are completed.':'This provider is still being verified. No payment can be started.'),link('Explore the Store','/store'));return;}
  if(!ctx.wallet){header.append(el('p','Connect a funded Stellar Testnet wallet to continue.'),link('Connect wallet','/#wallet'));return;}
  let input={topic:'luck'},file;
@@ -112,12 +113,12 @@ export async function renderServices(root,ctx){
    reviewPayment(plan,tx,new Uint8Array(memo));
    if(plan.buyer!==ctx.wallet.b||plan.funding.orderId!==purchaseId||plan.funding.price!==policy.price)throw Error('Funding details changed');
    const card=el('article',undefined,'panel');
-   card.append(el('small','Step 1 of 2 · Convert in your wallet'),el('h2','Add '+plan.amount+' test USDC'),
-    el('p','Available '+plan.funding.initial+' · Required '+policy.price+' test USDC'),
+   card.append(el('small','Step 1 of 2 · Convert in your wallet'),el('h2','Add '+formatUSDC(plan.amount)),
+    el('p','Available '+formatUSDC(plan.funding.initial)+' · Required '+formatUSDC(policy.price)),
     el('p','Alio covers the conversion network fee. Your USDC stays with you if you cancel the service payment.'));
    for(const leg of plan.legs){
     const row=el('section',undefined,'funding-source');
-    row.append(el('h3',leg.code+' → '+leg.out+' USDC'),el('p','Estimated '+leg.expected+' '+leg.code+' · Maximum '+leg.max+' '+leg.code));
+    row.append(el('h3',leg.code+' contributes '+formatUSDC(leg.out,{approximate:true})),el('p','Estimated '+formatAsset(leg.expected,leg.code)+' · Maximum '+formatAsset(leg.max,leg.code)));
     if(leg.asset.issuer)row.append(el('code',leg.asset.issuer));
     if(leg.path.length)row.append(el('p','Via '+leg.path.map(a=>a.code).join(' → ')));
     const limit=el('input');limit.inputMode='decimal';limit.placeholder='Optional spending cap';
@@ -157,10 +158,10 @@ export async function renderServices(root,ctx){
   showPayment(q);
  }
  function showPayment(q){
-  if(q.conversion?.settled)message.textContent='Converted '+q.conversion.amount+' USDC into your wallet.';
+  if(q.conversion?.settled)message.textContent='Converted '+formatUSDC(q.conversion.amount)+' into your wallet.';
   const a=pinExternal(q.terms,id,q.terms.resource.url);inspect(StellarSdk,q.encoded,ctx.wallet.b,a);if(Date.now()>=q.expires)throw Error('Quote expired before approval. No payment submitted.');
-  const review=el('article',undefined,'panel');review.append(el('h2',q.conversion?.settled?'Step 2 of 2 · Approve service payment':'Review your payment'),el('p',service.price+' test USDC to '+service.provider),el('code',a.payTo),el('p','Network fee sponsored by the provider’s facilitator. Quote expires at '+new Date(q.expires).toLocaleTimeString()+'. Payment and external delivery are separate.'),el('p','If the response is lost after authorization, check this order in Activity. Alio will not automatically pay again.'));header.replaceChildren(review,message);
-  action(review,'Approve '+service.price+' test USDC',async()=>{if(Date.now()>=q.expires)throw Error('Quote expired. No payment submitted.');const signature=await ctx.signAuth(q.encoded,a);message.textContent='Confirming payment and delivery…';await externalCall(ctx.wallet,'pay',{id:q.id,signature});location.href='/services/orders/'+q.id;});
+  const review=el('article',undefined,'panel');review.append(el('h2',q.conversion?.settled?'Step 2 of 2 · Approve service payment':'Review your payment'),el('p',formatUSDC(service.price)+' to '+service.provider),el('code',a.payTo),el('p','Network fee sponsored by the provider’s facilitator. Quote expires at '+new Date(q.expires).toLocaleTimeString()+'. Payment and external delivery are separate.'),el('p','If the response is lost after authorization, check this order in Activity. Alio will not automatically pay again.'));header.replaceChildren(review,message);
+  action(review,'Approve '+formatUSDC(service.price),async()=>{if(Date.now()>=q.expires)throw Error('Quote expired. No payment submitted.');const signature=await ctx.signAuth(q.encoded,a);message.textContent='Confirming payment and delivery…';await externalCall(ctx.wallet,'pay',{id:q.id,signature});location.href='/services/orders/'+q.id;});
   review.append(link('Cancel approval','/services/orders/'+q.id),link('Check this order','/services/orders/'+q.id));if(!q.conversion?.settled)message.textContent='';
  }
  action(header,id==='fortune'?'Get my fortune':'Review portrait order',async()=>{

@@ -1,0 +1,125 @@
+{
+  "origin": "http://127.0.0.1:4319",
+  "at": "2026-12-26T21:38:49.396Z",
+  "network": "stellar:testnet",
+  "signer": "Dedicated ephemeral automated signer; no private key stored; not a Freighter acceptance",
+  "checks": [
+    {
+      "name": "Zero USDC; neither capped non-USDC source can fund the product alone",
+      "status": "pass"
+    },
+    {
+      "name": "Client-supplied Store price fields refused",
+      "status": "pass"
+    }
+  ],
+  "payments": [],
+  "liquidity": "INK is Alio-issued controlled demo credit at the existing controlled 1:1 offer. XLM route operators/funding unknown (Class U). No external liquidity modified.",
+  "zeroSetupHash": "27ec9a4f06fb8dd5b5093228af9064ef5a960f150e0fa13db9b4863a05b6b9eb",
+  "startingBalances": [
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "INK",
+        "issuer": "GDVNSIEYPBJ7CNKGAZWOZDPCLD237B4C5QZXPD34JGVST7HBEQPQNS5T"
+      },
+      "balance": "0.4000000",
+      "spendable": "0.4000000",
+      "sellingLiabilities": "0.0000000",
+      "buyingLiabilities": "0.0000000",
+      "receivingCapacity": "19.6000000",
+      "reserve": null,
+      "authorized": true,
+      "trustline": "present",
+      "eligible": true,
+      "reason": null
+    },
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "balance": "0.0000000",
+      "spendable": "0.0000000",
+      "sellingLiabilities": "0.0000000",
+      "buyingLiabilities": "0.0000000",
+      "receivingCapacity": "20.0000000",
+      "reserve": null,
+      "authorized": true,
+      "trustline": "present",
+      "eligible": false,
+      "reason": "No spendable balance"
+    },
+    {
+      "asset": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "balance": "3.0000000",
+      "spendable": "3.0000000",
+      "sellingLiabilities": "0.0000000",
+      "buyingLiabilities": "0.0000000",
+      "receivingCapacity": null,
+      "reserve": "0.0000000",
+      "authorized": true,
+      "trustline": "not required",
+      "eligible": true,
+      "reason": null
+    }
+  ],
+  "zeroQuote": {
+    "amount": "1.0000000",
+    "legs": [
+      {
+        "asset": {
+          "type": "native",
+          "code": "XLM"
+        },
+        "id": "native",
+        "code": "XLM",
+        "expected": "0.3700000",
+        "out": "0.6163492",
+        "path": [],
+        "edges": [
+          "credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5|native"
+        ],
+        "liquidity": "Horizon executable path; order book and/or pool selected by protocol",
+        "provenance": "U",
+        "rate": {
+          "sourceUnits": "0.3700000",
+          "settlementUnits": "0.6163492"
+        },
+        "complexity": 1,
+        "max": "0.3700000"
+      },
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "INK",
+          "issuer": "GDVNSIEYPBJ7CNKGAZWOZDPCLD237B4C5QZXPD34JGVST7HBEQPQNS5T"
+        },
+        "id": "credit_alphanum4:INK:GDVNSIEYPBJ7CNKGAZWOZDPCLD237B4C5QZXPD34JGVST7HBEQPQNS5T",
+        "code": "INK",
+        "expected": "0.3836508",
+        "out": "0.3836508",
+        "path": [],
+        "edges": [
+          "credit_alphanum4:INK:GDVNSIEYPBJ7CNKGAZWOZDPCLD237B4C5QZXPD34JGVST7HBEQPQNS5T|credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        ],
+        "liquidity": "Horizon executable path; order book and/or pool selected by protocol",
+        "provenance": "U",
+        "rate": {
+          "sourceUnits": "0.3836508",
+          "settlementUnits": "0.3836508"
+        },
+        "complexity": 1,
+        "max": "0.3836508"
+      }
+    ],
+    "liquidityDisclosure": "Live Horizon path quotes; execution may use SDEX offers and liquidity pools. INK is an Alio demonstration asset. Liquidity counterparty and funding independence are unknown unless separately evidenced (Class U/C)."
+  },
+  "status": "fail",
+  "error": "Payment requires reconciliation; never repeat",
+  "completedAt": "2026-12-26T21:39:39.894Z"
+}
