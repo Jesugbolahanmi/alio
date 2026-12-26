@@ -2,7 +2,8 @@ import { randomUUID, randomBytes, createHash, timingSafeEqual, createHmac } from
 import { lookup as dnsLookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
 import { request as httpsRequest } from 'node:https';
-import { readState, writeState, locked } from '../smart/storage.mjs';
+import { readState, writeState, locked, transaction } from '../smart/storage.mjs';
+import {queueEvents,dispatchOutbox} from './outbox.mjs';
 import { createQuote, preflightPayment, sponsorPayment, verifySettlement, json } from './engine.mjs';
 import { TESTNET } from './network.mjs';
 import { USDC, policy } from './assets.mjs';
@@ -30,7 +31,7 @@ export function publicIntent(i){
   return {id,merchantId,merchantName,merchant,orderReference,description,amount,settlement,status,fulfilment,createdAt,updatedAt,
     quote:quote&&{id:quote.id,expires:quote.expires,hash:quote.hash},proof,failure,webhook:webhook&&{id:webhook.id,status:webhook.status,attempts:webhook.attempts}};
 }
-async function persist(i){i.updatedAt=new Date().toISOString();await writeState(name(i.id),i);return i}
+async function persist(i){return transaction(async()=>{i.updatedAt=new Date().toISOString();if(i.merchantId!=='alio-sandbox')await queueEvents(i);await writeState(name(i.id),i);return i})}
 export async function createIntent(m,{amount:total,orderReference,description,idempotencyKey}){
   return locked(async()=>{
     check(amount(total)>0n&&amount(total)<=amount('100'),'Invalid Testnet order amount');
@@ -86,37 +87,12 @@ export async function acknowledgeFulfilment(i,reference){check(i.status==='SETTL
 // Endpoints are privileged merchant configuration, never client supplied.
 // DNS is checked and automatic redirects are refused to constrain SSRF.
 export async function notifyMerchant(i,m){
-  if(i.status!=='SETTLED'||!i.webhook||i.webhook.status==='delivered')return i;
-  const job=i.webhook;
-  if(job.attempts>=5||job.next>Date.now())return i;
-  if(!m.webhookURL||!m.webhookSecret){job.status='configuration_required';return persist(i)}
-  const url=new URL(m.webhookURL);
-  check(url.protocol==='https:'&&!url.username&&!url.password&&!isIP(url.hostname),'Webhook requires an HTTPS hostname');
-  const addresses=await dnsLookup(url.hostname,{all:true});
-  check(addresses.length>0&&addresses.every(a=>{
-    if(a.family!==4)return false;
-    const [x,y]=a.address.split('.').map(Number);
-    return x>0&&x<224&&![10,127].includes(x)&&!(x===169&&y===254)&&!(x===172&&y>=16&&y<=31)&&!(x===192&&(y===168||y===0))&&!(x===100&&y>=64&&y<=127)&&!(x===198&&(y===18||y===19));
-  }),'Webhook host is not public');
-  const event={id:job.id,type:'payment.settled',paymentId:i.id,merchantId:i.merchantId,orderReference:i.orderReference,receipt:i.proof};
-  const body=JSON.stringify(event),timestamp=String(Math.floor(Date.now()/1000));
-  const signature=createHmac('sha256',m.webhookSecret).update(timestamp+'.'+body).digest('hex');
-  job.attempts++;job.next=Date.now()+Math.min(3600000,1000*2**job.attempts);await persist(i);
-  try{
-    const status=await new Promise((resolve,reject)=>{
-      // Pin the validated addresses; a second DNS lookup could rebind to a
-      // private host. TLS still verifies the original merchant hostname.
-      const req=httpsRequest(url,{method:'POST',lookup:(_host,options,callback)=>options.all?callback(null,addresses):callback(null,addresses[0].address,4),headers:{'Content-Type':'application/json','Content-Length':Buffer.byteLength(body),'X-Alio-Timestamp':timestamp,'X-Alio-Signature':signature,'X-Alio-Event':job.id}},res=>{resolve(res.statusCode);res.destroy()});
-      req.setTimeout(10000,()=>req.destroy(Error('Webhook timeout')));req.on('error',reject);req.end(body);
-    });
-    job.status=status>=200&&status<300?'delivered':'pending';
-  }catch{job.status='pending'}
-  return persist(i);
+ await dispatchOutbox({merchantId:m.id,paymentId:i.id,limit:5});return locked(async()=>await readState(name(i.id))||i);
 }
 export function verifyWebhook(body,headers,secret,now=Date.now()){
   const timestamp=headers['x-alio-timestamp'];
   check(/^\d+$/.test(timestamp||'')&&Math.abs(now/1000-Number(timestamp))<=300,'Stale webhook');
-  const expected=createHmac('sha256',secret).update(timestamp+'.'+body).digest('hex');
-  check(exact(expected,headers['x-alio-signature']),'Invalid webhook signature');
+  const secrets=Array.isArray(secret)?secret:[secret];
+  check(secrets.some(key=>typeof key==='string'&&key.length>0&&exact(createHmac('sha256',key).update(timestamp+'.'+body).digest('hex'),headers['x-alio-signature'])),'Invalid webhook signature');
   const event=JSON.parse(body);check(event.id===headers['x-alio-event'],'Webhook event mismatch');return event;
 }

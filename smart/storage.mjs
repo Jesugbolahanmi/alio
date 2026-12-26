@@ -1,6 +1,6 @@
 ﻿import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomBytes, createCipheriv, createDecipheriv } from 'node:crypto';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { load, save } from '../network.mjs';
 import pg from 'pg';
@@ -36,4 +36,18 @@ export async function writeState(name,value){
  await client.query('INSERT INTO alio_private.records(record_key,ciphertext) VALUES ($1,$2) ON CONFLICT(record_key) DO UPDATE SET ciphertext=excluded.ciphertext, updated_at=now()',[name,seal(value,name)]);
 }
 export async function checkStorage(){if(pool)await locked(async()=>{await scope.getStore().client.query('SELECT 1 FROM alio_private.records LIMIT 1')})}
+// Small atomic state transitions only. Never hold this SQL transaction across
+// ledger submission or external HTTP calls: submission journals must commit first.
+export async function transaction(fn){return locked(async()=>{
+ const context=scope.getStore();if(!pool||context.transaction)return fn();
+ await context.client.query('BEGIN');context.transaction=true;
+ try{const result=await fn();await context.client.query('COMMIT');return result}catch(e){await context.client.query('ROLLBACK');throw e}finally{context.transaction=false}
+})}
+export async function stateNames(prefix,limit=500){
+ if(!/^\.alio-market\/(?:outbox|external)\/$/.test(prefix)||!Number.isInteger(limit)||limit<1||limit>1000)throw Error('Invalid state enumeration');
+ if(!pool)return existsSync(prefix)?readdirSync(prefix).filter(n=>/^[a-f0-9-]{36}\.json$/.test(n)).sort().slice(0,limit).map(n=>prefix+n):[];
+ const client=scope.getStore()?.client;if(!client)throw Error('Persistent reads require the request lock');
+ const scoped=databaseName(prefix);const {rows}=await client.query('SELECT record_key FROM alio_private.records WHERE record_key LIKE $1 ORDER BY updated_at DESC LIMIT $2',[scoped+'%',limit]);
+ return rows.map(r=>process.env.VERCEL_ENV==='preview'?r.record_key.slice(8):r.record_key);
+}
 export async function closeStorage(){await pool?.end()}

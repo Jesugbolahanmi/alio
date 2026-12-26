@@ -1,0 +1,1 @@
+{"version":2,"framework":null,"buildCommand":"node build.mjs","outputDirectory":"public","functions":{"api/index.mjs":{"maxDuration":60}},"rewrites":[{"source":"/(.*)","destination":"/api/index"}]}

@@ -1,0 +1,1 @@
+{"name":"alio-fieldwork-sample","private":true,"type":"module","engines":{"node":">=22.14"},"dependencies":{"@stellar/stellar-sdk":"17.5.0","pg":"8.23.1"},"overrides":{"axios":"1.22.0","semver":"7.8.6"}}

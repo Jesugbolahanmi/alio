@@ -1,0 +1,1 @@
+import {mkdirSync,writeFileSync} from 'node:fs';mkdirSync('public',{recursive:true});writeFileSync('public/build.json',JSON.stringify({application:'Fieldwork controlled sample',commit:process.env.ALIO_BUILD_COMMIT||'development'}));

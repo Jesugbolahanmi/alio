@@ -1,6 +1,7 @@
 import { authenticateMerchant, createIntent, loadIntent, quoteIntent, submitIntent, reconcileIntent, cancelIntent, publicIntent, notifyMerchant, acknowledgeFulfilment } from './intents.mjs';
 import { market } from '../smart/market.mjs';
 import { readState, writeState, locked } from '../smart/storage.mjs';
+import {dispatchOutbox,merchantEvents,redeliverEvent} from './outbox.mjs';
 
 // Server-to-server merchant API. Merchant secrets never enter the store bundle.
 export async function merchantHTTP(req,res,origin){
@@ -9,6 +10,9 @@ export async function merchantHTTP(req,res,origin){
   try{
     if(req.headers.origin&&req.headers.origin!==origin)throw Error('Origin refused');
     const m=authenticateMerchant(req.headers['x-alio-merchant'],req.headers.authorization?.replace(/^Bearer /,''));
+    if(req.url==='/api/v1/events'&&req.method==='GET'){send(200,{events:await merchantEvents(m.id)});return true;}
+    const replay=req.url.match(/^\/api\/v1\/events\/([a-f0-9-]{36})\/redeliver$/);
+    if(replay&&req.method==='POST'){await redeliverEvent(m.id,replay[1]);send(200,{deliveries:await dispatchOutbox({merchantId:m.id,limit:1})});return true;}
     const match=req.url.match(/^\/api\/v1\/payment-intents(?:\/([a-f0-9-]{36}))?(?:\/(quote|submit|status|cancel|receipt|notify|fulfil))?$/);
     if(!match)return send(404,{error:'Unknown payment endpoint'}),true;
     const [,id,action]=match;
@@ -33,11 +37,12 @@ export async function merchantHTTP(req,res,origin){
       if(action==='submit')i=await submitIntent(i,body.signedXdr,await market('.alio-market'));
       else if(action==='cancel')i=await cancelIntent(i);
       else if(action==='status')i=await reconcileIntent(i);
-      else if(action==='notify')i=await notifyMerchant(await reconcileIntent(i),m);
+      else if(action==='notify')i=await reconcileIntent(i);
       else if(action==='fulfil')i=await acknowledgeFulfilment(i,body.reference);
       else throw Error('Unknown payment action');
       return publicIntent(i);
     });
+    if(['notify','submit'].includes(action))try{await dispatchOutbox({merchantId:m.id,paymentId:id,limit:5})}catch{console.warn('Webhook delivery deferred');}
     send(200,result);
   }catch(e){send(409,{error:e.message.slice(0,220)})}
   return true;

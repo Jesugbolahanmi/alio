@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {queueEvents,dispatchOutbox,merchantEvents,redeliverEvent} from '../payment/outbox.mjs';
+import {locked,writeState,transaction} from '../smart/storage.mjs';
+test('durable outbox claims once, retries outages, restores leases and supports scoped redelivery',async t=>{
+ const prior=process.cwd(),directory=mkdtempSync(join(tmpdir(),'alio-outbox-'));process.chdir(directory);t.after(()=>{process.chdir(prior);rmSync(directory,{recursive:true,force:true})});
+ const old=process.env.ALIO_MERCHANTS;process.env.ALIO_MERCHANTS=JSON.stringify([{id:'fixture',webhookURL:'https://merchant.example/events',webhookSecret:'fixture-secret'}]);t.after(()=>{if(old===undefined)delete process.env.ALIO_MERCHANTS;else process.env.ALIO_MERCHANTS=old});
+ let clock=100000,calls=0;const intent={id:randomUUID(),merchantId:'fixture',merchant:'Gfixture',status:'SETTLED',fulfilment:'AWAITING_MERCHANT',amount:'1',settlement:{code:'USDC'},orderReference:'fixture-order',proof:{verified:true},quote:{hash:'a'.repeat(64)}};
+ await transaction(async()=>{await queueEvents(intent,clock);await writeState('.alio-market/intents/'+intent.id+'.json',intent)});
+ await locked(()=>queueEvents(intent,clock));assert.equal((await merchantEvents('fixture')).length,1);
+ const transport=async()=>{calls++;return 503};const first=await dispatchOutbox({now:()=>clock,transport});assert.equal(first[0].status,'pending');assert.equal(calls,1);
+ assert.equal((await dispatchOutbox({now:()=>clock,transport})).length,0);clock+=20000;
+ const concurrent=await Promise.all([dispatchOutbox({now:()=>clock,transport:async()=>{calls++;await new Promise(r=>setTimeout(r,30));return 200}}),dispatchOutbox({now:()=>clock,transport:async()=>{calls++;return 200}})]);
+ assert.equal(concurrent.flat().filter(r=>r.status==='delivered').length,1);assert.equal(calls,2);
+ const event=(await merchantEvents('fixture'))[0];await assert.rejects(redeliverEvent('another-merchant',event.id));
+ await redeliverEvent('fixture',event.id);const replay=await dispatchOutbox({transport:async()=>200});assert.equal(replay[0].id,event.id);assert.equal(replay[0].status,'delivered');
+ const leased={id:randomUUID(),version:1,type:'payment.created',merchantId:'fixture',paymentId:intent.id};await locked(()=>writeState('.alio-market/outbox/'+leased.id+'.json',{event:leased,status:'delivering',lease:'abandoned',leaseUntil:clock+100,next:0,attempts:1}));
+ assert.equal((await dispatchOutbox({now:()=>clock,transport:async()=>200})).length,0);clock+=101;assert.equal((await dispatchOutbox({now:()=>clock,transport:async()=>200}))[0].status,'delivered');
+});

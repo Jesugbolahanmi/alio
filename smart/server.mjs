@@ -10,6 +10,7 @@ import { fulfilGift } from './fulfilment.mjs';
 import { issueDownload, consumeDownload } from './downloads.mjs';
 import { settledFulfilment } from './entitlements.mjs';
 import {externalCapabilities,prepareExternal,payExternal,externalOrders} from './external.mjs';
+import {dispatchOutbox} from '../payment/outbox.mjs';
 import { reserveSponsorship } from '../payment/sponsorship.mjs';
 import { account, host, get } from '../network.mjs';
 import {issue,render} from "./access.mjs";
@@ -343,6 +344,10 @@ export async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("Referrer-Policy", "no-referrer");
   if (req.headers.host !== new URL(origin).host) return reply(403, {});
+  if(req.url==='/api/worker'){
+    if(req.method!=='GET'||!process.env.CRON_SECRET||hash(req.headers.authorization||'')!==hash('Bearer '+process.env.CRON_SECRET))return reply(401,{});
+    try{return reply(200,{deliveries:await dispatchOutbox({limit:10})})}catch{return reply(503,{error:'Delivery worker will retry later'})}
+  }
   if(req.method==='GET'&&req.url==='/service-catalogue')return reply(200,{services:externalCapabilities()});
   if(req.url==='/api/external'){
     if(req.method!=='POST'||req.headers.origin!==origin||req.headers['content-type']!=='application/json')return reply(403,{});
@@ -419,7 +424,9 @@ export async function handler(req, res) {
       text += chunk;
       if (text.length > 4096) throw Error("Request too large");
     }
-    const result = await locked(()=>api(JSON.parse(text), res));
+    const body=JSON.parse(text);
+    const result = await locked(()=>api(body, res));
+    if(body.action==='checkoutSubmit')try{await dispatchOutbox({limit:5})}catch{console.warn('Webhook delivery deferred');}
     if (!res.writableEnded) reply(200, result);
   } catch (e) {
     console.error("Request refused");

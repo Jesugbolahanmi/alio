@@ -3,6 +3,7 @@
   "framework": null,
   "buildCommand": "node scripts/build-release.mjs",
   "outputDirectory": "public",
+  "crons": [{"path":"/api/worker","schedule":"17 3 * * *"}],
   "functions": {
     "api/index.mjs": {
       "maxDuration": 300,
