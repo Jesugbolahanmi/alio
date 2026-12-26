@@ -26,6 +26,7 @@ async function load(){
   text($('#checkout-details'),'Delivery: '+i.fulfilment);const execution=text($('#checkout-details'),undefined,'details');text(execution,'Actual payment details','summary');text(execution,JSON.stringify(i.proof,null,2),'pre');
   anchor($('#checkout-details'),'View verified transaction','https://stellar.expert/explorer/testnet/tx/'+i.proof.hash,'text-link');
   if(i.merchantId==='alio-sandbox'&&wallet)button('Download field guide',async()=>{const r=await api('checkoutResource');const u=URL.createObjectURL(new Blob([r.content],{type:'text/plain'})),a=document.createElement('a');a.href=u;a.download=r.filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);await load()});
+  if(i.merchantId==='fieldwork')anchor($('#checkout-actions'),'Open purchase at Fieldwork','https://alio-fieldwork-sample.vercel.app/order','btn');
   anchor($('#checkout-actions'),'View receipt','/receipt/'+i.id,'btn light');anchor($('#checkout-actions'),'Activity','/activity','btn light');return;
  }
  if(['SUBMITTED','RECOVERY_REQUIRED'].includes(i.status)){stage('Checking your existing payment');text($('#checkout-details'),'Do not pay again while the payment status is uncertain.');button('Check payment',load);return}

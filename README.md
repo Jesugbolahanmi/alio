@@ -14,7 +14,7 @@ npm test
 npm start
 ```
 
-Open [Alio](http://127.0.0.1:4319). Use a recent Chromium browser with local storage enabled. The store and both x402 options work without Reloadly credentials. Online checkout depends on the public test networks and service availability.
+Open [Alio](http://127.0.0.1:4319). Use a recent Chromium browser with local storage enabled. The Store and external services do not require Reloadly. Online checkout depends on Stellar Testnet and provider availability. The public [Daily Fortune service](https://alio-sage.vercel.app/services/fortune) has verified hosted payment and delivery; portrait checkout remains disabled. See the [current engineering report](evidence/phase-2/completion/FINAL-REPORT.md) for verified outcomes and limitations.
 
 Choose **Create disposable test wallet** for sponsored test assets, or **Connect Freighter wallet** for an existing funded Stellar Testnet account. Disposable wallets receive a funny account name with an account-derived suffix. The public Stellar address remains the identity used for payments. A saved disposable wallet can be selected again from the wallet screen after connecting Freighter in the same browser profile.
 
@@ -31,7 +31,7 @@ The local store offers ten original bundles and ten classic novels with guides. 
 | Templates | Editable portfolio and app launch page |
 | Books | Ten original PDF reading guides bundled with free Standard Ebooks EPUBs |
 
-Extract the entire ZIP of each purchase. Open index.html for offline tools and previews. Sample templates need editing before publication. Keep copies of your work. The tools run in memory. The QR service requires the local Alio server.
+Extract the entire ZIP of each purchase. Open index.html for offline tools and previews. Sample templates need editing before publication. Keep copies of your work. The tools run in memory. QR Studio requires the Alio server that issued your API key; hosted keys and credits use the persistent database.
 
 ## Try the demo
 
@@ -52,7 +52,7 @@ Extract the entire ZIP of each purchase. Open index.html for offline tools and p
 - If a network timeout occurs, check the existing order first. Never clear the wallet to retry a pending order. The local server records signed shop transactions and looks up the same hash. If a test transaction expires with an unused account sequence, it can be quoted again.
 - For gift cards Alio independently verifies the Stellar payment before ordering through Reloadly. A missing, pending or mismatched code remains delivery pending on the paid order. The supplier journal reuses its reference when reconciling; uncertain orders require lookup or operator review. Do not pay again. No automatic refunds or cross-system atomicity.
 - API payment and HTTP delivery are separate. A lost response can leave an API request pending. The app blocks further API debits in that session and never resends a signed request automatically. A receipt without its resource can require operator review.
-- A single local server and one browser profile are assumed. The browser holds the buyer key. Private test keys for the operator, session state and sandbox codes are stored locally in `.alio-market`. Never distribute it. There is no account recovery, remote backup or production security. Keep the service on loopback. No Base or mainnet transfers.
+- Local development stores operator state in ignored `.alio-market` files; never distribute them. Hosting uses encrypted PostgreSQL records and server-only encryption keys. Disposable buyer keys stay in the browser; clearing that profile can lose access. Connected wallets must prove ownership again after session expiry. This remains a Testnet demonstration with no mainnet, cross-chain or real-funds flow.
 - Stellar Friendbot, Horizon, Soroban RPC and liquid XLM/USDC offers are needed. The Alio INK exchange starts with 5 test USDC. If an offer is exhausted, new splits may fail. Testnet resets can remove accounts and receipts.
 
 ## Verify
@@ -95,9 +95,9 @@ The judge-facing source repository is public at https://github.com/Jesugbolahanm
 5. Keep the deployment on Stellar Testnet. Check the Vercel function duration and Testnet service limits before live Testnet use.
 6. Configure the existing `ALIO_PRODUCT_KEY` in the server secret manager. Do not replace it; the catalogue is bound to that key. Run `node scripts/build-release.mjs` to validate all 20 products and the public-output allowlist. The only static output is non-sensitive build metadata; product downloads are authenticated server responses.
 
-Gift cards remain unavailable when the supplier credentials are missing. x402 is disabled in the serverless deployment because its existing facilitator flow uses the local Node service. It remains available in the local single-process demo. No mainnet or real-funds flow is provided.
+Gift cards remain paused until supplier acceptance passes, even if credentials exist. The hosted x402 implementation uses durable PostgreSQL preparation and order records, exact Testnet USDC authorization and independent ledger verification. Set `ALIO_EXTERNAL_SERVICES=fortune` only after acceptance. The older process-local x402 demo remains local-only; portrait checkout remains disabled. No mainnet or real-funds flow is provided.
 
-The payment engine now has real Testnet evidence for direct, native-conversion, two-asset and three-asset settlement, sponsored zero-XLM payments, atomic failure and independent merchant API settlement. A protected Vercel preview completed the actual purchase, verified download and history-refresh journey with PostgreSQL. See `evidence/FINAL_VERIFICATION_REPORT.md` for the exact deployed version and remaining limits; Freighter extension testing and complete external-provider verification remain outstanding. This remains a Testnet demonstration.
+The payment engine has real Testnet evidence for direct, native-conversion, multi-hop and three-asset settlement, sponsored fees, atomic failure and merchant API settlement. All 20 products passed actual public hosted purchases, verified downloads, ownership restrictions, replay protection and recovery. Daily Fortune passed hosted payment and saved-result recovery. [Fieldwork](https://alio-fieldwork-sample.vercel.app) is a separately hosted controlled merchant with real signed-notification delivery and outage/retry evidence. The portrait provider generated an actual safe SVG from an authorized synthetic cat, but public uploads remain disabled pending privacy and hosted delivery acceptance. Real extension approval of the new x402 authorization flow remains unverified. See [deployment instructions](evidence/phase-2/completion/DEPLOYMENT.md), [external services](evidence/phase-2/completion/EXTERNAL-SERVICES.md), and the [current report](evidence/phase-2/completion/FINAL-REPORT.md). Earlier reports are historical.
 
 
 ## Reusable payment engine

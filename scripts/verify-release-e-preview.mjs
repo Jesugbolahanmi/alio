@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
-const alio='https://alio-o8v9o6z5m-jesugbolahanmis-projects.vercel.app';
-const merchant='https://alio-fieldwork-sample-imjnuz7vo-jesugbolahanmis-projects.vercel.app';
+const alio=process.env.ALIO_TEST_ORIGIN||'https://alio-o8v9o6z5m-jesugbolahanmis-projects.vercel.app';
+const merchant=process.env.FIELDWORK_TEST_ORIGIN||'https://alio-fieldwork-sample-imjnuz7vo-jesugbolahanmis-projects.vercel.app';
 const cfg=JSON.parse(fs.readFileSync('.alio-fieldwork-config.json'));
-const head=execFileSync('git',['-c','safe.directory='+process.cwd().replaceAll('\\','/'),'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const head=process.env.ALIO_EXPECT_COMMIT||execFileSync('git',['-c','safe.directory='+process.cwd().replaceAll('\\','/'),'rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const checks=[];
 for(const [origin,file,paths] of [[alio,'.alio-preview-access.json',['/config','/smart/server.mjs','/.env','/fieldwork/api/index.mjs','/api/worker']],[merchant,'.alio-fieldwork-preview-access.json',['/health','/api/index.mjs','/.env','/download']]]){
  const headers={'x-vercel-protection-bypass':JSON.parse(fs.readFileSync(file)).secret};

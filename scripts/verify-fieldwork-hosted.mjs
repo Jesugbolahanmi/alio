@@ -51,6 +51,7 @@ try{
   assert.equal(paid.status,'SETTLED');pass('Merchant button, shared buyer checkout, exact authorized 0.03 Testnet USDC payment');
  }
  assert(j,'No private acceptance order exists');
+ if(process.argv[2]==='recover-delivery')await merchant('/payment-intents/'+j.id+'/notify','POST',{});
  await recover();
  if(process.argv[2]==='webhooks'){
   const events=(await merchant('/events')).events.filter(e=>e.paymentId===j.id),settled=events.find(e=>e.type==='payment.settled');assert(settled);
