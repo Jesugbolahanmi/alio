@@ -106,8 +106,7 @@
   "limitations": [
     "Personal browser attachment requires desktop app network policy/update",
     "EURC Testnet liquidity is economically unrealistic; operator independence unknown",
-    "Controlled INK demonstration must be explicitly labelled",
-    "Personal wallet acceptance remains unverified; production promotion withheld"
+    "Controlled INK demonstration must be explicitly labelled"
   ],
   "runtimeCommit": "a09e817f81ef8646020487232470bca270acebcb",
   "historicalRecovery": {
@@ -123,5 +122,11 @@
     "status": "pass",
     "verifiedReceipts": 24,
     "newPayments": 0
+  },
+  "personalWalletAcceptance": {
+    "rejected": true,
+    "approved": true,
+    "independentlyVerifiedHash": "5f685e451dcc592e96755942d95c2fd1990d47594b6eb1afde1672c5ea9ce44d",
+    "evidence": "../wallet-controls/manual-acceptance.json"
   }
 }

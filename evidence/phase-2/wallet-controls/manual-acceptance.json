@@ -10,5 +10,19 @@
     "serverStatus": "ready",
     "existingOrders": 2
   },
-  "approval": "pending"
+  "approval": {
+    "classification": "User-reported extension approval plus independently fetched and verified Horizon receipt",
+    "message": "Your purchase is ready",
+    "hash": "5f685e451dcc592e96755942d95c2fd1990d47594b6eb1afde1672c5ea9ce44d",
+    "ledger": 6459945,
+    "amount": "1.0000000",
+    "spent": {
+      "EURC": "0.0000006",
+      "XLM": "0.5950931"
+    },
+    "network": "stellar:testnet",
+    "verified": true,
+    "fulfilment": "ready"
+  },
+  "verifiedAt": "2026-12-26T22:17:06.662Z"
 }
