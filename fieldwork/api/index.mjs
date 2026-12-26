@@ -1,6 +1,6 @@
 import pg from 'pg';
 import {randomBytes,randomUUID,createHash,createHmac,timingSafeEqual,createCipheriv,createDecipheriv} from 'node:crypto';
-import {TransactionBuilder,Networks} from '@stellar/stellar-sdk';
+import {verifyMerchantEnvelope} from '../settlement.mjs';
 const pool=new pg.Pool({connectionString:process.env.FIELDWORK_DATABASE_URL,max:2});
 const origin=process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_URL?'https://'+process.env.VERCEL_URL:process.env.FIELDWORK_ORIGIN||(process.env.VERCEL_URL?'https://'+process.env.VERCEL_URL:undefined),alio=process.env.ALIO_API_ORIGIN||'https://alio-sage.vercel.app';
 const digest=s=>createHash('sha256').update(s).digest('hex');
@@ -14,10 +14,8 @@ async function api(path,method='GET',body,idem){const r=await fetch(alio+'/api/v
 const units=n=>{check(/^\d+(?:\.\d{1,7})?$/.test(n));const [a,b='']=n.split('.');return BigInt(a)*10000000n+BigInt(b.padEnd(7,'0'))};
 async function verified(order){
  const i=await api('/'+order.intent+'/status');check(i.status==='SETTLED'&&i.proof?.verified&&i.merchant===process.env.FIELDWORK_DESTINATION&&i.amount==='0.03'&&i.orderReference===order.reference,'Payment is not verified for this order');
- const r=await fetch('https://horizon-testnet.stellar.org/transactions/'+i.proof.hash,{signal:AbortSignal.timeout(15000)});check(r.ok,'Testnet confirmation unavailable');const record=await r.json();check(record.successful&&record.hash===i.proof.hash,'Testnet settlement unsuccessful');
- const outer=TransactionBuilder.fromXDR(record.envelope_xdr,Networks.TESTNET),tx=outer.innerTransaction||outer;check(outer.hash().toString('hex')===record.hash&&tx.source===i.proof.buyer,'Transaction identity mismatch');
- let received=0n;for(const op of tx.operations){if(op.destination!==process.env.FIELDWORK_DESTINATION)continue;const asset=op.type==='payment'?op.asset:op.type==='pathPaymentStrictReceive'?op.destAsset:null;if(asset?.code==='USDC'&&asset?.issuer==='GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5')received+=units(op.amount||op.destAmount);}
- check(received===units('0.03'),'Merchant did not receive the exact agreed Testnet USDC');return i.proof;
+ const r=await fetch('https://horizon-testnet.stellar.org/transactions/'+i.proof.hash,{signal:AbortSignal.timeout(15000)});check(r.ok,'Testnet confirmation unavailable');const record=await r.json();
+ verifyMerchantEnvelope(record,i.proof,process.env.FIELDWORK_DESTINATION);return i.proof;
 }
 function webhook(body,headers){const ts=headers['x-alio-timestamp'];check(/^\d+$/.test(ts||'')&&Math.abs(Date.now()/1000-Number(ts))<=300,'Stale event');const sig=headers['x-alio-signature'];const secrets=[process.env.ALIO_MERCHANT_WEBHOOK_SECRET,process.env.ALIO_MERCHANT_PREVIOUS_WEBHOOK_SECRET].filter(Boolean);check(secrets.some(secret=>{const expected=createHmac('sha256',secret).update(ts+'.'+body).digest('hex');return typeof sig==='string'&&sig.length===expected.length&&timingSafeEqual(Buffer.from(sig),Buffer.from(expected))}),'Invalid event signature');const e=JSON.parse(body);check(e.version===1&&e.id===headers['x-alio-event']&&e.merchantId===process.env.ALIO_MERCHANT_ID,'Wrong merchant event');return e;}
 const html=(title,body)=>'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · Fieldwork</title><style>body{margin:0;background:#f3f0e8;color:#173d31;font:18px system-ui;line-height:1.6}main{max-width:880px;margin:auto;padding:32px 24px}nav{border-bottom:1px solid #cbd0c2;padding-bottom:20px;font-weight:800;letter-spacing:.12em}h1{font:clamp(40px,7vw,74px) Georgia;line-height:1.05;margin:64px 0 28px}article{background:#fffdf6;border:1px solid #d3d5c7;border-radius:12px;padding:32px;margin-top:32px}button,.button{display:inline-block;background:#173d31;color:white;border:0;border-radius:6px;padding:16px 24px;font:inherit;text-decoration:none;cursor:pointer}small{display:block;color:#53685c}code{overflow-wrap:anywhere}a{color:inherit}form{display:inline-block}</style><main><nav>FIELDWORK / DIGITAL RESOURCES</nav>'+body+'<footer><p><small>Controlled sample merchant for Alio · Stellar Testnet only · No real funds</small></p></footer></main></html>';
@@ -56,5 +54,9 @@ export default async function handler(req,res){
   }
   if(url.pathname==='/'&&req.method==='GET')return send(200,html('Interview field guide','<h1>Better questions.<br>Useful conversations.</h1><p>A practical interview worksheet for product teams, researchers and curious builders.</p><article><small>FIELD GUIDE / TEXT DOWNLOAD</small><h2>Make your next conversation count.</h2><p>Five interview prompts, a preparation checklist and a synthesis worksheet. Re-download it after your payment is verified.</p><p><b>0.03 test USDC</b></p><form method="post" action="/buy"><button'+(process.env.FIELDWORK_CHECKOUT_ENABLED==='true'?'':' disabled')+'>Pay with Alio</button></form> <a href="/order">Open my purchase</a>'+(process.env.FIELDWORK_CHECKOUT_ENABLED==='true'?'':'<p>Public checkout is awaiting acceptance verification.</p>')+'</article>'));
   return send(404,html('Not found','<h1>Page not found.</h1><a href="/">Return to Fieldwork</a>'));
- }catch{return send(409,html('Check your order','<h1>We need to check that.</h1><p>Keep your original browser and payment reference. A missing response does not authorize another payment.</p><a href="/order">Check existing order</a>'));}
+ }catch(e){
+  // Fixed diagnostic messages only; never log event bodies, cookies or credentials.
+  const safe=new Set(['Alio status temporarily unavailable','Payment is not verified for this order','Testnet confirmation unavailable','Testnet settlement unsuccessful','Transaction identity mismatch','Merchant did not receive the exact agreed Testnet USDC','Stale event','Invalid event signature','Wrong merchant event','Unknown merchant order']);
+  if(req.url==='/events')console.warn('Fieldwork event refused:',safe.has(e.message)?e.message:'Internal event check failed');
+  return send(409,html('Check your order','<h1>We need to check that.</h1><p>Keep your original browser and payment reference. A missing response does not authorize another payment.</p><a href="/order">Check existing order</a>'));}
 }
