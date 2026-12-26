@@ -19,8 +19,10 @@
     "@stellar/stellar-sdk": "17.5.0",
     "@x402/core": "2.35.0",
     "@x402/stellar": "2.35.0",
+    "@xmldom/xmldom": "0.9.12",
     "pg": "8.23.1",
-    "qrcode": "1.5.4"
+    "qrcode": "1.5.4",
+    "sharp": "0.35.6"
   },
   "private": true,
   "engines": {

@@ -64,7 +64,10 @@ test('hosted product storage refuses missing keys and corrupted authenticated co
  rmSync(join(directory,'private/catalogue',p.sku+'.enc'));assert.notEqual(run(key.toString('hex')).status,0);
 });
 test('payment settlement alone never marks pending or failed delivery ready',()=>{
- assert.deepEqual(deliveryStatus({status:'SUBMITTED'}),{label:'Pending',ready:false,review:true});
+ assert.deepEqual(deliveryStatus({status:'SUBMITTED'}),{label:'Confirming',ready:false,review:true});
+ assert.equal(deliveryStatus({status:'AWAITING_PAYMENT'}).label,'Pending payment');
+ assert.equal(deliveryStatus({status:'FAILED'}).label,'Failed');
+ assert.equal(deliveryStatus({status:'CANCELLED'}).label,'Cancelled');
  for(const fulfilment of ['delivery_pending','AWAITING_MERCHANT',undefined])assert.deepEqual(deliveryStatus({status:'SETTLED',fulfilment}),{label:'Processing delivery',ready:false,review:true});
  assert.equal(deliveryStatus({status:'SETTLED',fulfilment:'delivery_failed'}).label,'Needs review');
  assert.equal(deliveryStatus({status:'RECOVERY_REQUIRED',fulfilment:'ready'}).ready,false);

@@ -74,6 +74,10 @@ try{
  if(Date.now()<expiredTicket.expires)await new Promise(r=>setTimeout(r,expiredTicket.expires-Date.now()+20));
  denied(await request('/api',{body:{action:'download',sku:expiredTicket.sku,downloadToken:expiredTicket.token}}));pass('Expired unused download ticket refused');
  const different=await api('downloadTicket',{sku:catalogue[0].sku});denied(await request('/api',{body:{action:'download',sku:catalogue[1].sku,downloadToken:different.token}}));pass('Payment/download authorization cannot be changed to another product');
+ const once=await api('downloadTicket',{sku:catalogue[0].sku});
+ const concurrent=await Promise.all(Array.from({length:5},()=>request('/api',{body:{action:'download',sku:catalogue[0].sku,downloadToken:once.token}})));
+ assert.equal(concurrent.filter(r=>r.status===200).length,1);for(const r of concurrent.filter(r=>r.status!==200))denied(r);
+ assert.equal(hashfn(concurrent.find(r=>r.status===200).bytes),catalogue[0].digest);pass('Five concurrent download attempts release the product exactly once');
  await connect(buyer,credentials.token);const recovered=await api('status');assert.equal(recovered.orders.length,20);assert.equal(new Set(recovered.orders.map(o=>o.hash)).size,20);pass('Reconnect restores 20 distinct purchases without duplicate settlement');
  for(const p of catalogue){const t=await api('downloadTicket',{sku:p.sku});const r=await request('/api',{body:{action:'download',sku:p.sku,downloadToken:t.token}});assert.equal(r.status,200);assert.equal(hashfn(r.bytes),p.digest)}pass('All 20 verified products re-download after wallet reconnect');
  for(const path of ['/store/products/not-a-product','/store/products/qr-studio/extra','/store/products/%2F'])assert.equal((await request(path)).status,404);pass('Invalid and malformed product routes return HTTP 404');

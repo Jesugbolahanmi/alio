@@ -5,6 +5,7 @@ import { fmt, raw } from "./planner.mjs";
 import { routeFor, pathFor } from './routing.mjs';
 import { renderPlatform } from './platform.mjs';
 import {deliveryStatus} from './delivery.mjs';
+import {renderServices,externalCall} from './services-ui.mjs';
 const $ = (s) => document.querySelector(s),
   { Networks, StrKey, TransactionBuilder } = StellarSdk;
 const value = (s) => (s.includes(".") ? s.replace(/\.?0+$/, "") || "0" : s);
@@ -18,6 +19,7 @@ const decode = (x) => TransactionBuilder.fromXDR(x, Networks.TESTNET);
 const msg = (s) => { $("#status").textContent = s; $('#global-status').textContent = view==='home'||view==='store'||view==='detail'||view==='purchases'?s:''; };
 const products = await (async()=>{try{const r=await fetch('/products',{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error();return await r.json()}catch{document.querySelector('#boot-state').textContent='Alio could not load. Check your connection and refresh this page.';throw Error('Product catalogue unavailable')}})();
 const capabilities=await fetch('/config').then(r=>r.ok?r.json():{}).catch(()=>({}));
+const legacyX402=capabilities.legacyX402??capabilities.x402;
 let view = "home";
 let purchasesFilter = 'all';
 let paymentPreferences = { excluded: [] };
@@ -212,7 +214,7 @@ function paymentDisplay() {
   $("#address").title = wallet?.b || "";
   $("#title").textContent = p.title;
   const body = $("#body");
-  if(tab==='api'&&capabilities.x402!==true){
+  if(tab==='api'&&legacyX402!==true){
     $('#title').textContent='API services unavailable';$('#address').textContent='Unavailable';
     body.replaceChildren();textBlock(body,'API services are unavailable in this deployment. No payment can be started here.');
     textBlock(body,'You can still browse the Store and access previous purchases.');return;
@@ -733,11 +735,17 @@ function mini(p,el){const box=document.createElement('div');box.className='mini-
 function renderView(){
  if(!$('#featured'))return;
  const p=product();if(!p)return;
- const platform=['home','checkout-landing','merchants','developers','payment','receipt'].includes(view);
+ const externalView=['services','external-service','external-order'].includes(view);
+ const platform=externalView||['home','checkout-landing','merchants','developers','payment','receipt'].includes(view);
  $('#platform-view').hidden=!platform;
- if(platform)renderPlatform(view,{wallet,state,call,detailId:routeFor(location.pathname,location.hash).split('/')[1]}).catch(e=>{$('#global-status').textContent=e.message});
+ if(externalView)renderServices($('#platform-view'),{wallet,serviceId:view==='external-service'?routeFor(location.pathname,location.hash).split('/')[1]:undefined,orderId:view==='external-order'?routeFor(location.pathname,location.hash).split('/')[1]:undefined,signAuth:async(encoded,a)=>{
+  const {digest}=inspect(StellarSdk,encoded,wallet.b,a);
+  if(wallet.kind==='freighter'){await ensureWalletNetwork();const result=await walletApproval(Freighter.signAuthEntry(encoded,{networkPassphrase:Networks.TESTNET,address:wallet.b}));requireThat(!result.error&&result.signedAuthEntry&&result.signerAddress===wallet.b,'Wallet authorization cancelled or unavailable. No payment was submitted.');await ensureWalletNetwork();return result.signedAuthEntry;}
+  return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('Ed25519',wallet.key,digest))));
+ }}).catch(e=>{$('#global-status').textContent=e.message});
+ else if(platform)renderPlatform(view,{wallet,state,call,detailId:routeFor(location.pathname,location.hash).split('/')[1]}).catch(e=>{$('#global-status').textContent=e.message});
  for(const [id,yes] of Object.entries({'home':false,'catalog-view':view==='store','detail-view':['detail','not-found'].includes(view),'purchase-view':view==='purchases','help-view':view==='help','flow-view':['wallet','checkout','api','gifts','studio','order'].includes(view)}))$('#'+id).hidden=!yes;
- const nav=platform?view:view==='api'?'api':view==='gifts'?'gifts':['purchases','studio','order','help'].includes(view)?'purchases':'store';
+ const nav=externalView?'api':platform?view:view==='api'?'api':view==='gifts'?'gifts':['purchases','studio','order','help'].includes(view)?'purchases':'store';
  document.querySelectorAll('[data-nav]').forEach(a=>{a.removeAttribute('aria-current');if(a.dataset.nav===nav)a.setAttribute('aria-current','page')});
  $('#wallet-nav').replaceChildren();textBlock($('#wallet-nav'),wallet?(wallet.kind==='freighter'?'Freighter '+shortAddress(wallet.b):walletName(wallet).split(' #')[0]):'Connect wallet','span');
  $('#wallet-nav').title=wallet?(walletName(wallet)+' · '+wallet.b):'Choose a wallet';
@@ -756,7 +764,7 @@ function renderView(){
   if(view==='wallet'&&state.status==='new'){
    ctx.className='dark-panel';ctx.innerHTML='<span class="eyebrow">Disposable demo · Stellar Testnet</span><h2>Your starter balance</h2><div><span class="large">1.00</span> test USDC value</div><p>Requested from the demo sponsor. Availability is checked during setup.</p><div class="line"><b>0.60 test USDC</b></div><div class="line"><b>0.40 INK store credit</b></div><div class="line"><b>0.00 XLM needed</b></div><p>Keep this browser profile. Clearing site data can remove access to this disposable wallet.</p>';
   }else if(view==='api'){
-   ctx.className='';for(const [kind,title,sku,price] of [['club','Book club kit','frankenstein','0.01'],['remote','402.md test response','wave','0.05']]){const b=document.createElement('button');b.className='service-card'+(service()===kind?' selected':'');b.append(artwork(products.find(p=>p.sku===sku)));const content=document.createElement('div');textBlock(content,title,'h3');textBlock(content,kind==='club'?'Alio / Ten reading activities':'wallet.402.md / Test confirmation');textBlock(content,price+' test USDC','b');b.append(content);b.disabled=capabilities.x402!==true;b.onclick=()=>{$('#service').value=kind;display()};ctx.append(b)}textBlock(ctx,'What is x402?','h3');textBlock(ctx,'An API can ask for payment before sending data. Alio shows its price before you approve. These are Testnet demonstration endpoints, not commercial subscriptions.');
+   ctx.className='';for(const [kind,title,sku,price] of [['club','Book club kit','frankenstein','0.01'],['remote','402.md test response','wave','0.05']]){const b=document.createElement('button');b.className='service-card'+(service()===kind?' selected':'');b.append(artwork(products.find(p=>p.sku===sku)));const content=document.createElement('div');textBlock(content,title,'h3');textBlock(content,kind==='club'?'Alio / Ten reading activities':'wallet.402.md / Test confirmation');textBlock(content,price+' test USDC','b');b.append(content);b.disabled=legacyX402!==true;b.onclick=()=>{$('#service').value=kind;display()};ctx.append(b)}textBlock(ctx,'What is x402?','h3');textBlock(ctx,'An API can ask for payment before sending data. Alio shows its price before you approve. These are Testnet demonstration endpoints, not commercial subscriptions.');
   }else if(view==='gifts'){
    ctx.className='panel';textBlock(ctx,giftList.length?'Available gift cards':'Gift cards unavailable','h2');textBlock(ctx,giftInfo||'The supplier catalog is unavailable. You can still browse digital downloads and APIs. No payment has been taken.');
    if(giftList.length){const select=document.createElement('select');select.setAttribute('aria-label','Available gift cards');for(const c of giftList)select.add(new Option(c.title+' · '+c.country+' · $'+c.unit,c.sku));select.value=$('#card').value;select.onchange=()=>{$('#card').value=select.value;display()};ctx.append(select)}
@@ -810,6 +818,7 @@ function renderPurchases(){
  const empty=document.createElement('div');empty.className='empty';
  const refreshEmpty=()=>{empty.remove();empty.replaceChildren();if(!list.children.length){textBlock(empty,purchasesFilter==='review'?'Nothing needs review':purchasesFilter==='ready'?'No completed deliveries yet':'No orders in this view','h2');textBlock(empty,'Your purchases and delivery updates will appear here.');root.append(empty)}};
  refreshEmpty();
+ if(wallet)externalCall(wallet,'orders').then(orders=>{if(!list.isConnected)return;for(const order of orders){const status=deliveryStatus(order);if(!matches('api',status))continue;const row=document.createElement('article');row.className='order-row';textBlock(row,order.name,'h3');textBlock(row,order.provider,'p');textBlock(row,order.amount+' test USDC','b');badge(row,status);const open=textBlock(row,status.ready?'Open purchase':'Check order','a');open.href='/services/orders/'+order.id;list.append(row);}refreshEmpty();}).catch(()=>{});
  if(wallet)call('activity').then(({payments})=>{
   if(!list.isConnected)return;
   for(const p of payments){const status=deliveryStatus(p);if(!matches('merchant',status))continue;
@@ -824,7 +833,7 @@ async function route(){
  const parts=routeFor(location.pathname,location.hash).split('/'),[page,sku]=parts;
  if(page==='not-found'||(['product','order'].includes(page)&&(parts.length!==2||!products.some(p=>p.sku===sku)))){view='not-found';tab='books';renderView();window.scrollTo({top:0});return}
  if(sku&&products.some(p=>p.sku===sku))$('#sku').value=sku;
- view=page==='product'?'detail':['home','store','wallet','purchases','api','gifts','help','order','checkout-landing','merchants','developers','payment','receipt'].includes(page)?page:'home';
+ view=page==='product'?'detail':['home','store','wallet','purchases','api','services','external-service','external-order','gifts','help','order','checkout-landing','merchants','developers','payment','receipt'].includes(page)?page:'home';
  tab=view==='api'?'api':view==='gifts'?'gifts':'books';
  if(view==='gifts')await loadGifts();
  display();

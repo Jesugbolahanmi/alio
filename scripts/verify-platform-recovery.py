@@ -3,6 +3,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 origin=os.environ['ALIO_TEST_ORIGIN'];mode='production' if origin=='https://alio-sage.vercel.app' else 'preview';case=mode+('-flagship' if os.getenv('ALIO_FLAGSHIP')=='1' else '');out=Path('evidence/restructuring')/case
 prior=json.loads((out/'journey.json').read_text());expected=prior['proof']['hash'];receipt=prior['paymentURL'].replace(prior['origin'],origin);report={'origin':origin,'expectedTransaction':expected,'checks':[],'additionalPayments':0}
+if os.getenv('ALIO_RECOVERY_OUTPUT'):
+ out=Path(os.environ['ALIO_RECOVERY_OUTPUT']);out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
  browser=p.chromium.launch_persistent_context('.alio-restructure-browser-'+case,executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe',headless=True,viewport={'width':1440,'height':1000},accept_downloads=True)
  if os.getenv('ALIO_PREVIEW_ACCESS_FILE'):

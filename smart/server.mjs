@@ -9,6 +9,7 @@ import { customerPayments, customerPayment } from '../payment/customer.mjs';
 import { fulfilGift } from './fulfilment.mjs';
 import { issueDownload, consumeDownload } from './downloads.mjs';
 import { settledFulfilment } from './entitlements.mjs';
+import {externalCapabilities,prepareExternal,payExternal,externalOrders} from './external.mjs';
 import { reserveSponsorship } from '../payment/sponsorship.mjs';
 import { account, host, get } from '../network.mjs';
 import {issue,render} from "./access.mjs";
@@ -45,6 +46,8 @@ const files = new Map([
   ["/checkout-app.mjs", "smart/checkout-app.mjs"],
   ["/xreview.mjs", "smart/xreview.mjs"],
   ["/app.mjs", "smart/app.mjs"],
+  ['/services-ui.mjs','smart/services-ui.mjs'],
+  ['/external-policy.mjs','smart/external-policy.mjs'],
   ['/delivery.mjs','smart/delivery.mjs'],
   ["/freighter.mjs", "smart/freighter.mjs"],
   ["/planner.mjs", "smart/planner.mjs"],
@@ -340,6 +343,16 @@ export async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("Referrer-Policy", "no-referrer");
   if (req.headers.host !== new URL(origin).host) return reply(403, {});
+  if(req.method==='GET'&&req.url==='/service-catalogue')return reply(200,{services:externalCapabilities()});
+  if(req.url==='/api/external'){
+    if(req.method!=='POST'||req.headers.origin!==origin||req.headers['content-type']!=='application/json')return reply(403,{});
+    try{
+      let raw='';for await(const part of req){raw+=part;if(Buffer.byteLength(raw)>4200000)return reply(413,{error:'External request is too large'})}
+      const body=JSON.parse(raw);requireThat(['prepare','pay','orders'].includes(body.action),'Unknown external action');
+      const result=await ({prepare:prepareExternal,pay:payExternal,orders:externalOrders})[body.action](body);
+      res.setHeader('Cache-Control','private, no-store, max-age=0');return reply(200,result);
+    }catch{return reply(409,{error:'External request could not be completed. Check the existing order before paying again.'})}
+  }
   if(await merchantHTTP(req,res,origin))return;
   if(req.method==="POST"&&req.url==="/v1/qr"){
     if((req.headers.origin&&req.headers.origin!==origin)||req.headers['content-type']?.split(';')[0]!=='application/json')return reply(403,{});
@@ -355,7 +368,8 @@ export async function handler(req, res) {
     if(req.url==="/config"){
       let build={commit:'development',release:'2.1',engine:'executable-path-v2'};
       try{build=JSON.parse(readFileSync('smart/build-version.json','utf8'))}catch{}
-      return reply(200,{network:"testnet",x402:!process.env.VERCEL,giftCards:vendor.enabled,storage:durable?"postgresql":"local",build});
+      const services=externalCapabilities();
+      return reply(200,{network:"testnet",x402:!process.env.VERCEL||services.some(s=>s.state==='AVAILABLE'),legacyX402:!process.env.VERCEL,externalServices:services,giftCards:vendor.enabled,storage:durable?"postgresql":"local",build});
     }
     if (req.url === "/gifts") {
       if (!vendor.enabled) return reply(200, { connected: false, offers: [] });
@@ -381,7 +395,7 @@ export async function handler(req, res) {
     const cleanPath=new URL(req.url,origin).pathname;
     const productRoute=cleanPath.match(/^\/store\/products\/([a-z0-9-]+)$/);
     const missingProduct=cleanPath.startsWith('/store/products/')&&(!productRoute||!catalogue.some(p=>p.sku===productRoute[1]));
-    const f = missingProduct?'smart/index.html':/^\/pay\/[a-f0-9-]{36}$/.test(cleanPath)?'smart/checkout.html':/^\/(?:store\/products\/[a-z0-9-]+|activity\/[a-f0-9-]{36}|receipt\/(?:[a-f0-9-]{36}|[a-f0-9]{64}))$/.test(cleanPath)?'smart/index.html':files.get(cleanPath);
+    const f = missingProduct?'smart/index.html':/^\/pay\/[a-f0-9-]{36}$/.test(cleanPath)?'smart/checkout.html':/^\/(?:store\/products\/[a-z0-9-]+|services\/(?:fortune|portrait|orders\/[a-f0-9-]{36})|activity\/[a-f0-9-]{36}|receipt\/(?:[a-f0-9-]{36}|[a-f0-9]{64}))$/.test(cleanPath)?'smart/index.html':files.get(cleanPath);
     if (!f) return reply(404, {});
     res.writeHead(missingProduct?404:200, {
       "Content-Type": f.endsWith(".css") ? "text/css; charset=utf-8" : f.endsWith(".woff2") ? "font/woff2" : f.endsWith(".png")
