@@ -1,4 +1,4 @@
-﻿# Fieldwork order recovery â€” release verification
+# Fieldwork order recovery â€” release verification
 
 27 December 2026. **The live Check existing order flow is fixed and verified** at https://alio-fieldwork-sample.vercel.app/order. An authorized existing order restores its verified download; an anonymous visitor receives HTTP 200, â€œNo saved order found,â€ secure recovery options and a Return to Fieldwork action.
 
@@ -93,4 +93,3 @@ The cream/green Fieldwork identity and Georgia headline typography are preserved
 - Alio: https://alio-sage.vercel.app/; no payment-engine change or new payment deployment was necessary. See final release evidence for the checked commit.
 
 The initial private preview had a missing browser asset in its serverless bundle; that was corrected with literal file paths and explicit `includeFiles`, then reverified before production. No broken preview was promoted.
-
