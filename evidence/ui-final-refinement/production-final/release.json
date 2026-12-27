@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-27T17:37:05.319Z",
+  "origin": "https://alio-sage.vercel.app",
+  "mode": "full",
+  "build": {
+    "commit": "d05bea38eceb55b2cd58985eb9ae4abe789c1f70",
+    "builtAt": "2026-12-27T17:13:39.668Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  },
+  "checks": [
+    "Exact deployed commit, Testnet, PostgreSQL and twenty-product catalogue",
+    "All public product ZIP/encrypted paths, private paths and unauthenticated worker denied",
+    "Twelve frontend/HTML/stylesheet digests match after CRLF-to-LF normalization; only the exact Vercel feedback suffix is excluded from HTML",
+    "Seven original product-art PNGs return exact source bytes"
+  ],
+  "frontendCanonicalDigests": {
+    "app.mjs": "54a7f6c331a803bf6ee9d71f2d811834c67eca02d03152efd286dc9cd7afbc31",
+    "platform.mjs": "c03a5b83e254d1f98b3797c706ffd4d89bd495618418cda92d4904b041f140c1",
+    "routing.mjs": "094a526fd221a8b956c5ab32c55f6fd14771014958cb316de60e78d3592095b7",
+    "ui.css": "763814645406de3977dd926279dedbacb934a54f9dff07fc4a5b578f5f3db6c8",
+    "checkout-app.mjs": "a97c31aad369ed28b5e6cd2f7f79e9702839200253321bc02c347a6a1a505f0f",
+    "checkout-demo.mjs": "624e12cae87d4c1ff18829a09e13e89a3fee16eee4cb6a3a952e85561c062d48",
+    "services-ui.mjs": "4541d3305b8866bc81678cebac8d8a8685630955e41ac3602cdf356fd9c45b89",
+    "ambient.mjs": "2cc1e7bc01bbca95680e2a106762639e883be8733ffc5938274b916b47012459",
+    "amounts.mjs": "ba145532d300cfc107512b46e1c8362349423029ed3e89ef7b30909992025ba8",
+    "styles.css": "56243a040ff1d3d154e8a065d7de201192d756cf49d460082b04fcb352207019",
+    "index.html": "97430bc5e767b1898c48ab5672d76033992a5dbaac903826c81919d8346fe680",
+    "checkout.html": "2993fc140f7f501edaab5b73c908de3a73b59a1b843d9e44bc01ecbcc40a6d4c"
+  },
+  "servedRawDigests": {
+    "app.mjs": "54a7f6c331a803bf6ee9d71f2d811834c67eca02d03152efd286dc9cd7afbc31",
+    "platform.mjs": "c03a5b83e254d1f98b3797c706ffd4d89bd495618418cda92d4904b041f140c1",
+    "routing.mjs": "094a526fd221a8b956c5ab32c55f6fd14771014958cb316de60e78d3592095b7",
+    "ui.css": "763814645406de3977dd926279dedbacb934a54f9dff07fc4a5b578f5f3db6c8",
+    "checkout-app.mjs": "a97c31aad369ed28b5e6cd2f7f79e9702839200253321bc02c347a6a1a505f0f",
+    "checkout-demo.mjs": "624e12cae87d4c1ff18829a09e13e89a3fee16eee4cb6a3a952e85561c062d48",
+    "services-ui.mjs": "4541d3305b8866bc81678cebac8d8a8685630955e41ac3602cdf356fd9c45b89",
+    "ambient.mjs": "2cc1e7bc01bbca95680e2a106762639e883be8733ffc5938274b916b47012459",
+    "amounts.mjs": "ba145532d300cfc107512b46e1c8362349423029ed3e89ef7b30909992025ba8",
+    "styles.css": "56243a040ff1d3d154e8a065d7de201192d756cf49d460082b04fcb352207019",
+    "index.html": "97430bc5e767b1898c48ab5672d76033992a5dbaac903826c81919d8346fe680",
+    "checkout.html": "2993fc140f7f501edaab5b73c908de3a73b59a1b843d9e44bc01ecbcc40a6d4c"
+  },
+  "artworkDigests": {
+    "qr-studio.png": "c9e279b750100767dfd85ba6745f8ba81b31ff2827918cb1ba8530adfa500bea",
+    "signal.png": "b8734b6000e598fc51c716ca3fd6c8c15380a1bd485bdd234c56778a308835b3",
+    "outline.png": "7433f4ff730a1ecfae8c482eed860463f35378ce9d2127c23aa03ba47b4a6a87",
+    "wave.png": "8f67ba8e85ae3c0c1dfb06546396a3678b93c711fc7fac1a1dcd164698ad4305",
+    "pride-and-prejudice.png": "9d49b631610661beba05a70af4baa0b33bb84375276fec1ab9f3271b72331942",
+    "frankenstein.png": "4535d2ae7eff980b3c4397ae447cd5610f1becb80a5e623c4f10025a8746c95b",
+    "moby-dick.png": "ab3ef6ef3b48662f81eec26149d0de45339af6b6d31bf22689f180ce146e92bb"
+  },
+  "status": "pass",
+  "newPayments": 0
+}

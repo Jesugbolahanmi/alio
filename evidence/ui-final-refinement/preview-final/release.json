@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-27T17:10:32.247Z",
+  "origin": "https://alio-acyspe0a7-jesugbolahanmis-projects.vercel.app",
+  "build": {
+    "commit": "d05bea38eceb55b2cd58985eb9ae4abe789c1f70",
+    "builtAt": "2026-12-27T17:09:30.585Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  },
+  "checks": [
+    "Exact deployed commit, Testnet, PostgreSQL and twenty-product catalogue",
+    "All public product ZIP/encrypted paths, private paths and unauthenticated worker denied",
+    "Ten deployed frontend/stylesheet byte digests and two HTML digests match source; only the exact Vercel feedback suffix is excluded from HTML"
+  ],
+  "frontendDigests": {
+    "app.mjs": "b2770f116f5556524cc04cecb2d7fbae0f5c9ab271e9cac5c53bba7efae8f3d6",
+    "platform.mjs": "da8c9990e6494bcf7ba020e49a55f11a7c52b63738f5d53ed09341862a68605c",
+    "routing.mjs": "d712abb738cb83e0425f7dbf15b440ed4cd55af0f37e1af37dd565806c25196d",
+    "ui.css": "f23f745c0511ccc26c9d3e80e53dc32d1c6a1fcd268ace7e55bc9edda7b6fe98",
+    "checkout-app.mjs": "d68210e86eaceb5d4ee71701688479b865ddab09a70cfa6746f28068bdcd6a66",
+    "checkout-demo.mjs": "3b1063f57c7dad2a5a15d3d52866a00b37d17041683f5b79d2e6bb16807ab4d7",
+    "services-ui.mjs": "d2289ac2a994a1597cbc907788c2a4511f2168974b2661d9e09d14ace2d3a9fb",
+    "ambient.mjs": "60d43e36aa90c15d4211aee5c05eb6b9bd311e6921876be63e8299ce3c200940",
+    "amounts.mjs": "f24fb83a9e0d4f8e479d901367bfdbbe40d27b76d6f08560162ecad95662203e",
+    "styles.css": "020d4aeee1fe677c8338ed291366188538db7f03f976670ab3951e1ab0b06da2",
+    "index.html": "0340dfbec2bef7ac0dc9393bd593e5e65f7f7a4c6af41c800ddca26718a8ad17",
+    "checkout.html": "4b3a74bf9a65647b16889c1e1e5fcba8c017feb6d05971b5ee5efd67c51f83cd"
+  },
+  "status": "pass",
+  "newPayments": 0
+}

@@ -13,3 +13,5 @@ Verified locally with synthetic API/wallet responses:
 - Docs/footer supported-assets links resolve to actual documentation, never wallet/product routes.
 
 Preview/live results use the same fixture checks against deployed frontend assets and are marked synthetic. Existing genuine paid-result recovery is verified separately using an authorized test account, without new payment. Real extension prompts on the new UI remain unverified.
+
+Final live anonymous source d05bea3: genuine HTTP catalogue/config requests, 5 and 10 USDC selection and wallet refresh, documentation anchor and responsive header pass without API stubs. The full connection/rejection/approval sequence remains simulated; real-wallet approval was not repeated in this release. Genuine already-paid recovery passed on the live backend with zero new payment.

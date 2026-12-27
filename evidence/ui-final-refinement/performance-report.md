@@ -63,3 +63,35 @@ Actual protected preview ed1ff6c, measured without concurrent acceptance/browser
 | /help | 2724 | 0.0112 |
 
 Range 2.524?3.108 seconds; target still not met consistently. A final heading-font/public-data preload pass is verified separately.
+
+## Final preview observations
+
+Final preload source d05bea3, fresh-context unthrottled desktop Chrome, no concurrent browser acceptance job.
+
+| Route | LCP ms | CLS |
+|---|---:|---:|
+| / | 4104 | 0.0117 |
+| /checkout | 2932 | 0.0030 |
+| /store | 3324 | 0.0036 |
+| /merchants | 2664 | 0.0068 |
+| /developers | 3080 | 0.0117 |
+| /services | 3084 | 0.0641 |
+| /help | 4660 | 0.0112 |
+
+Every route recorded exactly one /products and one /config resource request. The preload pass did not duplicate those public requests. Results remain variable and do not establish a reliable overall LCP improvement. **The requested LCP <2.5-second target remains unmet.** CLS remains below 0.1; field INP and low-end/mobile performance remain unverified. Further performance investigation is required.
+
+## Final live measurements
+
+Actual https://alio-sage.vercel.app, frontend d05bea3, unthrottled 1366?768 fresh Chrome contexts, one measurement per page, no concurrent browser verification.
+
+| Route | LCP ms | CLS |
+|---|---:|---:|
+| / | 3628 | 0.0117 |
+| /checkout | 3352 | 0.0030 |
+| /store | 4544 | 0.0036 |
+| /merchants | 3572 | 0.0068 |
+| /developers | 3756 | 0.0117 |
+| /services | 4704 | 0.0641 |
+| /help | 3488 | 0.0112 |
+
+Final live LCP: 3.352?4.704 seconds; the <2.5-second target remains incomplete. CLS is below 0.1 on every sampled route. Public data requests are not duplicated. No field INP result or mobile speed score is claimed.
