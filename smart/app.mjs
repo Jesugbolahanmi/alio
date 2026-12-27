@@ -129,6 +129,9 @@ function button(label, fn, light = false) {
       await fn();
     } catch (e) {
       clearInterval(timer);
+      if(wallet?.kind==='freighter'&&/Wallet account changed|Switch Freighter to Stellar Testnet/.test(e.message)){
+        view='wallet';display();msg(e.message);return;
+      }
       if (e.code === 'WALLET_SIGNATURE_REJECTED') {
         view = 'wallet';
         display();
@@ -279,6 +282,7 @@ function paymentDisplay() {
   button("Refresh balances", showBalances,true);
   fundButton();
   if (view === "wallet") {
+    if (wallet.kind === "freighter") button("Reconnect or switch wallet", connectFreighter, true);
     if (wallet.kind === "freighter" && savedDemo) button("Use saved test wallet", useSavedDemo, true);
     if (wallet.kind !== "freighter") button("Connect Freighter wallet", connectFreighter, true);
     button('Disconnect wallet',disconnectWallet,true);

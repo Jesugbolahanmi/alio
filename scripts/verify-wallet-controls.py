@@ -19,7 +19,7 @@ with sync_playwright() as p:
   else:raise AssertionError('No signing/submission allowed in mocked browser test: '+action)
   route.fulfill(json=value)
  page.route(origin+'/api',api);page.route(origin+'/api/external',lambda r:r.fulfill(json=[]))
- module='export const getNetworkDetails=async()=>({networkPassphrase:"Test SDF Network ; September 2015"});export const getAddress=async()=>({address:'+json.dumps(f['b'])+'});export const signTransaction=async()=>({error:{message:"Rejected in synthetic test"}});'
+ module='export const getNetworkDetails=async()=>({networkPassphrase:"Test SDF Network ; September 2015"});export const getAddress=async()=>({address:globalThis.__alioTestAccountChanged?"changed":'+json.dumps(f['b'])+'});export const signTransaction=async()=>{globalThis.__alioTestSignatureCalls=(globalThis.__alioTestSignatureCalls||0)+1;return {error:{message:"Rejected in synthetic test"}}};'
  page.route(origin+'/freighter.mjs',lambda r:r.fulfill(body=module,content_type='text/javascript'))
  page.goto(origin);page.get_by_role('heading',name=re.compile('Pay with what')).first.wait_for()
  page.evaluate('''async wallet=>{await new Promise((resolve,reject)=>{const o=indexedDB.open('alio-store-v5',1);o.onupgradeneeded=()=>o.result.createObjectStore('keys');o.onsuccess=()=>{const db=o.result,tx=db.transaction('keys','readwrite');tx.objectStore('keys').put(wallet,'active');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=reject;};o.onerror=reject;});}''',{'kind':'freighter','b':f['b'],'token':'0'*64})
@@ -32,6 +32,19 @@ with sync_playwright() as p:
  for width in [390,768,1440]:page.set_viewport_size({'width':width,'height':900});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.screenshot(path=str(out/('review-'+str(width)+'.png')),full_page=True)
  page.get_by_role('button',name='Cancel quote',exact=True).click();assert 'sign' not in calls
  page.reload();page.get_by_role('button',name='Review payment',exact=True).wait_for();page.get_by_role('button',name='Refresh balances',exact=True).click();cap=page.get_by_role('textbox',name='Maximum XLM to spend',exact=True);cap.fill('0.37');cap.blur();page.get_by_role('button',name='Review payment',exact=True).click();page.get_by_role('button',name='Sign and pay on Testnet',exact=True).click();page.get_by_text('Wallet signature cancelled or refused. No payment was submitted by Alio.',exact=True).wait_for();assert 'sign' not in calls
+ # A changed extension account must stop before signing and expose explicit recovery.
+ page.get_by_role('button',name='Review payment',exact=True).click()
+ signatures=page.evaluate('globalThis.__alioTestSignatureCalls||0')
+ page.evaluate('globalThis.__alioTestAccountChanged=true')
+ page.get_by_role('button',name='Sign and pay on Testnet',exact=True).click()
+ page.get_by_text('Wallet account changed. Reconnect and review a new payment quote.',exact=True).wait_for()
+ assert page.get_by_role('button',name='Reconnect or switch wallet',exact=True).is_visible()
+ assert page.get_by_role('button',name='Review payment',exact=True).is_visible()
+ assert page.get_by_role('button',name='Sign and pay on Testnet',exact=True).count()==0
+ assert page.evaluate('globalThis.__alioTestSignatureCalls||0')==signatures
+ assert 'sign' not in calls
+ page.screenshot(path=str(out/'changed-account-recovery.png'),full_page=True)
+ page.evaluate('globalThis.__alioTestAccountChanged=false')
  # Global control is available outside the wallet page, with keyboard dismissal.
  page.goto(origin+'/store');page.get_by_role('heading',name=re.compile('Explore')).first.wait_for()
  for width in [320,375,390,430,768,1024,1440]:
@@ -58,5 +71,5 @@ with sync_playwright() as p:
  page.reload();page.get_by_role('button',name='Connect my wallet',exact=True).wait_for();assert 'checkoutSubmit' not in calls
  browser.close()
 assert not errors
-report={'status':'pass','classification':'Synthetic API and wallet-cancellation browser fixtures; not real wallet acceptance or live payment','checks':['Historical QR purchase displays original 1 USDC despite current 5 USDC price','Readable source cap controls at mobile/tablet/desktop','Zero-USDC two-source review shows contributions, exact maximums, total and sponsored fee','Cancel quote makes no signing/submission request','Refresh restores the wallet screen','Global wallet menu fits seven widths and closes with Escape','Disconnect clears active session and retains saved demo recovery','Refresh remains disconnected','Hosted checkout disconnect clears its wallet and quote without payment submission','Rejected synthetic wallet prompt makes no submission request'],'errors':errors,'newPayments':0}
+report={'status':'pass','classification':'Synthetic API and wallet-cancellation browser fixtures; not real wallet acceptance or live payment','checks':['Historical QR purchase displays original 1 USDC despite current 5 USDC price','Readable source cap controls at mobile/tablet/desktop','Zero-USDC two-source review shows contributions, exact maximums, total and sponsored fee','Cancel quote makes no signing/submission request','Refresh restores the wallet screen','Global wallet menu fits seven widths and closes with Escape','Disconnect clears active session and retains saved demo recovery','Refresh remains disconnected','Hosted checkout disconnect clears its wallet and quote without payment submission','Rejected synthetic wallet prompt makes no submission request','Changed wallet account stops before signing, clears the stale review and exposes explicit reconnect'],'errors':errors,'newPayments':0}
 (out/'results.json').write_text(json.dumps(report,indent=2),encoding='utf-8');print(json.dumps(report))
