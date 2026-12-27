@@ -15,3 +15,7 @@ No deployment success is claimed until the hosted build commit, browser journeys
 - Historical production account order is absent in preview; genuine recovery remains to be verified on production.
 
 Production publication follows this verified preview. Rollback remains the prior ae62520 deployment above. Application frontend bytes are pinned by preview/release.json and will be compared on production.
+
+## First live verification
+
+Build 5b4e4b5a4c75f8933dbb2323efc96d6d3942e76d deployed as dpl_5HpYFu3fLgCmq7LZnix29Y2TLzKC. All nineteen grouped browser checks pass with 44 responsive cases at 320/390/430/1366 and all twenty product pages. Page errors and failed requests: zero. Exact commit, frontend digests, protected files and genuine historical protected re-download recovery pass. No new payment. First live LCP exceeded the requested target, prompting a small frontend startup follow-up; original measurements are retained.

@@ -1,0 +1,18 @@
+{
+  "origin": "https://alio-sage.vercel.app",
+  "build": {
+    "commit": "5b4e4b5a4c75f8933dbb2323efc96d6d3942e76d",
+    "builtAt": "2026-12-27T16:55:51.084Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  },
+  "status": "pass",
+  "checks": [
+    "Actual release commit verified",
+    "Historical INK order still verifiable",
+    "Existing wallet balances exclude INK",
+    "Historical protected product re-download matches digest"
+  ],
+  "historicalHash": "8a8aacb0eb0e65ee0a07918bb6baf0c0da041e079a5283abbdd797cfea65a9cc",
+  "newPayments": 0
+}

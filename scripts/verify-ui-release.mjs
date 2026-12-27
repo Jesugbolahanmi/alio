@@ -9,7 +9,8 @@ const products=await (await get('/products')).json();assert.equal(products.lengt
 const checks=['Exact deployed commit, Testnet, PostgreSQL and twenty-product catalogue'];
 for(const path of ['/smart/server.mjs','/.env','/.git/config',...products.flatMap(p=>['/bundles/'+p.sku+'.zip','/private/catalogue/'+p.sku+'.enc'])])assert.equal((await get(path)).status,404,path);
 assert.equal((await get('/api/worker')).status,401);checks.push('All public product ZIP/encrypted paths, private paths and unauthenticated worker denied');
-const digests={};for(const file of ['app.mjs','platform.mjs','routing.mjs','ui.css','checkout-app.mjs','checkout-demo.mjs','services-ui.mjs','ambient.mjs','amounts.mjs']){
- const response=await get('/'+file);assert.equal(response.status,200);const digest=b=>createHash('sha256').update(b).digest('hex'),local=digest(fs.readFileSync('smart/'+file)),remote=digest(Buffer.from(await response.arrayBuffer()));assert.equal(remote,local,file+' differs from reviewed source');digests[file]=remote;
-}checks.push('Nine deployed frontend module/stylesheet digests match reviewed local source byte for byte');
+const digests={};for(const file of ['app.mjs','platform.mjs','routing.mjs','ui.css','checkout-app.mjs','checkout-demo.mjs','services-ui.mjs','ambient.mjs','amounts.mjs','styles.css','index.html','checkout.html']){
+ const path=file==='index.html'?'/':file==='checkout.html'?'/pay/00000000-0000-4000-8000-000000000001':'/'+file;
+ const response=await get(path);assert.equal(response.status,200);const digest=b=>createHash('sha256').update(b).digest('hex'),local=digest(fs.readFileSync('smart/'+file)),remote=digest(Buffer.from(await response.arrayBuffer()));assert.equal(remote,local,file+' differs from reviewed source');digests[file]=remote;
+}checks.push('Twelve deployed frontend/HTML/stylesheet digests match reviewed local source byte for byte');
 const result={at:new Date().toISOString(),origin,build:config.build,checks,frontendDigests:digests,status:'pass',newPayments:0},out='evidence/ui-final-refinement/'+label;fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/release.json',JSON.stringify(result,null,2));console.log(JSON.stringify({status:'pass',origin,commit:config.build.commit,checks:checks.length,newPayments:0}));

@@ -1,0 +1,24 @@
+PASS J6 automatic meaningful demo, one instance, pause/resume/replay and four manual steps
+PASS J1/J13 field-guide 10 USDC survives wallet connect, refresh, Back/Forward and server-intent handoff; no automatic payment
+PASS J8 manual asset control and safe review cancellation preserve authorized invoice
+PASS J9 synthetic extension rejection, one approval, receipt and confirmed refresh without another submit
+PASS J10 pending checkout offers only reconciliation and Activity navigation
+PASS J13 empty wallet bypasses quote search and reconnect retains the exact authorized invoice
+PASS J2 simulated disposable setup retains field-guide 5 USDC; no purchase automatically approved
+PASS J3 exact Store product survives wallet connection
+PASS J4 generic header wallet selection is neutral
+PASS J5 footer supported-assets link opens actual documentation section
+PASS Developer copy feedback, code syntax and all documentation section anchors
+PASS J7 search/filter/sort survive product navigation; clear filters and semantic product links
+PASS J11 merchant guide, integration anchors and controlled checkout
+PASS J15 invalid product and unavailable service remain safe and non-purchasable
+PASS Responsive route matrix: 4 widths, eleven routes, visible Testnet and no page overflow
+PASS J12 mobile navigation Escape, Store, product, checkout and wallet selection
+PASS All twenty product pages retain title, price and protected-checkout action
+PASS J14 reduced motion keeps static first frame and accessible manual steps
+PASS 200-percent equivalent reflow and keyboard focus check
+{
+  "checks": 19,
+  "layoutCases": 44,
+  "errors": []
+}

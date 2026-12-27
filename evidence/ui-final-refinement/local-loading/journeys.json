@@ -1,0 +1,376 @@
+{
+  "origin": "http://127.0.0.1:4322",
+  "classification": "Synthetic wallet/API fixtures; actual deployed static assets cached once in the acceptance harness; no new blockchain or supplier transactions",
+  "checks": [
+    "J6 automatic meaningful demo, one instance, pause/resume/replay and four manual steps",
+    "J1/J13 field-guide 10 USDC survives wallet connect, refresh, Back/Forward and server-intent handoff; no automatic payment",
+    "J8 manual asset control and safe review cancellation preserve authorized invoice",
+    "J9 synthetic extension rejection, one approval, receipt and confirmed refresh without another submit",
+    "J10 pending checkout offers only reconciliation and Activity navigation",
+    "J13 empty wallet bypasses quote search and reconnect retains the exact authorized invoice",
+    "J2 simulated disposable setup retains field-guide 5 USDC; no purchase automatically approved",
+    "J3 exact Store product survives wallet connection",
+    "J4 generic header wallet selection is neutral",
+    "J5 footer supported-assets link opens actual documentation section",
+    "Developer copy feedback, code syntax and all documentation section anchors",
+    "J7 search/filter/sort survive product navigation; clear filters and semantic product links",
+    "J11 merchant guide, integration anchors and controlled checkout",
+    "J15 invalid product and unavailable service remain safe and non-purchasable",
+    "Responsive route matrix: 4 widths, eleven routes, visible Testnet and no page overflow",
+    "J12 mobile navigation Escape, Store, product, checkout and wallet selection",
+    "All twenty product pages retain title, price and protected-checkout action",
+    "J14 reduced motion keeps static first frame and accessible manual steps",
+    "200-percent equivalent reflow and keyboard focus check"
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "route": "/",
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "route": "/checkout",
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "route": "/#wallet",
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "route": "/store",
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "route": "/store/products/focus",
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "route": "/activity",
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "route": "/merchants",
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "route": "/developers",
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "route": "/services",
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "route": "/help",
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "route": "/gift-cards",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/checkout",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/#wallet",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/store",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/store/products/focus",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/activity",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/merchants",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/developers",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/services",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/help",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/gift-cards",
+      "noOverflow": true
+    },
+    {
+      "width": 430,
+      "route": "/",
+      "noOverflow": true
+    },
+    {
+      "width": 430,
+      "route": "/checkout",
+      "noOverflow": true
+    },
+    {
+      "width": 430,
+      "route": "/#wallet",
+      "noOverflow": true
+    },
+    {
+      "width": 430,
+      "route": "/store",
+      "noOverflow": true
+    },
+    {
+      "width": 430,
+      "route": "/store/products/focus",
+      "noOverflow": true
+    },
+    {
+      "width": 430,
+      "route": "/activity",
+      "noOverflow": true
+    },
+    {
+      "width": 430,
+      "route": "/merchants",
+      "noOverflow": true
+    },
+    {
+      "width": 430,
+      "route": "/developers",
+      "noOverflow": true
+    },
+    {
+      "width": 430,
+      "route": "/services",
+      "noOverflow": true
+    },
+    {
+      "width": 430,
+      "route": "/help",
+      "noOverflow": true
+    },
+    {
+      "width": 430,
+      "route": "/gift-cards",
+      "noOverflow": true
+    },
+    {
+      "width": 1366,
+      "route": "/",
+      "noOverflow": true
+    },
+    {
+      "width": 1366,
+      "route": "/checkout",
+      "noOverflow": true
+    },
+    {
+      "width": 1366,
+      "route": "/#wallet",
+      "noOverflow": true
+    },
+    {
+      "width": 1366,
+      "route": "/store",
+      "noOverflow": true
+    },
+    {
+      "width": 1366,
+      "route": "/store/products/focus",
+      "noOverflow": true
+    },
+    {
+      "width": 1366,
+      "route": "/activity",
+      "noOverflow": true
+    },
+    {
+      "width": 1366,
+      "route": "/merchants",
+      "noOverflow": true
+    },
+    {
+      "width": 1366,
+      "route": "/developers",
+      "noOverflow": true
+    },
+    {
+      "width": 1366,
+      "route": "/services",
+      "noOverflow": true
+    },
+    {
+      "width": 1366,
+      "route": "/help",
+      "noOverflow": true
+    },
+    {
+      "width": 1366,
+      "route": "/gift-cards",
+      "noOverflow": true
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "navigationRetries": [],
+  "actions": [
+    {
+      "action": "demoCheckout",
+      "limit": "10"
+    },
+    {
+      "action": "checkoutInfo",
+      "limit": null
+    },
+    {
+      "action": "balances",
+      "limit": null
+    },
+    {
+      "action": "checkoutQuote",
+      "limit": null
+    },
+    {
+      "action": "checkoutInfo",
+      "limit": null
+    },
+    {
+      "action": "balances",
+      "limit": null
+    },
+    {
+      "action": "checkoutInfo",
+      "limit": null
+    },
+    {
+      "action": "balances",
+      "limit": null
+    },
+    {
+      "action": "checkoutQuote",
+      "limit": null
+    },
+    {
+      "action": "checkoutInfo",
+      "limit": null
+    },
+    {
+      "action": "balances",
+      "limit": null
+    },
+    {
+      "action": "checkoutQuote",
+      "limit": null
+    },
+    {
+      "action": "checkoutSubmit",
+      "limit": null
+    },
+    {
+      "action": "checkoutInfo",
+      "limit": null
+    },
+    {
+      "action": "checkoutInfo",
+      "limit": null
+    },
+    {
+      "action": "checkoutInfo",
+      "limit": null
+    },
+    {
+      "action": "status",
+      "limit": null
+    },
+    {
+      "action": "activity",
+      "limit": null
+    },
+    {
+      "action": "checkoutInfo",
+      "limit": null
+    },
+    {
+      "action": "balances",
+      "limit": null
+    },
+    {
+      "action": "checkoutInfo",
+      "limit": null
+    },
+    {
+      "action": "balances",
+      "limit": null
+    },
+    {
+      "action": "checkoutQuote",
+      "limit": null
+    },
+    {
+      "action": "status",
+      "limit": null
+    },
+    {
+      "action": "balances",
+      "limit": null
+    },
+    {
+      "action": "setup",
+      "limit": null
+    },
+    {
+      "action": "sign",
+      "limit": null
+    },
+    {
+      "action": "status",
+      "limit": null
+    },
+    {
+      "action": "balances",
+      "limit": null
+    },
+    {
+      "action": "status",
+      "limit": null
+    },
+    {
+      "action": "balances",
+      "limit": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-27T16:57:23.592Z",
+  "origin": "https://alio-sage.vercel.app",
+  "build": {
+    "commit": "5b4e4b5a4c75f8933dbb2323efc96d6d3942e76d",
+    "builtAt": "2026-12-27T16:55:51.084Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  },
+  "checks": [
+    "Exact deployed commit, Testnet, PostgreSQL and twenty-product catalogue",
+    "All public product ZIP/encrypted paths, private paths and unauthenticated worker denied",
+    "Nine deployed frontend module/stylesheet digests match reviewed local source byte for byte"
+  ],
+  "frontendDigests": {
+    "app.mjs": "9b0baeaa35015a8c80fcd10b6167e15ee0ab6f7d1622f0ab0d39f42b4e1e448b",
+    "platform.mjs": "da8c9990e6494bcf7ba020e49a55f11a7c52b63738f5d53ed09341862a68605c",
+    "routing.mjs": "d712abb738cb83e0425f7dbf15b440ed4cd55af0f37e1af37dd565806c25196d",
+    "ui.css": "f23f745c0511ccc26c9d3e80e53dc32d1c6a1fcd268ace7e55bc9edda7b6fe98",
+    "checkout-app.mjs": "d68210e86eaceb5d4ee71701688479b865ddab09a70cfa6746f28068bdcd6a66",
+    "checkout-demo.mjs": "3b1063f57c7dad2a5a15d3d52866a00b37d17041683f5b79d2e6bb16807ab4d7",
+    "services-ui.mjs": "d2289ac2a994a1597cbc907788c2a4511f2168974b2661d9e09d14ace2d3a9fb",
+    "ambient.mjs": "60d43e36aa90c15d4211aee5c05eb6b9bd311e6921876be63e8299ce3c200940",
+    "amounts.mjs": "f24fb83a9e0d4f8e479d901367bfdbbe40d27b76d6f08560162ecad95662203e"
+  },
+  "status": "pass",
+  "newPayments": 0
+}

@@ -31,3 +31,19 @@ Same unthrottled fresh-context method, protected Vercel preview. Single samples,
 | /help | 2840 | 0.0112 |
 
 Hosted LCP (2.5?4.1 seconds in this run) is materially slower than local. Further network/SDK loading optimization remains a limitation; no perfect performance score is claimed.
+
+## First live measurements, before startup refinement
+
+Fresh contexts during concurrent release/browser verification, same desktop/network conditions.
+
+| Route | LCP ms | CLS |
+|---|---:|---:|
+| / | 4372 | 0.0117 |
+| /checkout | 4712 | 0.0030 |
+| /store | 4136 | 0.0036 |
+| /merchants | 5428 | 0.0068 |
+| /developers | 3672 | 0.0117 |
+| /services | 5676 | 0.0641 |
+| /help | 4548 | 0.0112 |
+
+LCP target of 2.5 seconds was missed. This prompted parallel public startup requests, early SDK/module/font hints and font-display swap. These affect loading only; financial APIs and transaction construction stay unchanged. Results after this refinement are measured separately. CLS remains below 0.1. INP remains unestablished.
