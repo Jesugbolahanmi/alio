@@ -90,3 +90,37 @@ test('a previously ready record cannot bypass a current non-settled payment stat
  const r=await f.invoke('/download',{owned:true});assert.equal(r.status,409);assert.doesNotMatch(r.body,/Download field guide/);assert.match(r.body,/Checking your payment/);
 });
 
+
+test('Fieldwork home presents one priced guide and preserves saved orders without contacting Alio',async()=>{
+ const f=setup();
+ const fresh=await f.invoke('/');
+ assert.match(fresh.body,/Digital download · TXT/);
+ assert.match(fresh.body,/0.03 test USDC/);
+ assert.match(fresh.body,/Check existing order/);
+ assert.match(fresh.body,/action="\/buy"/);
+ assert.doesNotMatch(fresh.body,/<script/);
+ const returning=await f.invoke('/',{owned:true});
+ assert.match(returning.body,/View my order/);
+ assert.doesNotMatch(returning.body,/action="\/buy"|private-existing-token/);
+ assert(!returning.body.includes(f.reference));
+ f.config.checkoutEnabled=false;
+ assert.doesNotMatch((await f.invoke('/')).body,/action="\/buy"/);
+ assert.equal(f.calls.length,0);
+});
+test('recovery keeps private-code and wallet forms, with no payment requested',async()=>{
+ const f=setup();
+ const {body}=await f.invoke('/order');
+ assert.match(body,/name="token" type="password"/);
+ assert.match(body,/id="wallet-recovery" method="post"/);
+ assert.match(body,/name="transactionHash"/);
+ assert.match(body,/src="\/recovery-client.mjs"/);
+ assert.doesNotMatch(body,/action="\/buy"|href="\/download"/);
+ assert.equal(f.calls.length,0);
+});
+test('an unfamiliar provider state offers status refresh instead of checkout or download',async()=>{
+ const f=setup();
+ f.intent.status='PROVIDER_PENDING';
+ const {body}=await f.invoke('/order',{owned:true});
+ assert.match(body,/Refresh status/);
+ assert.doesNotMatch(body,/private-existing-token|href="\/download"|action="\/buy"/);
+});

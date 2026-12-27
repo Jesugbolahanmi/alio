@@ -1,6 +1,6 @@
 import {randomBytes,randomUUID,createHash,createHmac,timingSafeEqual} from 'node:crypto';
 import {Keypair,Networks} from '@stellar/stellar-sdk';
-import {html,button,refresh,recoveryForm,orderView} from './views.mjs';
+import {storefront,html,button,refresh,recoveryForm,orderView} from './views.mjs';
 
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const equal=(a,b)=>typeof a==='string'&&typeof b==='string'&&timingSafeEqual(Buffer.from(hash(a)),Buffer.from(hash(b)));
@@ -163,7 +163,11 @@ export function createApplication({store,api,verify,config,now=Date.now,assets={
     if(path==='/order/status')return json(200,{state:ready?'ready':r.intent.status,terminal:ready||['FAILED','EXPIRED','CANCELLED','CREATED','QUOTED'].includes(r.intent.status)});
     return send(200,orderView(order,r.intent));
    }
-   if(path==='/'&&req.method==='GET')return send(200,html('Interview field guide',`<h1>Better questions.<br>Useful conversations.</h1><p>A practical interview worksheet for product teams, researchers and curious builders.</p><article><small>FIELD GUIDE / TEXT DOWNLOAD</small><h2>Make your next conversation count.</h2><p>Five interview prompts, a preparation checklist and a synthesis worksheet. Re-download it after your payment is verified.</p><p><b>0.03 test USDC</b></p><form method="post" action="/buy"><button${config.checkoutEnabled?'':' disabled'}>Pay with Alio</button></form><a href="/order">Check existing order</a>${config.checkoutEnabled?'':'<p>Public checkout is awaiting acceptance verification.</p>'}</article>`));
+   if(path==='/'&&req.method==='GET'){
+    // A returning buyer should see their saved order before any fresh payment action.
+    const saved=await currentOrder(req);
+    return send(200,storefront(config.checkoutEnabled,Boolean(saved)));
+   }
    return send(404,html('Not found','<h1>Page not found.</h1>'+button('Return to Fieldwork','/')));
   }catch(e){
    // Never log customer references, request bodies, signatures, recovery codes or credentials.
