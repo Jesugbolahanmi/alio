@@ -651,7 +651,7 @@ function renderShelf(selectFirst=false){
  $('#prev').hidden=pageNo===0;$('#next').hidden=pageNo+1>=pages;
  if(!list.length){nav.innerHTML='<div class="empty"><h2>No matching products</h2><p>Try another term or clear your filters.</p><button id="clear-search" class="dark">Clear filters</button></div>';$('#clear-search').onclick=()=>{$('#search').value='';$('#category').value='All';renderShelf();renderChips()}}
  for(const p of list.slice(pageNo*6,pageNo*6+6)){
-  const el=document.createElement('button');el.className="pick";el.dataset.sku=p.sku;el.setAttribute("aria-pressed",String(p.sku===product().sku));el.append(artwork(p));const name=textBlock(el,p.title,'div');name.className='card-title';textBlock(name,formatUSDC(productPrice(p),{testnet:false}),'b').className='price';textBlock(el,(paid(p)?'Purchased · ':'')+p.category+' / '+p.format,'div').className='card-meta';
+  const el=document.createElement('button');el.className="pick";el.dataset.sku=p.sku;el.setAttribute("aria-pressed",String(p.sku===product().sku));el.append(artwork(p));const copy=textBlock(el,'','div');copy.className='card-copy';const name=textBlock(copy,'','div');name.className='card-title';textBlock(name,p.title,'span').className='card-name';textBlock(name,formatUSDC(productPrice(p),{testnet:false}),'b').className='price';textBlock(copy,(paid(p)?'Purchased · ':'')+p.category+' / '+p.format,'div').className='card-meta';
   el.onclick=()=>{location.hash='product/'+p.sku};nav.append(el)
  }
 }
@@ -727,8 +727,8 @@ function artwork(p){
 }
 function card(p){
  const a=document.createElement('a');a.className='product-card';a.href='#product/'+p.sku;a.append(artwork(p));
- const title=textBlock(a,p.title,'div');title.className='card-title';textBlock(title,formatUSDC(productPrice(p),{testnet:false}),'b').className='price';
- textBlock(a,p.category+' / '+p.format,'div').className='card-meta';return a;
+ const copy=textBlock(a,'','div');copy.className='card-copy';const title=textBlock(copy,'','div');title.className='card-title';textBlock(title,p.title,'span').className='card-name';textBlock(title,formatUSDC(productPrice(p),{testnet:false}),'b').className='price';
+ textBlock(copy,p.category+' / '+p.format,'div').className='card-meta';return a;
 }
 function display(){
  if(['wallet','checkout'].includes(view)&&state.orders.some(o=>o.sku===product()?.sku))view='order';

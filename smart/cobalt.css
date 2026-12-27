@@ -88,3 +88,14 @@ button:active,.btn:active{transform:translateY(1px)}
 @media(max-width:700px){.hosted-checkout main>h1{font-size:25px}.hosted-checkout main>.lead{margin:4px 0 18px}.hosted-checkout #merchant{padding:16px 20px}.hosted-checkout #merchant>p{margin:5px 0}.hosted-checkout #merchant>small{display:block;margin-top:8px}.hosted-checkout #merchant h2{font-size:20px}.hosted-checkout #merchant details summary{min-height:28px}.hosted-checkout .payment-settlement{padding:12px;margin-top:10px}.hosted-checkout .payment-settlement strong{font-size:20px}}
 
 @media(max-width:700px){.hosted-checkout main>h1,.hosted-checkout main>.lead{display:none}.hosted-checkout .quote-leg{gap:2px;padding:9px 0}.hosted-checkout #checkout-details p{margin:4px 0}.hosted-checkout #merchant h2{margin:4px 0}.hosted-checkout #merchant details{margin:4px 0 0}.hosted-checkout .checkout-actions{box-shadow:0 -8px 12px #ffffffee}.hosted-checkout .quote-clock{margin-top:10px!important}}
+
+/* Product text must remain inside a padded card at every grid width. */
+.product-card,.pick{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;height:100%;background:#fff;border:1px solid var(--border);border-radius:18px;padding:0;min-width:0;text-align:left;white-space:normal}
+.product-card>.artwork,.pick>.artwork{flex-shrink:0;width:100%;border-radius:17px 17px 0 0}
+.card-copy{padding:16px;min-width:0;flex:1}
+.card-copy .card-title{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px 12px;margin:0 0 8px;line-height:1.35}
+.card-name{min-width:0;overflow-wrap:anywhere}.card-copy .price{line-height:1.6;align-self:start}.card-copy .card-meta{line-height:1.55;overflow-wrap:anywhere}
+@media(max-width:767px){.product-card,.pick{border-radius:14px}.product-card>.artwork,.pick>.artwork{border-radius:13px 13px 0 0}.card-copy{padding:12px}.card-copy .card-title{grid-template-columns:minmax(0,1fr);gap:6px;font-size:16px}.card-copy .price{justify-self:start;font-size:13px}.card-copy .card-meta{font-size:12px}.product-grid{gap:18px 14px}}
+
+.product-card>.tile,.pick>.tile{width:100%;min-width:0;min-height:0;aspect-ratio:2.13;overflow:hidden;flex-shrink:0;border-radius:17px 17px 0 0}.product-card>.tile svg,.pick>.tile svg{display:block;width:70%;height:auto;max-height:100%}.product-card>.tile em,.pick>.tile em{display:block;min-width:0;max-width:100%;padding:8px 12px;font-size:clamp(11px,1.5vw,18px);line-height:1.2;overflow-wrap:anywhere;text-align:center}
+@media(max-width:767px){.product-card>.tile,.pick>.tile{border-radius:13px 13px 0 0}}

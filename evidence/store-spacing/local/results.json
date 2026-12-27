@@ -1,0 +1,43 @@
+{
+  "origin": "http://127.0.0.1:4320",
+  "checks": [
+    {
+      "width": 320,
+      "allProducts": 20,
+      "containedWithPadding": true
+    },
+    {
+      "width": 390,
+      "allProducts": 20,
+      "containedWithPadding": true
+    },
+    {
+      "width": 430,
+      "allProducts": 20,
+      "containedWithPadding": true
+    },
+    {
+      "width": 768,
+      "allProducts": 20,
+      "containedWithPadding": true
+    },
+    {
+      "width": 1024,
+      "allProducts": 20,
+      "containedWithPadding": true
+    },
+    {
+      "width": 1440,
+      "allProducts": 20,
+      "containedWithPadding": true
+    },
+    {
+      "longUnbrokenTitleAndFormat": "pass"
+    },
+    {
+      "relatedCardsAndProductNavigation": "pass"
+    }
+  ],
+  "errors": [],
+  "payments": 0
+}
