@@ -41,8 +41,8 @@ export function createPaymentDemo(){
  const target=el('div',undefined,'demo-target');target.append(el('span','Merchant gets'),el('strong','10 USDC'));combine.append(sources,svg,target);panels[1].append(combine);
  const approval=el('span','✓ Review and approve','demo-approval');panels[2].append(approval);
  const done=el('div',undefined,'demo-done'),check=el('span','✓','demo-check'),doneCopy=el('div');doneCopy.append(el('p','Example complete'),el('strong','10 USDC'),el('small','No funds moved.'));done.append(check,doneCopy);panels[3].append(done);
- const controls=el('div',undefined,'demo-controls'),toggle=el('button','Pause'),replay=el('button','↻ Replay'),count=el('span','1 of 4');toggle.type=replay.type='button';toggle.setAttribute('aria-label','Pause payment demonstration');replay.setAttribute('aria-label','Replay payment demonstration');controls.append(toggle,replay,count);root.append(controls);
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');let elapsed=0,previous=null,frameId=0,visible=false,userPaused=false,destroyed=false,lastStage=-1;
+ const controls=el('div',undefined,'demo-controls'),toggle=el('button','Play demo'),replay=el('button','↻ Replay'),count=el('span','1 of 4');toggle.type=replay.type='button';toggle.setAttribute('aria-label','Pause payment demonstration');replay.setAttribute('aria-label','Replay payment demonstration');controls.append(toggle,replay,count);root.append(controls);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');let elapsed=0,previous=null,frameId=0,visible=false,userPaused=true,destroyed=false,lastStage=-1;
  function paint(){const f=demoFrame(elapsed);root.dataset.elapsed=String(Math.round(f.elapsed));root.dataset.stage=STAGES[f.stage].toLowerCase();
   if(lastStage!==f.stage){count.textContent=(f.stage+1)+' of 4';panels.forEach((p,i)=>p.setAttribute('aria-hidden',String(i!==f.stage)));stepButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===f.stage)));lastStage=f.stage}
   bars.forEach((b,i)=>b.style.transform=`scaleX(${f.progress[i]})`);
@@ -55,8 +55,8 @@ export function createPaymentDemo(){
  }
  function shouldRun(){return !destroyed&&visible&&!document.hidden&&!userPaused&&!reduced.matches}
  function tick(now){frameId=0;if(!shouldRun()){previous=null;return}if(previous!==null)elapsed=(elapsed+now-previous)%DURATION;previous=now;paint();frameId=requestAnimationFrame(tick)}
- function schedule(){cancelAnimationFrame(frameId);frameId=0;previous=null;root.dataset.playing=String(shouldRun());if(shouldRun())frameId=requestAnimationFrame(tick);toggle.textContent=reduced.matches?'Play steps manually':userPaused?'Resume':'Pause';toggle.disabled=reduced.matches;toggle.setAttribute('aria-label',reduced.matches?'Play steps manually':userPaused?'Resume payment demonstration':'Pause payment demonstration')}
- toggle.onclick=()=>{userPaused=!userPaused;schedule()};replay.onclick=()=>{elapsed=0;paint();schedule()};stepButtons.forEach((b,i)=>b.onclick=()=>{elapsed=starts[i]+200;paint();schedule()});
+ function schedule(){cancelAnimationFrame(frameId);frameId=0;previous=null;root.dataset.playing=String(shouldRun());if(shouldRun())frameId=requestAnimationFrame(tick);toggle.textContent=reduced.matches?'Play steps manually':userPaused?'Play demo':'Pause';toggle.disabled=reduced.matches;toggle.setAttribute('aria-label',reduced.matches?'Play steps manually':userPaused?'Play payment demonstration':'Pause payment demonstration')}
+ toggle.onclick=()=>{userPaused=!userPaused;schedule()};replay.onclick=()=>{elapsed=0;userPaused=false;paint();schedule()};stepButtons.forEach((b,i)=>b.onclick=()=>{elapsed=starts[i]+200;paint();schedule()});
  const visibility=()=>schedule(),motion=()=>{paint();schedule()};document.addEventListener('visibilitychange',visibility);reduced.addEventListener('change',motion);
  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()},{threshold:.1});observer.observe(root);paint();schedule();
  return {element:root,destroy(){destroyed=true;cancelAnimationFrame(frameId);observer.disconnect();document.removeEventListener('visibilitychange',visibility);reduced.removeEventListener('change',motion);toggle.onclick=replay.onclick=null;stepButtons.forEach(b=>b.onclick=null)}};

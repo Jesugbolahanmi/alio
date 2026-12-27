@@ -77,6 +77,7 @@ async function quote({buyer,merchant,settlement,total,sponsor,approved,preferenc
   sdkAsset(settlement);amount(total);
   check(Number.isSafeInteger(ttl)&&ttl>=15&&ttl<=180,'Invalid quote lifetime');
   const data=snapshotData??await snapshot(buyer,merchant,approved);
+  check(data.rows.some(row=>row.eligible&&amount(row.spendable)>0n),'Your wallet has no spendable assets. Fund your Testnet wallet or reconnect a funded wallet.');
   const fee=String(data.ledger.base_fee_in_stroops);
   check(/^\d+$/.test(fee)&&BigInt(fee)>=100n&&BigInt(fee)<=1000n,'Network minimum fee exceeds sponsorship policy');
   const capacity=receivingCapacity(data.seller,settlement);

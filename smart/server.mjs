@@ -37,7 +37,7 @@ import {
   inventory,
 } from "./engine.mjs";
 import { requireThat } from "./review.mjs";
-const port = 4319,
+const port = Number(process.env.PORT || 4319),
   origin = (process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_URL?'https://'+process.env.VERCEL_URL:process.env.ALIO_ORIGIN) || "http://127.0.0.1:" + port,
   dir = ".alio-market";
 if(process.env.VERCEL_ENV==='preview')process.env.ALIO_ORIGIN=origin;
