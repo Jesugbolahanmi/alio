@@ -15,3 +15,19 @@ Fresh-context, unthrottled desktop Chrome, 1366?768, localhost. Values are Perfo
 No new runtime dependency or framework was introduced. Background motion runs on transform/opacity, pauses while hidden and respects reduced motion; demo is independent of wallet/network. Only actual wallet summary requests balances after connection. Hosted results are retained separately in preview/browser-audit.json and production/browser-audit.json when measured.
 
 INP was not established: these brief runs do not provide representative real-user interaction data. CPU/bandwidth throttling, low-end phones and field performance remain unverified. Local numbers do not predict hosted latency.
+
+## Actual preview measurements
+
+Same unthrottled fresh-context method, protected Vercel preview. Single samples, not field percentiles.
+
+| Route | LCP ms | CLS |
+|---|---:|---:|
+| / | 3016 | 0.0118 |
+| /checkout | 2476 | 0.0030 |
+| /store | 2892 | 0.0036 |
+| /merchants | 4140 | 0.0068 |
+| /developers | 2868 | 0.0118 |
+| /services | 2968 | 0.0641 |
+| /help | 2840 | 0.0112 |
+
+Hosted LCP (2.5?4.1 seconds in this run) is materially slower than local. Further network/SDK loading optimization remains a limitation; no perfect performance score is claimed.

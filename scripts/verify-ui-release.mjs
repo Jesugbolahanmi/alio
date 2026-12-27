@@ -1,0 +1,15 @@
+// Read-only hosted release checks. Never creates an order or submits a payment.
+import fs from 'node:fs';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+const origin=process.env.ALIO_TEST_ORIGIN,expected=process.env.ALIO_EXPECT_COMMIT,label=process.env.ALIO_TEST_LABEL;
+assert(origin&&/^[a-f0-9]{40}$/.test(expected||'')&&/^[a-z-]+$/.test(label||''),'Explicit origin, full commit and evidence label required');
+const headers=process.env.ALIO_PREVIEW_ACCESS_FILE?{'x-vercel-protection-bypass':JSON.parse(fs.readFileSync(process.env.ALIO_PREVIEW_ACCESS_FILE)).secret}:{};
+const get=async path=>{for(let i=0;i<3;i++)try{return await fetch(origin+path,{headers,signal:AbortSignal.timeout(30000)})}catch{if(i===2)throw Error('Read-only request failed: '+path)}};
+const config=await (await get('/config')).json();assert.equal(config.network,'testnet');assert.equal(config.storage,'postgresql');assert.equal(config.build.commit,expected);
+const products=await (await get('/products')).json();assert.equal(products.length,20);
+const checks=['Exact deployed commit, Testnet, PostgreSQL and twenty-product catalogue'];
+for(const path of ['/smart/server.mjs','/.env','/.git/config',...products.flatMap(p=>['/bundles/'+p.sku+'.zip','/private/catalogue/'+p.sku+'.enc'])])assert.equal((await get(path)).status,404,path);
+assert.equal((await get('/api/worker')).status,401);checks.push('All public product ZIP/encrypted paths, private paths and unauthenticated worker denied');
+const digests={};for(const file of ['app.mjs','platform.mjs','routing.mjs','ui.css','checkout-app.mjs','checkout-demo.mjs','services-ui.mjs','ambient.mjs','amounts.mjs']){
+ const response=await get('/'+file);assert.equal(response.status,200);const digest=b=>createHash('sha256').update(b).digest('hex'),local=digest(fs.readFileSync('smart/'+file)),remote=digest(Buffer.from(await response.arrayBuffer()));assert.equal(remote,local,file+' differs from reviewed source');digests[file]=remote;
+}checks.push('Nine deployed frontend module/stylesheet digests match reviewed local source byte for byte');
+const result={at:new Date().toISOString(),origin,build:config.build,checks,frontendDigests:digests,status:'pass',newPayments:0},out='evidence/ui-final-refinement/'+label;fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/release.json',JSON.stringify(result,null,2));console.log(JSON.stringify({status:'pass',origin,commit:config.build.commit,checks:checks.length,newPayments:0}));

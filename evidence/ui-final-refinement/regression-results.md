@@ -7,3 +7,5 @@ Local browser acceptance: local/journeys.json contains 19 grouped checks, includ
 Build validates all twenty deliverable products and their catalogue digests. Scope verification pins financial source hashes and confirms unfinished four-asset worktree status and tracked diff remain identical. Only smart/server.mjs change is a static stylesheet mapping. No financial calculations, routes or verification modules changed.
 
 Actual hosted read-only checks and existing paid re-download recovery are recorded separately. No new chain/supplier purchase is needed for this UI release. A fresh physical Freighter/Varial rejection/approval is unverified in this release; earlier user acceptance is historical evidence only.
+
+Preview: all nineteen groups, 154 cases and twenty products pass against actual deployed frontend files. Final run has zero page errors/failed requests/retries; initial network timeout findings are documented in preview/verification-notes.md. Latest local harness confirmation also passes nineteen groups and 44 cases.

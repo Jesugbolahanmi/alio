@@ -3,14 +3,30 @@ import os,sys,json,re,time,subprocess
 from pathlib import Path
 sys.path.insert(0,str(Path('.python').resolve()))
 from playwright.sync_api import sync_playwright,expect
+expect.set_options(timeout=30000)
 origin=os.getenv('ALIO_TEST_ORIGIN','http://127.0.0.1:4322');label=os.getenv('ALIO_TEST_LABEL','local');out=Path('evidence/ui-final-refinement')/label;out.mkdir(parents=True,exist_ok=True)
-subprocess.run(['node','scripts/prepare-ui-final-fixture.mjs'],check=True);f=json.loads(Path('.alio-ui-final-fixture.json').read_text());checks=[];errors=[];failed=[];actions=[];layout=[]
+subprocess.run(['node','scripts/prepare-ui-final-fixture.mjs'],check=True);f=json.loads(Path('.alio-ui-final-fixture.json').read_text());checks=[];errors=[];failed=[];actions=[];layout=[];navigation_retries=[]
 headers={}
 if os.getenv('ALIO_PREVIEW_ACCESS_FILE'):headers['x-vercel-protection-bypass']=json.loads(Path(os.environ['ALIO_PREVIEW_ACCESS_FILE']).read_text())['secret']
 def passed(text):checks.append(text);print('PASS '+text,flush=True)
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe',headless=True)
  ctx=b.new_context(viewport={'width':1366,'height':768},extra_http_headers=headers,permissions=['clipboard-read','clipboard-write']);page=ctx.new_page();page.set_default_timeout(30000);page.on('pageerror',lambda e:errors.append(str(e)));page.on('requestfailed',lambda r:failed.append(r.url.split('?')[0]) if 'ERR_ABORTED' not in (r.failure or '') else None)
+ # Playwright routing disables HTTP cache. Cache actual deployed static bytes in this
+ # acceptance harness; uncached performance is measured by audit-ui-final.py.
+ static_assets={}
+ def static_response(route):
+  url=route.request.url
+  if url not in static_assets:
+   for attempt in range(3):
+    try:
+     response=route.fetch(timeout=30000,max_retries=1);data=response.body();static_assets[url]={'status':response.status,'headers':{k:v for k,v in response.headers.items() if k not in ['content-encoding','content-length']},'body':data};break
+    except Exception:
+     navigation_retries.append({'route':url.split(origin)[-1],'reason':'Static asset transfer timeout; no financial request'})
+     if attempt==2:raise AssertionError('Deployed static asset transfer failed: '+url.split(origin)[-1]) from None
+  route.fulfill(**static_assets[url])
+ ctx.route(re.compile(r'\.(?:mjs|js|css|woff2|png|svg|webp|jpg|ico)(?:\?.*)?$'),static_response)
+
  state={'connected':False,'invoiceStatus':'CREATED','amount':'1','reject':False,'empty':False,'setup':None}
  def wallet_state():return {**f['state'],'b':f['b'],'orders':[],'status':'ready' if state['connected'] else 'new','mode':'external'}
  def api(route):
@@ -34,10 +50,14 @@ with sync_playwright() as p:
  stub='export async function isConnected(){return {isConnected:true}};export async function requestAccess(){return {address:'+json.dumps(f['b'])+'}};export async function getNetworkDetails(){return {networkPassphrase:StellarSdk.Networks.TESTNET}};export async function getAddress(){return {address:'+json.dumps(f['b'])+'}};export async function signMessage(){return {signedMessage:"AA==",signerAddress:'+json.dumps(f['b'])+'}};export async function signTransaction(xdr){const q=Object.values('+json.dumps(f['quotes'])+').find(q=>q.xdr===xdr);return window.rejectSignature?{error:"Rejected"}:{signedTxXdr:q.signed,signerAddress:'+json.dumps(f['b'])+'}}'
  page.route(origin+'/freighter.mjs',lambda r:r.fulfill(content_type='text/javascript',body=stub))
  def go(path):
-  try:
-   page.goto(origin+path,wait_until='domcontentloaded');page.locator('#boot-state').wait_for(state='hidden') if not path.startswith('/pay/') else None
-  except Exception:
-   print(json.dumps({'route':path,'viewport':page.viewport_size,'errors':errors,'failedRequests':failed}),flush=True);raise
+  for attempt in range(2):
+   try:
+    page.goto(origin+path,wait_until='domcontentloaded',timeout=45000);page.locator('#boot-state').wait_for(state='hidden') if not path.startswith('/pay/') else None
+    return
+   except Exception:
+    if attempt==0:
+     navigation_retries.append({'route':path,'viewport':page.viewport_size,'reason':'Read-only navigation did not become ready within timeout'});continue
+    print(json.dumps({'route':path,'viewport':page.viewport_size,'errors':errors,'failedRequests':failed}),flush=True);raise
  def clean_wallet():
   state['connected']=False;page.evaluate("async()=>{await new Promise(resolve=>{const r=indexedDB.deleteDatabase('alio-store-v5');r.onsuccess=r.onerror=r.onblocked=resolve})}")
  go('/');assert page.locator('.payment-demo').count()==1;assert page.locator('[data-nav][aria-current]').count()==0;demo=page.locator('.payment-demo');demo.scroll_into_view_if_needed();expect(demo).to_have_attribute('data-playing','true');assert page.locator('.demo-stage--0 .demo-asset').first.evaluate('e=>parseFloat(getComputedStyle(e).opacity)')>=.8
@@ -63,12 +83,13 @@ with sync_playwright() as p:
  go('/store/products/does-not-exist');expect(page.get_by_role('heading',name='Product not found',exact=True)).to_be_visible();page.get_by_role('link',name='Return to Store',exact=True).click();go('/services/portrait');expect(page.get_by_text('Not available for public checkout',exact=False)).to_be_visible();passed('J15 invalid product and unavailable service remain safe and non-purchasable')
  # Responsive inventory, all product pages and finance fixtures are checked separately below.
  routes=['/','/checkout','/#wallet','/store','/store/products/focus','/activity','/merchants','/developers','/services','/help','/gift-cards']
- for width in [320,360,375,390,414,430,768,820,1024,1280,1366,1440,1536,1920]:
+ widths=[int(w) for w in os.getenv('ALIO_RESPONSIVE_WIDTHS','320,360,375,390,414,430,768,820,1024,1280,1366,1440,1536,1920').split(',')]
+ for width in widths:
   page.set_viewport_size({'width':width,'height':844 if width<768 else 768})
   for path in routes:
    go(path);page.wait_for_timeout(30);assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,path);assert page.locator('.header .network').is_visible(),(width,path);layout.append({'width':width,'route':path,'noOverflow':True})
   if width in [320,390,430,1366]:go('/');page.screenshot(path=str(out/f'home-{width}.png'),full_page=True)
- passed('Responsive route matrix: fourteen widths, eleven routes, visible Testnet and no page overflow')
+ passed('Responsive route matrix: '+str(len(widths))+' widths, eleven routes, visible Testnet and no page overflow')
  page.set_viewport_size({'width':390,'height':844});go('/');page.locator('#nav-drawer summary').click();expect(page.locator('#nav-drawer')).to_have_attribute('open','');page.keyboard.press('Escape');assert page.locator('#nav-drawer').evaluate('e=>!e.open');page.locator('#nav-drawer summary').click();page.locator('#nav-drawer a[href="/store"]').click();page.locator('#shelf .pick').first.click();page.get_by_role('link',name='Continue to checkout',exact=True).click();expect(page.get_by_role('button',name='Connect Freighter',exact=True)).to_be_visible();passed('J12 mobile navigation Escape, Store, product, checkout and wallet selection')
  catalogue=page.request.get(origin+'/products').json();page.set_viewport_size({'width':1440,'height':900})
  for product in catalogue:
@@ -79,4 +100,4 @@ with sync_playwright() as p:
  page.emulate_media(reduced_motion='no-preference');page.set_viewport_size({'width':640,'height':900});go('/developers');assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.keyboard.press('Tab');assert page.evaluate("document.activeElement.matches('a,button,summary,input,select,pre')");passed('200-percent equivalent reflow and keyboard focus check')
  b.close()
 assert not errors,errors
-result={'origin':origin,'classification':'Synthetic wallet/API fixtures; no new blockchain or supplier transactions','checks':checks,'layout':layout,'errors':errors,'failedRequests':failed,'actions':[a for a in actions if a['action'] not in ['challenge','connect']]};(out/'journeys.json').write_text(json.dumps(result,indent=2));print(json.dumps({'checks':len(checks),'layoutCases':len(layout),'errors':errors},indent=2))
+result={'origin':origin,'classification':'Synthetic wallet/API fixtures; actual deployed static assets cached once in the acceptance harness; no new blockchain or supplier transactions','checks':checks,'layout':layout,'errors':errors,'failedRequests':failed,'navigationRetries':navigation_retries,'actions':[a for a in actions if a['action'] not in ['challenge','connect']]};(out/'journeys.json').write_text(json.dumps(result,indent=2));print(json.dumps({'checks':len(checks),'layoutCases':len(layout),'errors':errors},indent=2))
