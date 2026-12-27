@@ -42,6 +42,9 @@ const port = 4319,
   dir = ".alio-market";
 if(process.env.VERCEL_ENV==='preview')process.env.ALIO_ORIGIN=origin;
 const files = new Map([
+  ['/favicon.svg','smart/favicon.svg'],
+  ['/favicon.ico','smart/favicon.ico'],
+  ['/apple-touch-icon.png','smart/apple-touch-icon.png'],
   ['/amounts.mjs','smart/amounts.mjs'],
   ['/pricing.mjs','smart/pricing.mjs'],
   ['/fortune-setup.mjs','smart/fortune-setup.mjs'],
@@ -409,7 +412,7 @@ export async function handler(req, res) {
     const f = missingProduct?'smart/index.html':/^\/pay\/[a-f0-9-]{36}$/.test(cleanPath)?'smart/checkout.html':/^\/(?:store\/products\/[a-z0-9-]+|services\/(?:fortune|portrait|orders\/[a-f0-9-]{36})|activity\/[a-f0-9-]{36}|receipt\/(?:[a-f0-9-]{36}|[a-f0-9]{64}))$/.test(cleanPath)?'smart/index.html':files.get(cleanPath);
     if (!f) return reply(404, {});
     res.writeHead(missingProduct?404:200, {
-      "Content-Type": f.endsWith(".css") ? "text/css; charset=utf-8" : f.endsWith(".woff2") ? "font/woff2" : f.endsWith(".png")
+      "Content-Type": f.endsWith(".svg") ? "image/svg+xml" : f.endsWith(".ico") ? "image/x-icon" : f.endsWith(".css") ? "text/css; charset=utf-8" : f.endsWith(".woff2") ? "font/woff2" : f.endsWith(".png")
         ? "image/png"
         : f.endsWith(".html")
           ? "text/html; charset=utf-8"
