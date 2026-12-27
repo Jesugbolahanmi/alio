@@ -22,6 +22,7 @@ with sync_playwright() as p:
   page.reload();expect(page.locator('.hero-balance')).to_have_count(count)
   for width in [320,390,768,1440]:
    page.set_viewport_size({'width':width,'height':900});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   if width<=600:assert page.locator('.hero-balance strong').evaluate_all('(items)=>items.every(el=>el.getBoundingClientRect().height<=parseFloat(getComputedStyle(el).lineHeight)+1)'), 'A mobile balance broke across lines'
    if count in [3,5]:page.screenshot(path=str(out/f'connected-{count}-{width}.png'),full_page=False)
   assert page.locator('.hero-wallet + .payment-demo').count()==1
  # Restore full array because count fixtures use a separate mutable list.
