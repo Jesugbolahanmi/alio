@@ -16,8 +16,8 @@ test('USDC whole, fractional and integer-cent displays preserve exact values',()
  assert.equal(formatUSDC('0.6001234',{approximate:true}),'≈ 0.60 test USDC');
 });
 test('seven-decimal exact quantities and tiny nonzero balance summaries never show zero',()=>{
- assert.equal(formatBalance('9998.8112948','XLM'),'≈ 9,998.81 XLM');assert.equal(formatAsset('9998.8112948','XLM'),'9,998.8112948 XLM');
- assert.equal(formatBalance('0.0000001','EURC'),'<0.01 EURC');assert.equal(formatAsset('0.0000001','EURC'),'0.0000001 EURC');assert.equal(formatBalance('0','XLM'),'0 XLM');
+ assert.equal(formatBalance('9998.8112948','XLM'),'9,998.8112948 XLM');assert.equal(formatAsset('9998.8112948','XLM'),'9,998.8112948 XLM');
+ assert.equal(formatBalance('0.0000001','EURC'),'0.0000001 EURC');assert.equal(formatAsset('0.0000001','EURC'),'0.0000001 EURC');assert.equal(formatBalance('0','XLM'),'0 XLM');
  assert.equal(exactAmount('0002.5000000'),'2.5');for(const v of ['-1','1e-7','0.00000001',1,NaN])assert.throws(()=>formatUSDC(v));
 });
 test('all 20 catalogue prices are validated strings and preserve inexpensive products',()=>{

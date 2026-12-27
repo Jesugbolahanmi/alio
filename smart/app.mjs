@@ -4,8 +4,9 @@ import { review, reviewSetup, commitment, requireThat } from "./review.mjs";
 import { fmt, raw } from "./planner.mjs";
 import {exactAmount,formatUSDC,formatAsset,formatBalance} from './amounts.mjs';
 import {productPrice} from './pricing.mjs';
-import { routeFor, pathFor } from './routing.mjs';
+import { routeFor, pathFor, walletContext as validateWalletContext } from './routing.mjs';
 import { renderPlatform,disposePlatform } from './platform.mjs';
+import {assetIcon} from './checkout-demo.mjs';
 import {mountAmbient} from './ambient.mjs';
 const ambient=mountAmbient();
 import {deliveryStatus} from './delivery.mjs';
@@ -37,6 +38,29 @@ let wallet = null,
   limit = "0.40",
   timer;
 const product = () => products.find((p) => p.sku === $("#sku").value);
+let activeWalletContext=null,restoringStore=false;
+function rememberStore(){if(view!=='store'||restoringStore)return;const data={search:$('#search').value,category:$('#category').value,sort:$('#sort').value,page:pageNo,scroll:scrollY};history.replaceState({...history.state,storeUI:data},'');try{sessionStorage.setItem('alio.ui.store',JSON.stringify(data))}catch{}}
+function restoreStore(){let saved=history.state?.storeUI;try{saved??=JSON.parse(sessionStorage.getItem('alio.ui.store')||'null')}catch{}if(!saved)return null;$('#search').value=typeof saved.search==='string'?saved.search.slice(0,200):'';if([...$('#category').options].some(o=>o.value===saved.category))$('#category').value=saved.category;if(['featured','az','za'].includes(saved.sort))$('#sort').value=saved.sort;pageNo=Number.isInteger(saved.page)&&saved.page>=0&&saved.page<4?saved.page:0;return saved}
+async function resumeWalletContext(){
+ if(state.status!=='ready')return false;
+ if(activeWalletContext?.kind==='demo'){history.pushState({checkoutAmount:activeWalletContext.amount},'','/checkout');await route(true);return true}
+ if(activeWalletContext?.kind==='return'){history.pushState({},'',activeWalletContext.path);await route(true);return true}
+ return false;
+}
+function walletChoices(body){
+ textBlock(body,'Wallet setup never approves a purchase.');
+ const freighter=textBlock(body,'','div');freighter.className='wallet-choice';freighter.append(button('Connect Freighter',connectFreighter));textBlock(freighter,'Use your existing Stellar Testnet wallet.','small');
+ const demo=textBlock(body,'','div');demo.className='wallet-choice';demo.append(button('Create a test wallet',setup,true));textBlock(demo,'Try Alio with free Testnet XLM.','small');textBlock(demo,'Disposable keys stay in this browser. Clearing site data can remove access.','p');
+ const details=textBlock(demo,'','details');textBlock(details,'Test wallet details','summary');textBlock(details,'Friendbot provides Testnet XLM. Setup adds official USDC/EURC trustlines, which do not fund token balances. No real funds are used. A purchase requires separate review and approval.');
+ if(savedDemo)button('Use saved test wallet',useSavedDemo,true);
+}
+function neutralWalletBody(){
+ $('#title').textContent=state.status==='new'?'Choose your wallet':state.status==='pending'?'Checking wallet setup':'Wallet connected';$('#address').textContent=wallet?walletName(wallet):'Stellar Testnet';$('#description').hidden=true;const body=$('#body');body.replaceChildren();
+ if(state.status==='pending'){textBlock(body,'Check the existing transaction before starting anything else.');button('Check status',sync);return}
+ if(state.status==='new'){walletChoices(body);return}
+ showWalletIdentity(body);button(activeWalletContext?.kind==='return'?'Return to selected page':'Continue to checkout',async()=>{if(!await resumeWalletContext()){history.pushState({},'','/checkout');await route(true)}});button('Refresh balances',showBalances,true);button('Reconnect or switch wallet',connectFreighter,true);button('Disconnect wallet',disconnectWallet,true);
+}
+
 const titles = ["Captain", "Professor", "Admiral", "Duchess", "Doctor", "Sir", "Lady", "Baron", "Agent", "Mayor", "Chef", "Wizard", "Inspector", "Count", "Pilot", "Chief"];
 const moods = ["Wobble", "Cosmic", "Sneaky", "Bouncy", "Pickle", "Sparkly", "Sleepy", "Turbo", "Noodle", "Mighty", "Jolly", "Fluffy", "Dizzy", "Lucky", "Wiggly", "Moon"];
 const creatures = ["Goose", "Waffle", "Otter", "Turnip", "Puffin", "Muffin", "Badger", "Banana", "Penguin", "Llama", "Biscuit", "Noodle", "Hedgehog", "Taco", "Duck", "Potato"];
@@ -152,6 +176,7 @@ function button(label, fn, light = false) {
     }
   };
   $("#actions").append(btn);
+  return btn;
 }
 async function walletSignature(tx, id) {
   requireThat(hex(tx.hash()) === id, "Envelope hash changed");
@@ -182,6 +207,7 @@ async function setup() {
     tx = decode(w.xdr);
   reviewSetup(tx, wallet.b, w.pub);
   await sign(tx, w.id);
+  await resumeWalletContext();
 }
 async function sync(render=true) {
   msg("Checking the saved order…");
@@ -211,11 +237,11 @@ function paymentDisplay() {
   msg(state.reason || "");
   $("#quote").replaceChildren();
   $("#actions").replaceChildren();
+  if(view==='wallet'&&activeWalletContext?.kind!=='store'){neutralWalletBody();return}
+  if(!['wallet','checkout','order','api','gifts','studio'].includes(view))return;
   const p = product(),
     order = state.orders.find((x) => x.sku === p.sku);
-  document
-    .querySelectorAll(".pick")
-    .forEach((el) => el.setAttribute("aria-pressed", el.dataset.sku === p.sku));
+
   $("#theme").textContent = p.author + " · " + p.theme;
   $("#description").hidden=tab!=="books";
   $("#source").hidden=!p.source;
@@ -267,11 +293,7 @@ function paymentDisplay() {
     return;
   }
   if (state.status === "new") {
-    body.innerHTML = '<p>Connect an existing Stellar Testnet wallet, or create a disposable wallet funded with XLM by the official Testnet faucet. No real funds are used.</p><p>Setup adds USDC and EURC trustlines. Token balances are not supplied by Alio; a purchase needs available funds, an executable route and separate approval.</p>';
-    const inexpensive=textBlock(body,'Try Focus clock for 1 test USDC','a');inexpensive.href='/store/products/focus';
-    button("Connect Freighter wallet", connectFreighter);
-    button("Create disposable test wallet", setup, true);
-    if(savedDemo)button('Use saved test wallet',useSavedDemo,true);
+    body.replaceChildren();walletChoices(body);
     return;
   }
   body.innerHTML =
@@ -625,8 +647,8 @@ function renderShelf(selectFirst=false){
  $('#prev').hidden=pageNo===0;$('#next').hidden=pageNo+1>=pages;
  if(!list.length){nav.innerHTML='<div class="empty"><h2>No matching products</h2><p>Try another term or clear your filters.</p><button id="clear-search" class="dark">Clear filters</button></div>';$('#clear-search').onclick=()=>{$('#search').value='';$('#category').value='All';renderShelf();renderChips()}}
  for(const p of list.slice(pageNo*6,pageNo*6+6)){
-  const el=document.createElement('button');el.className="pick";el.dataset.sku=p.sku;el.setAttribute("aria-pressed",String(p.sku===product().sku));el.append(artwork(p));const copy=textBlock(el,'','div');copy.className='card-copy';const name=textBlock(copy,'','div');name.className='card-title';textBlock(name,p.title,'span').className='card-name';textBlock(name,formatUSDC(productPrice(p),{testnet:false}),'b').className='price';textBlock(copy,(paid(p)?'Purchased · ':'')+p.category+' / '+p.format,'div').className='card-meta';
-  el.onclick=()=>{location.hash='product/'+p.sku};nav.append(el)
+  const el=document.createElement('a');el.className='pick';el.href='/store/products/'+p.sku;el.dataset.sku=p.sku;el.append(artwork(p));const copy=textBlock(el,'','div');copy.className='card-copy';const name=textBlock(copy,'','div');name.className='card-title';textBlock(name,p.title,'span').className='card-name';textBlock(name,formatUSDC(productPrice(p),{testnet:false}),'b').className='price';textBlock(copy,(paid(p)?'Purchased · ':'')+p.category+' / '+p.format,'div').className='card-meta';
+  nav.append(el)
  }
 }
 $('#prev').onclick=()=>{pageNo--;renderShelf(true)};
@@ -716,7 +738,7 @@ function renderChips(){
 }
 function mini(p,el){const box=document.createElement('div');box.className='mini-product';box.append(artwork(p));const copy=document.createElement('div');textBlock(copy,p.title,'h3');textBlock(copy,p.category+' / '+p.format);box.append(copy);el.append(box)}
 function renderView(){
- if(!$('#featured'))return;
+ if(!$('#platform-view'))return;
  const p=product();if(!p)return;
  ambient.setView(view);
  const externalView=['services','external-service','external-order'].includes(view);
@@ -728,9 +750,9 @@ function renderView(){
   if(wallet.kind==='freighter'){await ensureWalletNetwork();const result=await walletApproval(Freighter.signAuthEntry(encoded,{networkPassphrase:Networks.TESTNET,address:wallet.b}));requireThat(!result.error&&result.signedAuthEntry&&result.signerAddress===wallet.b,'Wallet authorization cancelled or unavailable. No payment was submitted.');await ensureWalletNetwork();return result.signedAuthEntry;}
   return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('Ed25519',wallet.key,digest))));
  }}).catch(e=>{$('#global-status').textContent=e.message});
- else if(platform)renderPlatform(view,{wallet,state,call,detailId:routeFor(location.pathname,location.hash).split('/')[1]}).catch(e=>{$('#global-status').textContent=e.message});
- for(const [id,yes] of Object.entries({'home':false,'catalog-view':view==='store','detail-view':['detail','not-found'].includes(view),'purchase-view':view==='purchases','help-view':view==='help','flow-view':['wallet','checkout','api','gifts','studio','order'].includes(view)}))$('#'+id).hidden=!yes;
- const nav=externalView?'api':view==='home'?'checkout-landing':platform?view:view==='api'?'api':view==='gifts'?'gifts':['purchases','studio','order','help'].includes(view)?'purchases':'store';
+ else if(platform)renderPlatform(view,{wallet,state,call,products,artwork,detailId:routeFor(location.pathname,location.hash).split('/')[1]}).catch(e=>{$('#global-status').textContent=e.message});
+ for(const [id,yes] of Object.entries({'catalog-view':view==='store','detail-view':['detail','not-found'].includes(view),'purchase-view':view==='purchases','help-view':view==='help','flow-view':['wallet','checkout','api','gifts','studio','order'].includes(view)}))$('#'+id).hidden=!yes;
+ const nav=externalView?'api':view==='home'?null:view==='wallet'?(activeWalletContext?.kind==='store'?'store':null):platform?view:view==='api'?'api':view==='gifts'?'gifts':['purchases','studio','order','help'].includes(view)?'purchases':'store';
  document.querySelectorAll('[data-nav]').forEach(a=>{a.removeAttribute('aria-current');if(a.dataset.nav===nav)a.setAttribute('aria-current','page')});
  $('#wallet-nav').replaceChildren();textBlock($('#wallet-nav'),wallet?(wallet.kind==='freighter'?'Freighter '+shortAddress(wallet.b):walletName(wallet).split(' #')[0]):'Connect wallet','span');
  $('#wallet-nav').title=wallet?(walletName(wallet)+' · '+wallet.b):'Choose a wallet';
@@ -744,13 +766,17 @@ function renderView(){
  if(view==='store'){renderChips();renderShelf()}
  if(!$('#flow-view').hidden){
   const heading=$('#flow-heading'),ctx=$('#flow-context');heading.replaceChildren();ctx.replaceChildren();
-  const titles={wallet:state.status==='new'?'Choose your Testnet wallet':'Your Testnet wallet',checkout:'Review your payment',api:'Pay for one response',gifts:'Gift cards',studio:'QR Studio API',order:'Your purchase'};
+  const titles={wallet:state.status==='new'?'Connect your wallet':'Your wallet',checkout:'Review your payment',api:'Pay for one response',gifts:'Gift cards',studio:'QR Studio API',order:'Your purchase'};
   const confirmed=view==='order'&&state.orders.some(o=>o.sku===p.sku);
   $('#flow-view').classList.toggle('payment-confirmed',confirmed);
   if(confirmed){const icon=textBlock(heading,'✓','span');icon.className='confirmation-mark';icon.setAttribute('aria-hidden','true')}
-  textBlock(heading,confirmed?'Your purchase is ready':titles[view],'h1');textBlock(heading,confirmed?'Payment independently confirmed on Stellar Testnet. Your purchase is available below.':view==='checkout'?'Check the recipient and amounts before you sign on Stellar Testnet.':view==='api'?'Choose a service. Each request needs your approval and uses test USDC only.':view==='gifts'?'Only eligible products returned by Reloadly sandbox can be purchased.':view==='studio'?'Your personal API pass':state.status==='new'?'A disposable Testnet wallet for trying Alio. No real funds.':'Alio checks your balances and available exchange offers before preparing a payment.').className='lead';
-  if(view==='wallet'&&state.status==='new'){
-   ctx.className='dark-panel';ctx.innerHTML='<span class="eyebrow">Disposable wallet - Stellar Testnet</span><h2>Start with Testnet XLM</h2><p>The official Testnet faucet funds a fresh account. Your actual spendable balance is read from the network.</p><p>Setup adds verified USDC and EURC trustlines. No Alio payment token or guaranteed USDC starter balance is supplied.</p><p>Keep this browser profile. Clearing site data can remove access to this disposable wallet.</p>';
+  textBlock(heading,confirmed?'Your purchase is ready':titles[view],'h1');textBlock(heading,confirmed?'Payment independently confirmed on Stellar Testnet. Your purchase is available below.':view==='checkout'?'Check the recipient and amounts before you sign on Stellar Testnet.':view==='api'?'Choose a service. Each request needs your approval and uses test USDC only.':view==='gifts'?'Only eligible products returned by Reloadly sandbox can be purchased.':view==='studio'?'Your personal API pass':state.status==='new'?'Stellar Testnet only. Wallet setup and payment approval are separate.':'Alio checks your balances and available exchange offers before preparing a payment.').className='lead';
+  if(view==='wallet'&&activeWalletContext?.kind!=='store'){
+   ctx.className='panel wallet-context';
+   if(activeWalletContext?.kind==='demo'){textBlock(ctx,'YOUR CHECKOUT','span').className='eyebrow';textBlock(ctx,'Alio Checkout field guide','h2');textBlock(ctx,'Alio Sandbox Studio');textBlock(ctx,formatUSDC(activeWalletContext.amount),'strong').className='context-amount';textBlock(ctx,'Selected amount. Final terms are verified by the server before payment.');}
+   else{const icons=textBlock(ctx,'','div');icons.className='supported-asset-strip';for(const code of ['USDC','XLM','EURC']){const span=textBlock(icons,'','span');span.append(assetIcon(code),document.createTextNode(code))}textBlock(ctx,'Your wallet. Your choice.','h2');textBlock(ctx,activeWalletContext?.kind==='return'?'Connect to return to the page you selected.':'Connect to see supported balances, explore checkout and access your Activity.');}
+  }else if(view==='wallet'&&state.status==='new'){
+   ctx.className='panel wallet-context';mini(p,ctx);textBlock(ctx,'Alio Studio');textBlock(ctx,formatUSDC(productPrice(p)),'strong').className='context-amount';textBlock(ctx,'Your selected product stays with you. Connect first, then review a separate payment.');
   }else if(view==='api'){
    ctx.className='';for(const [kind,title,sku,price] of [['club','Book club kit','frankenstein','0.01'],['remote','402.md test response','wave','0.05']]){const b=document.createElement('button');b.className='service-card'+(service()===kind?' selected':'');b.append(artwork(products.find(p=>p.sku===sku)));const content=document.createElement('div');textBlock(content,title,'h3');textBlock(content,kind==='club'?'Alio / Ten reading activities':'wallet.402.md / Test confirmation');textBlock(content,formatUSDC(price,{cents:true})+' ('+formatUSDC(price)+')','b');b.append(content);b.disabled=legacyX402!==true;b.onclick=()=>{$('#service').value=kind;display()};ctx.append(b)}textBlock(ctx,'What is x402?','h3');textBlock(ctx,'An API can ask for payment before sending data. Alio shows its price before you approve. These are Testnet demonstration endpoints, not commercial subscriptions.');
   }else if(view==='gifts'){
@@ -762,24 +788,25 @@ function renderView(){
    if(view==='checkout'){textBlock(ctx,'SELLER RECEIVES','small').className='eyebrow';textBlock(ctx,formatUSDC(String(selectedGift()&&tab==='gifts'?selectedGift().unit:productPrice(p))),'h2');textBlock(ctx,'Alio Studio','h3');textBlock(ctx,'One purchase / No renewal');}
    else if(view==='studio'){textBlock(ctx,'100 QR codes per pass','h2');textBlock(ctx,'Generate a scannable SVG from text or a URL. Each successful request uses one credit. Replacing a key preserves your remaining credits.');const b=textBlock(ctx,'Download Python and JavaScript clients','button');b.onclick=()=>download(p).catch(e=>msg(e.message));}
    else{const order=state.orders.find(o=>o.sku===p.sku);if(order){textBlock(ctx,'Payment confirmed','h2');textBlock(ctx,'Paid with '+Object.entries(order.spent).map(([a,n])=>value(n)+' '+a).join(' + '));textBlock(ctx,'Order '+order.hash.slice(0,12),'p');receiptLink(ctx,order.hash)}else{textBlock(ctx,formatUSDC(productPrice(p)),'h2');textBlock(ctx,'A verified payment unlocks your '+p.format.toLowerCase()+'. Your purchase stays available in this browser.')}}
-   const back=textBlock(ctx,'View purchases','a');back.href='#purchases';
+   const back=textBlock(ctx,'View Activity','a');back.href='/activity';
   }
  }
 }
 function renderDetail(p){
- const root=$('#detail-view');root.replaceChildren();const crumb=textBlock(root,'Store / '+p.category+' / '+p.title,'div');crumb.className='breadcrumbs';
+ const root=$('#detail-view');root.replaceChildren();const crumb=textBlock(root,'','nav');crumb.className='breadcrumbs';crumb.setAttribute('aria-label','Breadcrumb');const back=textBlock(crumb,'Store','a');back.href='/store';textBlock(crumb,' / '+p.category+' / '+p.title,'span');
  const grid=document.createElement('div');grid.className='detail-grid';grid.append(artwork(p));const info=document.createElement('div');info.className='detail-info';textBlock(info,p.category,'span').className='badge';textBlock(info,p.title,'h1');textBlock(info,'Sold by '+p.author,'div').className='seller';textBlock(info,p.theme);
- const list=document.createElement('ul');list.className='features';for(const text of p.sku==='qr-studio'?['100 QR codes per pass','Python and JavaScript examples','Usage counter and key replacement']:[p.format,'Verified download after payment','Re-download from your purchases'])textBlock(list,text,'li');info.append(list);
+ const list=document.createElement('ul');list.className='features';for(const text of p.sku==='qr-studio'?['100 QR codes per pass','Python and JavaScript examples','Usage counter and key replacement']:[p.format,'Verified download after payment','Re-download from Activity'])textBlock(list,text,'li');info.append(list);
  const buy=document.createElement('div');buy.className='purchase-line';textBlock(buy,state.orders.some(o=>o.sku===p.sku)?'Purchased for '+formatUSDC(state.orders.find(o=>o.sku===p.sku).amount||'1'):formatUSDC(productPrice(p)),'b');const a=textBlock(buy,state.orders.some(o=>o.sku===p.sku)?'Access your purchase':'Continue to checkout','a');a.className='btn';a.href=state.orders.some(o=>o.sku===p.sku)?'#order/'+p.sku:'#wallet/'+p.sku;info.append(buy);grid.append(info);root.append(grid);
- const note=document.createElement('div');note.className='panel delivery-note';textBlock(note,'How delivery works','h3');textBlock(note,'After payment, open Purchases in this browser to '+(p.sku==='qr-studio'?'generate your first code or download the sample clients.':'download the original bundle. Extract the ZIP to use the files.'));root.append(note);
+ const note=document.createElement('div');note.className='panel delivery-note';textBlock(note,'How delivery works','h3');textBlock(note,'After payment, open Activity in this browser to '+(p.sku==='qr-studio'?'generate your first code or download the sample clients.':'download the original bundle. Extract the ZIP to use the files.'));root.append(note);
  textBlock(root,'More to explore','h2');const related=document.createElement('div');related.className='featured-grid';for(const next of products.filter(x=>x.sku!==p.sku).slice(0,4))related.append(card(next));root.append(related);
 }
+function actualTime(parent,value){const date=new Date(value);if(!value||!Number.isFinite(date.getTime()))return;const time=textBlock(parent,date.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}),'time');time.dateTime=date.toISOString();}
 function renderPurchases(){
  const root=$('#purchase-view');root.replaceChildren();textBlock(root,'Activity','h1');
  textBlock(root,'Your store purchases, API responses and merchant payments. Payment and delivery are tracked separately.').className='lead';
  const filters=document.createElement('div');filters.className='chips purchase-filters';filters.setAttribute('role','group');filters.setAttribute('aria-label','Filter purchases');
  for(const [label,value] of [['All orders','all'],['Store','store'],['Merchant payments','merchant'],['API services','api'],['Gift cards','gifts'],['Ready','ready'],['Needs review','review']]){
-  const chip=textBlock(filters,label,'button');chip.type='button';chip.setAttribute('aria-pressed',String(purchasesFilter===value));chip.onclick=()=>{purchasesFilter=value;renderPurchases()};
+  const chip=textBlock(filters,label,'button');chip.type='button';if(['ready','review'].includes(value))chip.classList.add('status-filter');chip.setAttribute('aria-pressed',String(purchasesFilter===value));chip.onclick=()=>{purchasesFilter=value;renderPurchases()};
  }root.append(filters);
  const list=document.createElement('div');root.append(list);
  const matches=(kind,status)=>purchasesFilter==='all'||purchasesFilter===kind||purchasesFilter==='ready'&&status.ready||purchasesFilter==='review'&&status.review;
@@ -788,7 +815,7 @@ function renderPurchases(){
   const status=deliveryStatus(order),kind=order.card?'gifts':'store';if(!matches(kind,status))continue;
   const p=products.find(p=>p.sku===order.sku),row=document.createElement('article');row.className='order-row';
   if(p)row.append(artwork(p));else textBlock(row,'Gift card','div');
-  const desc=document.createElement('div');textBlock(desc,p?.title||order.card?.title||order.sku,'h3');textBlock(desc,p?.format||'Sandbox voucher');textBlock(desc,'Paid '+formatUSDC(order.amount||String(order.card?.unit??1)),'b');textBlock(desc,order.hash.slice(0,12),'code');row.append(desc);badge(row,status);
+  const desc=document.createElement('div');textBlock(desc,p?.title||order.card?.title||order.sku,'h3');textBlock(desc,p?.format||'Sandbox voucher');textBlock(desc,'Paid '+formatUSDC(order.amount||String(order.card?.unit??1)),'b');textBlock(desc,order.hash.slice(0,12),'code');actualTime(desc,order.createdAt||order.at);textBlock(desc,'Payment confirmed','small');row.append(desc);badge(row,status);
   const access=textBlock(row,status.ready?(p?.sku==='qr-studio'?'Open API':'Files'):'Check delivery','a');access.className='btn light';access.href=p?'#order/'+p.sku:'#gifts';
   const receipt=textBlock(row,'Receipt','a');receipt.href='/receipt/'+(order.paymentId||order.hash);list.append(row);
  }
@@ -804,49 +831,56 @@ function renderPurchases(){
   const check=textBlock(row,'Check status','button');check.onclick=()=>sync().catch(e=>msg(e.message));list.append(row);
  }
  const empty=document.createElement('div');empty.className='empty';
- const refreshEmpty=()=>{empty.remove();empty.replaceChildren();if(!list.children.length){textBlock(empty,purchasesFilter==='review'?'Nothing needs review':purchasesFilter==='ready'?'No completed deliveries yet':'No orders in this view','h2');textBlock(empty,'Your purchases and delivery updates will appear here.');root.append(empty)}};
+ const refreshEmpty=()=>{empty.remove();empty.replaceChildren();if(!list.children.length){const mark=textBlock(empty,'=','span');mark.className='empty-icon';mark.setAttribute('aria-hidden','true');textBlock(empty,purchasesFilter==='all'?'No payments yet.':'No matching payments.','h2');textBlock(empty,purchasesFilter==='all'?'Your payments, receipts and delivery updates will appear here.':'Try another filter to find your payment.');for(const [label,path] of [['Try Alio Checkout','/checkout'],['Explore the Store','/store']]){const a=textBlock(empty,label,'a');a.href=path;a.className=path==='/checkout'?'btn':'btn light'}if(purchasesFilter!=='all'){const clear=textBlock(empty,'Clear filters','button');clear.className='light';clear.onclick=()=>{purchasesFilter='all';renderPurchases()}}root.append(empty)}};
  refreshEmpty();
- if(wallet)externalCall(wallet,'orders').then(orders=>{if(!list.isConnected)return;for(const order of orders){const status=deliveryStatus(order);if(!matches('api',status))continue;const row=document.createElement('article');row.className='order-row';textBlock(row,order.name,'h3');textBlock(row,order.provider,'p');textBlock(row,formatUSDC(order.amount),'b');badge(row,status);const open=textBlock(row,status.ready?'Open purchase':'Check order','a');open.href='/services/orders/'+order.id;list.append(row);}refreshEmpty();}).catch(()=>{});
+ if(wallet)externalCall(wallet,'orders').then(orders=>{if(!list.isConnected)return;for(const order of orders){const status=deliveryStatus(order);if(!matches('api',status))continue;const row=document.createElement('article');row.className='order-row';textBlock(row,order.name,'h3');textBlock(row,order.provider,'p');actualTime(row,order.createdAt);textBlock(row,formatUSDC(order.amount),'b');badge(row,status);const open=textBlock(row,status.ready?'Open purchase':'Check order','a');open.href='/services/orders/'+order.id;list.append(row);}refreshEmpty();}).catch(()=>{});
  if(wallet)call('activity').then(({payments})=>{
   if(!list.isConnected)return;
   for(const p of payments){const status=deliveryStatus(p);if(!matches('merchant',status))continue;
-   const row=document.createElement('article');row.className='order-row merchant-payment';textBlock(row,p.merchantName,'h3');textBlock(row,p.settlement.code==='USDC'?formatUSDC(p.amount):formatAsset(p.amount,p.settlement.code),'b');badge(row,status);const details=textBlock(row,'Payment details','a');details.href='/activity/'+p.id;list.append(row);
+   const row=document.createElement('article');row.className='order-row merchant-payment';textBlock(row,p.merchantName,'h3');actualTime(row,p.createdAt);textBlock(row,p.settlement.code==='USDC'?formatUSDC(p.amount):formatAsset(p.amount,p.settlement.code),'b');badge(row,status);const details=textBlock(row,'Payment details','a');details.href='/activity/'+p.id;list.append(row);
   }refreshEmpty();
  }).catch(e=>{if(list.isConnected)textBlock(root,e.message)});
 }
-async function route(){
- if(working)return;
+async function route(force=false){
+ if(working&&!force)return;
  clearInterval(timer);
  if(location.pathname==='/checkout'&&/^#[a-f0-9-]{36}\/[a-f0-9]{64}$/.test(location.hash)){const [id,token]=location.hash.slice(1).split('/');location.replace('/pay/'+id+'#'+token);return}
  const parts=routeFor(location.pathname,location.hash).split('/'),[page,sku]=parts;
  if(page==='not-found'||(['product','order'].includes(page)&&(parts.length!==2||!products.some(p=>p.sku===sku)))){view='not-found';tab='books';renderView();window.scrollTo({top:0});return}
+ activeWalletContext=page==='wallet'?validateWalletContext(sku?{kind:'store',sku}:history.state?.walletContext,products):null;
  if(sku&&products.some(p=>p.sku===sku))$('#sku').value=sku;
  view=page==='product'?'detail':['home','store','wallet','purchases','api','services','external-service','external-order','gifts','help','order','checkout-landing','merchants','developers','payment','receipt'].includes(page)?page:'home';
  tab=view==='api'?'api':view==='gifts'?'gifts':'books';
  if(view==='gifts')await loadGifts();
- display();
+ restoringStore=view==='store';const storeSnapshot=restoringStore?restoreStore():null;
+ display();restoringStore=false;
  if(view==='order'&&product().sku==='qr-studio'&&state.orders.some(o=>o.sku==='qr-studio'))await showPass();
- window.scrollTo({top:0,behavior:'instant'});
+ window.scrollTo({top:view==='store'&&Number.isFinite(storeSnapshot?.scroll)?storeSnapshot.scroll:0,behavior:'instant'});
+ if(view==='store')rememberStore();
+ if(view==='developers'&&location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'}));
 }
 function initializeUI(){
  $('#boot-state').remove();
  document.addEventListener('click',e=>{
    const a=e.target.closest('a');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download'))return;
-   const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;
-   if(u.hash==='#content')return;
+   const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.hash==='#content')return;
+   if(location.pathname==='/developers'&&u.pathname==='/developers'&&u.hash&&document.getElementById(u.hash.slice(1))){e.preventDefault();history.pushState(history.state,'',u.pathname+u.hash);document.getElementById(u.hash.slice(1)).scrollIntoView();return}
    let target=u.pathname+u.hash;
-   if(u.hash&&u.pathname===location.pathname)target=pathFor(u.hash.slice(1));
-   if(/^\/pay\//.test(target)||!/^\/(?:$|store(?:\/products\/[a-z0-9-]+)?$|services$|gift-cards$|activity(?:\/[a-f0-9-]{36})?$|receipt\/(?:[a-f0-9-]{36}|[a-f0-9]{64})$|checkout$|merchants$|developers$|help$|#)/.test(target))return;
-   e.preventDefault();history.pushState({},'',target);$('#nav-drawer')?.removeAttribute('open');route().catch(e=>msg(e.message));
+   if(u.hash&&u.pathname===location.pathname&&u.pathname!=='/developers')target=pathFor(u.hash.slice(1));
+   if(/^\/pay\//.test(target)||!/^\/(?:$|store(?:\/products\/[a-z0-9-]+)?$|services(?:\/(?:fortune|portrait|orders\/[a-f0-9-]{36}))?(?:\?.*)?$|gift-cards$|activity(?:\/[a-f0-9-]{36})?$|receipt\/(?:[a-f0-9-]{36}|[a-f0-9]{64})$|checkout$|merchants$|developers(?:#[a-z0-9-]+)?$|help$|#)/.test(target))return;
+   e.preventDefault();rememberStore();const context=a.dataset.walletKind==='demo'?validateWalletContext({kind:'demo',amount:a.dataset.amount},products):a.dataset.walletReturn?validateWalletContext({kind:'return',path:a.dataset.walletReturn},products):null;history.pushState(context?{walletContext:context}:{},'',target);$('#nav-drawer')?.removeAttribute('open');document.body.classList.remove('menu-open');route().catch(e=>msg(e.message));
  });
  window.addEventListener('popstate',()=>route().catch(e=>msg(e.message)));
  $('.skip').onclick=e=>{e.preventDefault();$('#content').focus();$('#content').scrollIntoView({block:'start'})};
- const featured=$('#featured');for(const sku of ['signal','outline','pride-and-prejudice','wave'])featured.append(card(products.find(p=>p.sku===sku)));
- $('#wallet-nav').onclick=()=>{if(!wallet){location.hash='wallet';return}const open=$('#wallet-menu').hidden;$('#wallet-menu').hidden=!open;$('#wallet-nav').setAttribute('aria-expanded',String(open))};
+
+ $('#wallet-nav').onclick=()=>{if(!wallet){rememberStore();history.pushState({},'','/#wallet');route().catch(e=>msg(e.message));return}const open=$('#wallet-menu').hidden;$('#wallet-menu').hidden=!open;$('#wallet-nav').setAttribute('aria-expanded',String(open))};
  $('#wallet-disconnect').onclick=async()=>{if(working)return;lock(true);try{await disconnectWallet()}catch(e){msg(e.message)}finally{lock(false)}};
  document.addEventListener('click',e=>{if(!e.target.closest('.wallet-controls')){$('#wallet-menu').hidden=true;$('#wallet-nav').setAttribute('aria-expanded','false')}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#wallet-menu').hidden){$('#wallet-menu').hidden=true;$('#wallet-nav').setAttribute('aria-expanded','false');$('#wallet-nav').focus()}});
- $('#sort').onchange=()=>renderShelf();$('#recover').onclick=()=>sync().catch(e=>msg(e.message));
+ $('#nav-drawer').addEventListener('toggle',()=>document.body.classList.toggle('menu-open',$('#nav-drawer').open));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav-drawer').open){$('#nav-drawer').open=false;$('#nav-drawer summary').focus()}});
+ window.addEventListener('scroll',()=>{if(view==='store')rememberStore()},{passive:true});
+ $('#sort').onchange=()=>{pageNo=0;renderShelf();rememberStore()};$('#recover').onclick=()=>sync().catch(e=>msg(e.message));
  window.addEventListener('hashchange',()=>route().catch(e=>msg(e.message)));window.addEventListener('offline',()=>msg('Connection lost. Check the existing order when you reconnect.'));window.addEventListener('online',()=>msg('Connection restored. Check your order before paying again.'));
  window.addEventListener('focus',async()=>{if(!working&&view==='checkout'&&wallet?.kind==='freighter')try{await ensureWalletNetwork()}catch(e){clearInterval(timer);view='wallet';display();msg(e.message)}});
  route().catch(e=>msg(e.message));
@@ -872,6 +906,7 @@ async function connectFreighter(){
   paymentPreferences={excluded:[]};clearInterval(timer);
   await storage('account:'+wallet.b,wallet);
   await storage('active',wallet);
+  if(await resumeWalletContext())return;
   display();
   await showBalances().catch(e=>msg(e.message));
  }catch(e){wallet=previous;state=previousState;throw e}
@@ -880,7 +915,7 @@ async function useSavedDemo(){
  requireThat(savedDemo,'No saved disposable wallet was found in this browser.');
  const previous=wallet,previousState=state;
  wallet=savedDemo;
- try{await sync();await storage('active',wallet);await showBalances().catch(e=>msg(e.message))}
+ try{await sync();await storage('active',wallet);if(await resumeWalletContext())return;await showBalances().catch(e=>msg(e.message))}
  catch(e){wallet=previous;state=previousState;display();throw e}
 }
 async function showBalances(){
@@ -893,7 +928,7 @@ async function showBalances(){
    const label=document.createElement('label');
    const check=document.createElement('input');check.type='checkbox';check.disabled=!item.eligible;check.checked=item.eligible&&!paymentPreferences.excluded.includes(id);
    check.onchange=()=>{paymentPreferences.excluded=paymentPreferences.excluded.filter(x=>x!==id);if(!check.checked)paymentPreferences.excluded.push(id)};
-   label.append(check,document.createTextNode(a.code||a.type));row.append(label);
+   label.append(check,assetIcon(a.code||a.type),document.createTextNode(a.code||a.type));row.append(label);
    textBlock(row,item.spendable?formatBalance(item.spendable,a.code||a.type)+' available':'Unavailable','b');
    if(item.spendable){const exact=textBlock(row,undefined,'details');textBlock(exact,'Exact balance','summary');textBlock(exact,formatAsset(item.spendable,a.code||a.type));}
    textBlock(row,item.reason||'Route availability checked at checkout','small');
@@ -905,5 +940,6 @@ async function showBalances(){
    if(a.issuer)textBlock(row,'Issuer: '+a.issuer,'code');box.append(row);
   }
  }else for(const [asset,amount] of Object.entries(data.balances)){const row=document.createElement('div');row.className='line';textBlock(row,asset,'span');textBlock(row,value(amount),'b');box.append(row)}
+ if(data.discovered&&!data.discovered.some(r=>r.eligible&&raw(r.spendable||'0')>0n)){textBlock(box,'Your wallet has no spendable assets.','strong');textBlock(box,'Reconnect a funded wallet, or request free Testnet XLM and refresh balances.');const faucet=textBlock(box,'Official Testnet faucet','a');faucet.href='https://friendbot.stellar.org/?addr='+encodeURIComponent(wallet.b);faucet.target='_blank';faucet.rel='noopener noreferrer';}
  textBlock(box,'Only supported Stellar Testnet assets are eligible for new payments.');ctx.append(box);
 }

@@ -1,0 +1,485 @@
+[
+  {
+    "metrics": {
+      "lcp": 1276,
+      "cls": 0.01181160901346727,
+      "events": []
+    },
+    "navigation": {
+      "ttfb": 14.200000002980232,
+      "domContentLoaded": 837.9000000022352,
+      "transferSize": 6765
+    },
+    "unlabelledInputs": [],
+    "unnamedButtons": 0,
+    "h1": 1,
+    "contrastSamples": [
+      {
+        "text": "ALIO CHECKOUT \u00b7 STELLAR TESTNET",
+        "ratio": 6.42,
+        "fontSize": "11px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Pay with whatyou have.",
+        "ratio": 17.1,
+        "fontSize": "68px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Combine your wallet balances into one payment. The merchant receives t",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Try Alio Checkout \u2197",
+        "ratio": 6.71,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Explore the Store",
+        "ratio": 6.71,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Digital tools and original resources from Alio Store.",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Hosted checkout, verified payment and a clear path from payment to del",
+        "ratio": 11.85,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Build with Alio",
+        "ratio": 17.77,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Try Alio Checkout",
+        "ratio": 6.71,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      }
+    ],
+    "brokenImages": [],
+    "keyboardFocus": {
+      "tag": "A",
+      "outline": "solid"
+    },
+    "route": "/",
+    "origin": "http://127.0.0.1:4322",
+    "viewport": "1366x768",
+    "cache": "fresh browser context; unthrottled desktop Chrome",
+    "classification": "Actual network/page measurement, no wallet/payment"
+  },
+  {
+    "metrics": {
+      "lcp": 596,
+      "cls": 0.003111864837425605,
+      "events": []
+    },
+    "navigation": {
+      "ttfb": 7.800000000745058,
+      "domContentLoaded": 404.8999999985099,
+      "transferSize": 6765
+    },
+    "unlabelledInputs": [],
+    "unnamedButtons": 0,
+    "h1": 1,
+    "contrastSamples": [
+      {
+        "text": "THE CHECKOUT",
+        "ratio": 6.42,
+        "fontSize": "11px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Alio Checkout",
+        "ratio": 17.1,
+        "fontSize": "56px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Choose an amount. Review your payment. Approve once.",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "CONTROLLED DEMONSTRATION",
+        "ratio": 10.01,
+        "fontSize": "11px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Connect my wallet",
+        "ratio": 6.71,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Try with a test wallet",
+        "ratio": 6.42,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      }
+    ],
+    "brokenImages": [],
+    "keyboardFocus": {
+      "tag": "A",
+      "outline": "solid"
+    },
+    "route": "/checkout",
+    "origin": "http://127.0.0.1:4322",
+    "viewport": "1366x768",
+    "cache": "fresh browser context; unthrottled desktop Chrome",
+    "classification": "Actual network/page measurement, no wallet/payment"
+  },
+  {
+    "metrics": {
+      "lcp": 608,
+      "cls": 0.0037145531343361436,
+      "events": []
+    },
+    "navigation": {
+      "ttfb": 9.399999998509884,
+      "domContentLoaded": 299,
+      "transferSize": 6765
+    },
+    "unlabelledInputs": [],
+    "unnamedButtons": 0,
+    "h1": 1,
+    "contrastSamples": [
+      {
+        "text": "Explore",
+        "ratio": 16.88,
+        "fontSize": "56px",
+        "background": "nearest opaque CSS background"
+      }
+    ],
+    "brokenImages": [],
+    "keyboardFocus": {
+      "tag": "A",
+      "outline": "solid"
+    },
+    "route": "/store",
+    "origin": "http://127.0.0.1:4322",
+    "viewport": "1366x768",
+    "cache": "fresh browser context; unthrottled desktop Chrome",
+    "classification": "Actual network/page measurement, no wallet/payment"
+  },
+  {
+    "metrics": {
+      "lcp": 548,
+      "cls": 0.006940323467512542,
+      "events": []
+    },
+    "navigation": {
+      "ttfb": 6.900000002235174,
+      "domContentLoaded": 326.5,
+      "transferSize": 6765
+    },
+    "unlabelledInputs": [],
+    "unnamedButtons": 0,
+    "h1": 1,
+    "contrastSamples": [
+      {
+        "text": "FOR MERCHANTS",
+        "ratio": 6.42,
+        "fontSize": "11px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Your asset.\nTheir way to pay.",
+        "ratio": 17.1,
+        "fontSize": "56px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Give customers flexibility in how they pay. Receive the agreed asset a",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Read the integration guide",
+        "ratio": 6.71,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "ILLUSTRATIVE SETTLEMENT",
+        "ratio": 6.71,
+        "fontSize": "11px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "An Alio-operated Testnet demonstration, hosted as a separate merchant.",
+        "ratio": 5.26,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Explore Fieldwork",
+        "ratio": 6.71,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "See the integration example",
+        "ratio": 6.42,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "The operator provisions merchant accounts, credentials and settlement ",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      }
+    ],
+    "brokenImages": [],
+    "keyboardFocus": {
+      "tag": "A",
+      "outline": "solid"
+    },
+    "route": "/merchants",
+    "origin": "http://127.0.0.1:4322",
+    "viewport": "1366x768",
+    "cache": "fresh browser context; unthrottled desktop Chrome",
+    "classification": "Actual network/page measurement, no wallet/payment"
+  },
+  {
+    "metrics": {
+      "lcp": 584,
+      "cls": 0.01181160901346727,
+      "events": []
+    },
+    "navigation": {
+      "ttfb": 9.5,
+      "domContentLoaded": 309,
+      "transferSize": 6765
+    },
+    "unlabelledInputs": [],
+    "unnamedButtons": 0,
+    "h1": 1,
+    "contrastSamples": [
+      {
+        "text": "Build with Alio.",
+        "ratio": 17.1,
+        "fontSize": "56px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "A server-authorized checkout. Verified Testnet settlement.",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "The operator provisions merchant credentials and receiving accounts. K",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Send X-Alio-Merchant and Authorization: Bearer with your provisioned m",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "The server binds the amount, merchant and settlement asset. Redirect t",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Retrieve /status with your merchant credentials. CREATED and QUOTED re",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Retrieve /receipt and require independently verified SETTLED status be",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Verify X-Alio-Event, X-Alio-Timestamp and X-Alio-Signature against the",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Stellar Testnet only. Native XLM and pinned official Circle Testnet US",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "examples/merchant.mjs is a separate Node merchant with authenticated A",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Try a controlled checkout",
+        "ratio": 6.42,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Errors are returned as JSON with an error message. Reconcile the exist",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      }
+    ],
+    "brokenImages": [],
+    "keyboardFocus": {
+      "tag": "A",
+      "outline": "solid"
+    },
+    "route": "/developers",
+    "origin": "http://127.0.0.1:4322",
+    "viewport": "1366x768",
+    "cache": "fresh browser context; unthrottled desktop Chrome",
+    "classification": "Actual network/page measurement, no wallet/payment"
+  },
+  {
+    "metrics": {
+      "lcp": 744,
+      "cls": 0.003472063179622581,
+      "events": []
+    },
+    "navigation": {
+      "ttfb": 7.5,
+      "domContentLoaded": 476.1000000014901,
+      "transferSize": 6765
+    },
+    "unlabelledInputs": [],
+    "unnamedButtons": 0,
+    "h1": 1,
+    "contrastSamples": [
+      {
+        "text": "Something useful.\nOne simple payment.",
+        "ratio": 17.1,
+        "fontSize": "56px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Explore independent digital services alongside Alio\u2019s own tools. Each ",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "View availability",
+        "ratio": 6.42,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "View availability",
+        "ratio": 6.42,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Explore QR Studio",
+        "ratio": 6.42,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Browse 20 downloads",
+        "ratio": 6.42,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Protocol test endpoints",
+        "ratio": 6.42,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      }
+    ],
+    "brokenImages": [],
+    "keyboardFocus": {
+      "tag": "A",
+      "outline": "solid"
+    },
+    "route": "/services",
+    "origin": "http://127.0.0.1:4322",
+    "viewport": "1366x768",
+    "cache": "fresh browser context; unthrottled desktop Chrome",
+    "classification": "Actual network/page measurement, no wallet/payment"
+  },
+  {
+    "metrics": {
+      "lcp": 492,
+      "cls": 0.011297239078341969,
+      "events": []
+    },
+    "navigation": {
+      "ttfb": 6.300000000745058,
+      "domContentLoaded": 365.30000000074506,
+      "transferSize": 6765
+    },
+    "unlabelledInputs": [],
+    "unnamedButtons": 0,
+    "h1": 1,
+    "contrastSamples": [
+      {
+        "text": "Payment help",
+        "ratio": 16.88,
+        "fontSize": "56px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "The next step depends on whether a payment could already have been sen",
+        "ratio": 5.63,
+        "fontSize": "18px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Check wallet",
+        "ratio": 6.71,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Check existing payment",
+        "ratio": 6.71,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      },
+      {
+        "text": "Open Activity",
+        "ratio": 17.65,
+        "fontSize": "14px",
+        "background": "nearest opaque CSS background"
+      }
+    ],
+    "brokenImages": [],
+    "keyboardFocus": {
+      "tag": "A",
+      "outline": "solid"
+    },
+    "route": "/help",
+    "origin": "http://127.0.0.1:4322",
+    "viewport": "1366x768",
+    "cache": "fresh browser context; unthrottled desktop Chrome",
+    "classification": "Actual network/page measurement, no wallet/payment"
+  }
+]

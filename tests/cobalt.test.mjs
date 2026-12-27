@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {demoFrame,routePoint,EXAMPLE,DURATION} from '../smart/checkout-demo.mjs';
-test('Cobalt example follows the exact twelve-second stage boundaries and loops',()=>{
- assert.equal(DURATION,12000);
- for(const [time,stage] of [[0,0],[2499,0],[2500,1],[5999,1],[6000,2],[8999,2],[9000,3],[11999,3],[12000,0],[14500,1]])assert.equal(demoFrame(time).stage,stage);
- assert.deepEqual(demoFrame(12000),demoFrame(0));assert.deepEqual(demoFrame(6000).progress,[1,1,0,0]);
+test('Cobalt example follows the exact fourteen-second stage boundaries and loops',()=>{
+ assert.equal(DURATION,14000);
+ for(const [time,stage] of [[0,0],[2499,0],[2500,1],[6499,1],[6500,2],[9499,2],[9500,3],[13999,3],[14000,0],[16500,1]])assert.equal(demoFrame(time).stage,stage);
+ assert.deepEqual(demoFrame(14000),demoFrame(0));assert.deepEqual(demoFrame(6500).progress,[1,1,0,0]);
 });
 test('Cobalt example paths converge progressively to one settlement destination',()=>{
  for(let i=0;i<3;i++){assert.deepEqual(routePoint(i,1),{x:220,y:66});assert.equal(routePoint(i,0).x,0);assert(routePoint(i,.5).x>0&&routePoint(i,.5).x<220)}

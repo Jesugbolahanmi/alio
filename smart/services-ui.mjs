@@ -4,7 +4,7 @@ import {inspect} from './xreview.mjs';
 import {deliveryStatus} from './delivery.mjs';
 import {formatUSDC,formatAsset} from './amounts.mjs';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
-const link=(text,href)=>{const a=el('a',text,'btn light');a.href=href;return a};
+const link=(text,href)=>{const a=el('a',text,'btn light');a.href=href;if(href==='/#wallet')a.dataset.walletReturn=location.pathname;return a};
 function save(name,data,type){const url=URL.createObjectURL(new Blob([data],{type}));const a=link('Download',url);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}
 export async function externalCall(wallet,action,body={},signal){
  if(!wallet)throw Error('Connect a wallet first');
@@ -18,7 +18,9 @@ export async function renderServices(root,ctx){
  const message=el('p','','service-status');message.setAttribute('role','status');
  let busy=false;
  const action=(parent,text,fn)=>{const b=el('button',text);b.onclick=async()=>{if(busy)return;busy=true;b.disabled=true;message.textContent='';try{await fn()}catch(e){message.textContent=e.message}finally{busy=false;if(b.isConnected)b.disabled=false}};parent.append(b);return b};
- const catalogue=await fetch('/service-catalogue').then(r=>r.ok?r.json():{services:[]});if(generationId!==generation||!root.isConnected)return;
+ const loading=el('div','Checking service availability...','loading-placeholder');loading.setAttribute('role','status');header.append(loading);let catalogue;
+ try{const r=await fetch('/service-catalogue');if(!r.ok)throw Error();catalogue=await r.json()}catch{loading.remove();header.append(el('h1','Services temporarily unavailable'),el('p','No payment has been started. Try again later or browse the Store.'),link('Explore the Store','/store'));return}
+ loading.remove();if(generationId!==generation||!root.isConnected)return;
  const id=ctx.serviceId,orderId=ctx.orderId;
  if(orderId){
   header.append(el('span','Private purchase · Stellar Testnet','badge'),el('h1','Your service purchase'),message);
@@ -39,14 +41,14 @@ export async function renderServices(root,ctx){
  }
  if(!id){
   header.append(el('span','Digital services · Stellar Testnet','badge'),el('h1','Something useful.\nOne simple payment.'),el('p','Explore independent digital services alongside Alio’s own tools. Each purchase shows its provider, price and delivery status.','lead'));
-  const grid=el('div',undefined,'steps-grid');header.append(grid);
-  for(const service of catalogue.services){const card=el('article',undefined,'panel');card.append(el('small',service.category),el('h2',service.name),el('p',service.provider),el('p',service.id==='fortune'?'A short fortune and six lucky numbers. For entertainment.':'Turn a pet photo into a downloadable illustration.'),el('b',formatUSDC(service.price,{cents:true}),'service-price'),el('small',formatUSDC(service.price)+' · Testnet only, no monetary value'),el('p',service.state==='AVAILABLE'?'Available on Stellar Testnet':'Not available for public checkout'),link('View service','/services/'+service.id));grid.append(card);}
+  const grid=el('div',undefined,'service-grid');header.append(grid);
+  for(const service of catalogue.services){const card=el('article',undefined,'panel service-tile');card.append(el('small',service.category),el('h2',service.name),el('p',service.provider),el('p',service.id==='fortune'?'A short fortune and six lucky numbers. For entertainment.':'Turn a pet photo into a downloadable illustration.'),el('b',formatUSDC(service.price,{cents:true}),'service-price'),el('small',formatUSDC(service.price)+' · Testnet only, no monetary value'),el('p',service.state==='AVAILABLE'?'Available on Stellar Testnet':'Not available for public checkout'),link(service.state==='AVAILABLE'?'View service':'View availability','/services/'+service.id));grid.append(card);}
   const firstParty=el('section',undefined,'product-section');firstParty.append(el('h2','Made by Alio'),el('p','QR Studio generates scannable SVG codes with your purchased API access.'),link('Explore QR Studio','/store/products/qr-studio'),link('Browse 20 downloads','/store'),link('Protocol test endpoints','/#api'));root.append(firstParty);return;
  }
  const service=catalogue.services.find(s=>s.id===id),policy=externalRegistry[id];
  if(!service||!policy){header.append(el('h1','Service not found'),link('Explore services','/services'));return;}
  header.append(el('span',service.category+' · Stellar Testnet','badge'),el('h1',service.name),el('p',id==='fortune'?'A little surprise for your day.':'Turn your favourite pet photo into a keepsake.','lead'),el('p','Provided independently by '+service.provider),el('h2',formatUSDC(service.price,{cents:true})),el('p',formatUSDC(service.price)+' · Testnet only, no monetary value'),el('p',service.directAssetOnly?'This service requires Testnet USDC.':'Short on test USDC? Convert eligible assets in your wallet, then approve the service payment separately. An authorized USDC trustline is required. These are two transactions, not one atomic purchase.'),message);
- if(service.state!=='AVAILABLE'){header.append(el('p',id==='portrait'?'Generation was tested with a synthetic image. Public uploads remain disabled while provider privacy, recovery and hosted delivery checks are completed.':'This provider is still being verified. No payment can be started.'),link('Explore the Store','/store'));return;}
+ if(service.state!=='AVAILABLE'){header.append(el('span','Not available for public checkout','badge warning'),el('p',id==='portrait'?'Generation was tested with a synthetic image. Public uploads remain disabled while provider privacy, recovery and hosted delivery checks are completed.':'This provider is still being verified. No payment can be started.'),link('Explore the Store','/store'));return;}
  if(!ctx.wallet){header.append(el('p','Connect a funded Stellar Testnet wallet to continue.'),link('Connect wallet','/#wallet'));return;}
  let input={topic:'luck'},file;
  const resumeId=new URLSearchParams(location.search).get('resume');

@@ -1,3 +1,4 @@
+import {reviewSetup} from '/review.mjs';
 import {mountAmbient} from '/ambient.mjs';
 mountAmbient().setView('checkout');
 import * as Freighter from '/freighter.mjs';
@@ -24,12 +25,20 @@ async function network(){const n=await Freighter.getNetworkDetails();if(n.error|
 async function connect(){
  const previous=wallet;try{const a=await approval(Freighter.requestAccess());if(a.error||!a.address)throw Error('Wallet connection cancelled');wallet={kind:'freighter',b:a.address,token:Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('')};await network();const c=await api('challenge');const r=await approval(Freighter.signMessage(c.message,{networkPassphrase:S.Networks.TESTNET,address:wallet.b}));if(r.error||r.signerAddress!==wallet.b)throw Error('Wallet ownership was not confirmed');const signature=typeof r.signedMessage==='string'?r.signedMessage:btoa(String.fromCharCode(...r.signedMessage));await api('connect',{id:c.id,signature});await storage('active',wallet);preferences={excluded:[],limits:{},order:[]};await load()}catch(e){wallet=previous;throw e}
 }
+async function createTestWallet(){
+ stage('Creating your Testnet wallet');
+ if(!wallet||wallet.kind==='freighter'){const keys=await crypto.subtle.generateKey({name:'Ed25519'},false,['sign','verify']);wallet={kind:'demo',key:keys.privateKey,b:S.StrKey.encodeEd25519PublicKey(new Uint8Array(await crypto.subtle.exportKey('raw',keys.publicKey))),token:BufferlessHex(crypto.getRandomValues(new Uint8Array(32)))};await storage('active',wallet);await storage('demo',wallet)}
+ const setup=await api('setup'),tx=S.TransactionBuilder.fromXDR(setup.xdr,S.Networks.TESTNET);reviewSetup(tx,wallet.b,setup.pub);const signature=await crypto.subtle.sign('Ed25519',wallet.key,tx.hash());
+ const result=await api('sign',{id:setup.id,signature:btoa(String.fromCharCode(...new Uint8Array(signature)))});
+ if(result.status!=='ready'){clear();stage('Wallet setup needs a status check');button('Check wallet setup',async()=>{const state=await api('status');if(state.status==='ready')await load();else status('Setup is still being checked. No purchase payment has been submitted.')});return}
+ await load();status('Test wallet ready. Review your payment; setup did not approve a purchase.');
+}
 function anchor(parent,label,href,cls){const a=text(parent,label,'a',cls);a.href=href;return a}
 function clear(){clearInterval(clock);$('#checkout-details').replaceChildren();$('#checkout-actions').replaceChildren()}
 function emptyWallet(){
  stage('Your wallet has no spendable assets');
  text($('#checkout-details'),'Fund your Testnet account, or reconnect a wallet with spendable assets. Reserved XLM and unsupported tokens cannot be used.');
- button('Reconnect wallet',connect);anchor($('#checkout-actions'),'Set up a funded test wallet','/#wallet','btn light');button('Refresh balances',load,true);
+ button('Reconnect wallet',connect);const funding=anchor($('#checkout-details'),'Open the official Testnet faucet','https://friendbot.stellar.org/?addr='+encodeURIComponent(wallet.b),'text-link');funding.target='_blank';funding.rel='noopener noreferrer';text($('#checkout-details'),'The faucet provides free Testnet XLM only. Return here and refresh balances; your invoice stays unchanged.');button('Refresh balances',load,true);
 }
 async function load(){
  $('#checkout-disconnect').hidden=!wallet;
@@ -47,7 +56,7 @@ async function load(){
  if(i.status==='CANCELLED'){stage('Checkout cancelled');return}
  stage('Your payment');
  text($('#checkout-details'),wallet?'Connected: '+wallet.b.slice(0,6)+'…'+wallet.b.slice(-6):'Connect a funded Testnet wallet to review real balances and payment options.');if(!wallet)button('Connect my wallet',connect);
- if(!wallet)anchor($('#checkout-details'),'Try with a disposable Testnet wallet','/#wallet','text-link');
+ if(!wallet){const details=text($('#checkout-details'),undefined,'details');text(details,'About a disposable test wallet','summary');text(details,'Free Testnet XLM comes from Friendbot. Your disposable key stays in this browser; clearing site data can remove access. Setup adds official token trustlines, not funded token balances. Payment needs separate approval.');button('Create a test wallet',createTestWallet,true);}
  if(!wallet)return;
  let data;try{data=await api('balances')}catch(e){if(/GET 404 .*horizon-testnet\.stellar\.org\/accounts\//.test(e.message)){emptyWallet();return}throw e}
  if(!data.discovered.some(row=>row.eligible&&raw(row.spendable||'0')>0n)){emptyWallet();return}
@@ -67,7 +76,7 @@ async function prepare(){
  const q=await api('checkoutQuote',{preferences});quote=q;const tx=S.TransactionBuilder.fromXDR(q.xdr,S.Networks.TESTNET);
  if(q.buyer!==wallet.b||q.merchant!==intent.merchant||JSON.stringify(q.settlement)!==JSON.stringify(intent.settlement)||raw(q.amount)!==raw(intent.amount))throw Error('Merchant checkout terms changed');
  const memo=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(paymentCommitment(q))));reviewPayment(q,tx,memo);
- clear();stage('Review your payment');text($('#checkout-details'),'Recommended payment','p','eyebrow');
+ clear();stage('Review your payment');text($('#checkout-details'),'YOU PAY','p','eyebrow');
  const settlement=text($('#checkout-details'),undefined,'div','payment-settlement');text(settlement,'Merchant receives exactly','span');text(settlement,formatAsset(q.amount,q.settlement.code),'strong');
  for(const leg of q.legs){const row=text($('#checkout-details'),undefined,'div','quote-leg');text(row,formatAsset(leg.expected,leg.asset.code),'b');text(row,'Contributes '+formatAsset(leg.out,q.settlement.code));text(row,'You authorize at most '+formatAsset(leg.max,leg.asset.code),'small');const d=text(row,undefined,'details');text(d,'Exact conversion details','summary');text(d,JSON.stringify({source:leg.asset,expected:leg.expected,maximum:leg.max,contribution:leg.out,path:leg.path},null,2),'pre');}
 
@@ -81,7 +90,7 @@ async function prepare(){
   clear();stage('Submitting and verifying settlement');button('Check existing payment',load,true);
   try{await api('checkoutSubmit',{signedXdr:signed});await load()}catch(e){stage('Payment needs a status check');text($('#checkout-details'),e.message+' Check this existing payment before approving anything else.');}
  });
- button('Change payment assets',async()=>{editing=true;await load()},true);const refresh=button('Refresh quote',async()=>{editing=false;await load()},true);refresh.hidden=true;const tick=()=>{const left=Math.max(0,Math.floor(q.expires-Date.now()/1000-3));expires.textContent=left?'Quote valid for '+left+' seconds':'Quote expired. Edit payment to request a fresh quote.';approve.dataset.expired=left?'':'true';approve.disabled=!left;refresh.hidden=!!left};tick();clock=setInterval(tick,1000);
+ button('Change payment assets',async()=>{editing=true;await load()},true);button('Cancel review',async()=>{clear();quote=null;editing=false;stage('Payment review cancelled');text($('#checkout-details'),'No payment was submitted. Your order remains available.');button('Review again',load);anchor($('#checkout-actions'),'View Activity','/activity','btn light')},true);const refresh=button('Refresh quote',async()=>{editing=false;await load()},true);refresh.hidden=true;const tick=()=>{const left=Math.max(0,Math.floor(q.expires-Date.now()/1000-3));expires.textContent=left?'Quote valid for '+left+' seconds':'Quote expired. Edit payment to request a fresh quote.';approve.dataset.expired=left?'':'true';approve.disabled=!left;refresh.hidden=!!left};tick();clock=setInterval(tick,1000);
 }
 const BufferlessHex=b=>Array.from(b,n=>n.toString(16).padStart(2,'0')).join('');
 $('#checkout-disconnect').onclick=async()=>{if(busy)return;busy=true;$('#checkout-disconnect').disabled=true;try{await disconnect()}catch(e){status(e.message)}finally{busy=false;$('#checkout-disconnect').disabled=false}};

@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "financialFilesUnchanged": [
+    "payment/allocation.mjs",
+    "payment/assets.mjs",
+    "payment/customer.mjs",
+    "payment/engine.mjs",
+    "payment/http.mjs",
+    "payment/intents.mjs",
+    "payment/network.mjs",
+    "payment/outbox.mjs",
+    "payment/review.mjs",
+    "payment/sponsorship.mjs",
+    "payment/history/assets.mjs",
+    "payment/history/setup.mjs",
+    "payment/routing/discover.mjs",
+    "payment/routing/optimizer.mjs",
+    "payment/routing/paths.mjs",
+    "payment/routing/verification.mjs",
+    "smart/engine.mjs",
+    "smart/market.mjs",
+    "smart/review.mjs",
+    "smart/auth.mjs",
+    "smart/pricing.mjs",
+    "smart/reconcile.mjs",
+    "smart/funding.mjs",
+    "smart/external.mjs",
+    "smart/storage.mjs"
+  ],
+  "serverException": "One static /ui.css route only",
+  "unfinishedFourAssetStatusAndTrackedDiffUnchanged": true,
+  "baseline": "ae62520d83e3e87e70340fa102e70e06260041fc"
+}

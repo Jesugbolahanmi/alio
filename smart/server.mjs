@@ -42,6 +42,7 @@ const port = Number(process.env.PORT || 4319),
   dir = ".alio-market";
 if(process.env.VERCEL_ENV==='preview')process.env.ALIO_ORIGIN=origin;
 const files = new Map([
+  ['/ui.css','smart/ui.css'],
   ['/cobalt.css','smart/cobalt.css'],
   ['/ambient.mjs','smart/ambient.mjs'],
   ['/checkout-demo.mjs','smart/checkout-demo.mjs'],

@@ -17,11 +17,4 @@ export function formatUSDC(value,{cents=false,testnet=true,approximate=false}={}
  return exactAmount(value,{group:true,minFraction:2})+' '+label;
 }
 export function formatAsset(value,code){return exactAmount(value,{group:true})+' '+code;}
-export function formatBalance(value,code){
- const n=units(value);
- if(n===0n)return '0 '+code;
- const rounded=(n+CENT/2n)/CENT;
- if(rounded===0n)return '<0.01 '+code;
- const whole=grouped((rounded/100n).toString()),fraction=(rounded%100n).toString().padStart(2,'0').replace(/0+$/,'');
- return (n%CENT?'≈ ':'')+whole+(fraction?'.'+fraction:'')+' '+code;
-}
+export function formatBalance(value,code){return exactAmount(value,{group:true})+' '+code;}

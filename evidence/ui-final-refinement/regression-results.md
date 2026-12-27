@@ -1,0 +1,9 @@
+# Regression results
+
+Baseline: 106 tests passed. Final Node regression suite: **109 passed, 0 failed, 0 skipped** (regression-final.txt). Three new pure UI tests cover validated context, documentation routing and exact spendable display. Existing timing/display expectations were updated for the requested autoplay cycle and exact precision; security assertions remain intact.
+
+Local browser acceptance: local/journeys.json contains 19 grouped checks, including all fifteen requested journeys; 154 route/viewport cases, all twenty products, keyboard/reduced-motion checks and no unexpected page errors or failed requests. The previous nine-journey checkout verifier was updated for new intentional autoplay/funding-link behavior and also passed. All extension signatures, test-wallet setup and financial responses in these browser tests are **synthetic**. They submit no real network transactions.
+
+Build validates all twenty deliverable products and their catalogue digests. Scope verification pins financial source hashes and confirms unfinished four-asset worktree status and tracked diff remain identical. Only smart/server.mjs change is a static stylesheet mapping. No financial calculations, routes or verification modules changed.
+
+Actual hosted read-only checks and existing paid re-download recovery are recorded separately. No new chain/supplier purchase is needed for this UI release. A fresh physical Freighter/Varial rejection/approval is unverified in this release; earlier user acceptance is historical evidence only.

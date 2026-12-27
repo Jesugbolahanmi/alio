@@ -1,0 +1,6 @@
+{
+  "origin": "http://127.0.0.1:4321",
+  "phase": "before",
+  "classification": "Disconnected real pages plus synthetic authorized-state fixtures; no payments",
+  "errors": []
+}

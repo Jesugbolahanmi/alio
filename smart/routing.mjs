@@ -1,4 +1,5 @@
 export function routeFor(path,hash='') {
+  if(path==='/developers'&&/^#[a-z][a-z0-9-]*$/.test(hash))return 'developers';
   // Old shared links take precedence, including bookmarked product purchases.
   if(hash&&hash!=='#content'&&hash!=='#integration')return hash.slice(1);
   if(path.startsWith('/store/products/')){const match=path.match(/^\/store\/products\/([a-z0-9-]+)$/);return match?'product/'+match[1]:'not-found'}
@@ -13,4 +14,13 @@ export function pathFor(route) {
   const [page,id]=route.split('/');
   if(page==='product')return '/store/products/'+id;
   return ({home:'/',store:'/store',api:'/services',gifts:'/gift-cards',purchases:'/activity',help:'/help'})[page]||'/#'+route;
+}
+
+// Presentation context only. The backend remains authoritative for invoices and prices.
+export function walletContext(value,products=[]){
+ if(!value||typeof value!=='object')return null;
+ if(value.kind==='demo'&&['1','5','10'].includes(value.amount))return {kind:'demo',amount:value.amount};
+ if(value.kind==='store'&&products.some(p=>p.sku===value.sku))return {kind:'store',sku:value.sku};
+ if(value.kind==='return'&&/^\/(?:services(?:\/(?:fortune|portrait|orders\/[a-f0-9-]{36}))?|receipt\/(?:[a-f0-9-]{36}|[a-f0-9]{64})|activity\/[a-f0-9-]{36})$/.test(value.path))return {kind:'return',path:value.path};
+ return null;
 }
