@@ -85,4 +85,8 @@ test('status outage cannot reveal a download or permit repayment, CSRF is refuse
 test('wrong merchant, amount, asset or association cannot authorize a paid download',async()=>{
  for(const change of [{merchant:'wrong'},{amount:'0.04'},{orderReference:randomUUID()},{settlement:{code:'USDC',issuer:'wrong'}}]){const f=setup();f.settle();Object.assign(f.intent,change);assert.equal((await f.invoke('/download',{owned:true})).status,503);assert.equal(f.verified,0)}
 });
+test('a previously ready record cannot bypass a current non-settled payment status',async()=>{
+ const f=setup();f.settle();await f.invoke('/order',{owned:true});f.intent.status='RECOVERY_REQUIRED';
+ const r=await f.invoke('/download',{owned:true});assert.equal(r.status,409);assert.doesNotMatch(r.body,/Download field guide/);assert.match(r.body,/Checking your payment/);
+});
 

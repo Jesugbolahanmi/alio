@@ -155,7 +155,7 @@ export function createApplication({store,api,verify,config,now=Date.now,assets={
     // Status calls are bounded in the browser and limited per session on the server.
     if(path==='/order/status')await rate(req,'status:'+order.reference,12);
     const r=await reconcile(order);order=r.order;
-    const ready=!!(order.ready&&order.proof&&order.notificationVerified&&order.fulfilmentAcknowledged);
+    const ready=!!(r.intent.status==='SETTLED'&&order.ready&&order.proof?.verified&&order.notificationVerified&&order.fulfilmentAcknowledged);
     if(path==='/download'){
      if(!ready)return send(409,orderView(order,r.intent));
      res.setHeader('Content-Disposition','attachment; filename="fieldwork-interview-guide.txt"');return send(200,guide(order.proof),'text/plain; charset=utf-8');

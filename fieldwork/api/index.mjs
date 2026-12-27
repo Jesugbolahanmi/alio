@@ -15,5 +15,6 @@ async function verify(order,intent){
  const r=await fetch('https://horizon-testnet.stellar.org/transactions/'+intent.proof.hash,{signal:AbortSignal.timeout(6000)});
  if(!r.ok)throw Error('Testnet confirmation unavailable');verifyMerchantEnvelope(await r.json(),intent.proof,config.destination);
 }
-const assets=Object.fromEntries(['recovery-client.mjs','freighter.mjs'].map(name=>['/'+name,readFileSync(new URL('../'+name,import.meta.url),'utf8')]));
+// Literal paths let Vercel's file tracer include both browser modules in the function.
+const assets={'/recovery-client.mjs':readFileSync(new URL('../recovery-client.mjs',import.meta.url),'utf8'),'/freighter.mjs':readFileSync(new URL('../freighter.mjs',import.meta.url),'utf8')};
 export default createApplication({store:postgresStore(),api,verify,config,assets});
