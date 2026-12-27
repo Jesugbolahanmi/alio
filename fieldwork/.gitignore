@@ -1,3 +1,5 @@
 .vercel
 .env*
 !.env.example
+build-version.json
+public/
