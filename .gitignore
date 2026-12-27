@@ -15,3 +15,6 @@ smart/build-version.json
 private/products/
 .env*
 !.env.example
+
+# Private Cobalt reference comparisons and test artifacts
+evidence/alio-cobalt/

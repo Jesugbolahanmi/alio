@@ -5,7 +5,9 @@ import { fmt, raw } from "./planner.mjs";
 import {exactAmount,formatUSDC,formatAsset,formatBalance} from './amounts.mjs';
 import {productPrice} from './pricing.mjs';
 import { routeFor, pathFor } from './routing.mjs';
-import { renderPlatform } from './platform.mjs';
+import { renderPlatform,disposePlatform } from './platform.mjs';
+import {mountAmbient} from './ambient.mjs';
+const ambient=mountAmbient();
 import {deliveryStatus} from './delivery.mjs';
 import {renderServices,externalCall} from './services-ui.mjs';
 const $ = (s) => document.querySelector(s),
@@ -738,9 +740,11 @@ function mini(p,el){const box=document.createElement('div');box.className='mini-
 function renderView(){
  if(!$('#featured'))return;
  const p=product();if(!p)return;
+ ambient.setView(view);
  const externalView=['services','external-service','external-order'].includes(view);
  const platform=externalView||['home','checkout-landing','merchants','developers','payment','receipt'].includes(view);
  $('#platform-view').hidden=!platform;
+ if(!platform||externalView)disposePlatform();
  if(externalView)renderServices($('#platform-view'),{wallet,signFunding:walletSignature,serviceId:view==='external-service'?routeFor(location.pathname,location.hash).split('/')[1]:undefined,orderId:view==='external-order'?routeFor(location.pathname,location.hash).split('/')[1]:undefined,signAuth:async(encoded,a)=>{
   const {digest}=inspect(StellarSdk,encoded,wallet.b,a);
   if(wallet.kind==='freighter'){await ensureWalletNetwork();const result=await walletApproval(Freighter.signAuthEntry(encoded,{networkPassphrase:Networks.TESTNET,address:wallet.b}));requireThat(!result.error&&result.signedAuthEntry&&result.signerAddress===wallet.b,'Wallet authorization cancelled or unavailable. No payment was submitted.');await ensureWalletNetwork();return result.signedAuthEntry;}
@@ -748,7 +752,7 @@ function renderView(){
  }}).catch(e=>{$('#global-status').textContent=e.message});
  else if(platform)renderPlatform(view,{wallet,state,call,detailId:routeFor(location.pathname,location.hash).split('/')[1]}).catch(e=>{$('#global-status').textContent=e.message});
  for(const [id,yes] of Object.entries({'home':false,'catalog-view':view==='store','detail-view':['detail','not-found'].includes(view),'purchase-view':view==='purchases','help-view':view==='help','flow-view':['wallet','checkout','api','gifts','studio','order'].includes(view)}))$('#'+id).hidden=!yes;
- const nav=externalView?'api':platform?view:view==='api'?'api':view==='gifts'?'gifts':['purchases','studio','order','help'].includes(view)?'purchases':'store';
+ const nav=externalView?'api':view==='home'?'checkout-landing':platform?view:view==='api'?'api':view==='gifts'?'gifts':['purchases','studio','order','help'].includes(view)?'purchases':'store';
  document.querySelectorAll('[data-nav]').forEach(a=>{a.removeAttribute('aria-current');if(a.dataset.nav===nav)a.setAttribute('aria-current','page')});
  $('#wallet-nav').replaceChildren();textBlock($('#wallet-nav'),wallet?(wallet.kind==='freighter'?'Freighter '+shortAddress(wallet.b):walletName(wallet).split(' #')[0]):'Connect wallet','span');
  $('#wallet-nav').title=wallet?(walletName(wallet)+' · '+wallet.b):'Choose a wallet';

@@ -1,3 +1,5 @@
+import {mountAmbient} from '/ambient.mjs';
+mountAmbient().setView('checkout');
 import * as Freighter from '/freighter.mjs';
 import { paymentCommitment, reviewPayment } from '/payment/review.mjs';
 import { raw } from '/planner.mjs';

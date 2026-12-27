@@ -1,29 +1,43 @@
+import {createPaymentDemo,assetIcon} from './checkout-demo.mjs';
 import {formatUSDC,formatAsset,formatBalance} from './amounts.mjs';
 import { routeFor } from './routing.mjs';
 import { fmt } from './planner.mjs';
 import {deliveryStatus} from './delivery.mjs';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const link=(text,href,cls='btn')=>{const a=el('a',text,cls);a.href=href;return a};
-let generation=0;
+let generation=0,demoInstance;
+export function disposePlatform(){generation++;demoInstance?.destroy();demoInstance=null;document.querySelector('#platform-view')?.replaceChildren()}
 export async function renderPlatform(view,ctx){
+ demoInstance?.destroy();demoInstance=null;
  const gen=++generation,root=document.querySelector('#platform-view');root.replaceChildren();root.className='platform '+(view==='home'?'platform-home':'');
  const section=(title,copy)=>{const s=el('section',undefined,'product-section');if(title)s.append(el(root.children.length===0&&view!=='home'?'h1':'h2',title));if(copy)s.append(el('p',copy,'lead'));root.append(s);return s};
  const action=(parent,label,fn,cls='')=>{const b=el('button',label,cls);b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){let p=parent.querySelector('[role=status]');if(!p){p=el('p');p.setAttribute('role','status');parent.append(p)}p.textContent=e.message}finally{b.disabled=false}};parent.append(b);return b};
  if(view==='home'){
-  const hero=section();hero.className='platform-hero';const copy=el('div',undefined,'platform-hero-copy');copy.append(el('span','ALIO CHECKOUT · STELLAR TESTNET','eyebrow'),el('h1','Pay with what\nyou have.'),el('p','Combine your wallet balances into a single payment. You choose what to spend. Merchants receive what they accept.','hero-description'));
-  const buttons=el('div',undefined,'hero-actions');buttons.append(link('Try Alio Checkout ↗','/checkout'),link('Explore the Store','/store','btn light'));copy.append(buttons,link('Building a product? Integrate Alio →','/developers','text-link'));hero.append(copy);
-  const demo=el('div',undefined,'hero-checkout');hero.append(demo);
+  const hero=section();hero.className='platform-hero';const copy=el('div',undefined,'platform-hero-copy');
+  const headline=el('h1');headline.append(document.createTextNode('Pay with what'),el('span','you have.'));
+  copy.append(el('span','ALIO CHECKOUT \u00b7 STELLAR TESTNET','eyebrow'),headline,el('p','Choose which balances to combine. The merchant gets one payment in the asset they accept.','hero-description'));
+  const buttons=el('div',undefined,'hero-actions');buttons.append(link('Try Alio Checkout \u2197','/checkout'),link('Explore the Store','/store','btn light'));copy.append(buttons,link('Building a product? Integrate Alio \u2192','/developers','text-link'));hero.append(copy);
+  const column=el('div',undefined,'hero-payment-column'),wallet=el('section',undefined,'hero-wallet');wallet.setAttribute('aria-label','Real wallet');column.append(wallet);hero.append(column);
+  demoInstance=createPaymentDemo();column.append(demoInstance.element);
   if(ctx.wallet){
-   demo.append(el('span','CONNECTED WALLET','eyebrow'),el('h3','Your payment starts here.'),el('p','Live spendable balances. Conversion routes and the exact merchant amount are checked when you request a quote.'));
-   try{const b=await ctx.call('balances');if(gen!==generation)return;for(const row of b.discovered){const line=el('div',undefined,'line');line.append(el('b',row.asset.code||row.asset.type),el('span',formatBalance(row.spendable||'0',row.asset.code||row.asset.type)+' available'));demo.append(line)}demo.append(link('Get a live checkout quote','/checkout'))}catch(e){demo.append(el('p',e.message),link('Reconnect wallet','/#wallet'))}
+   const heading=el('div',undefined,'wallet-heading');heading.append(el('h2','Connected wallet'),el('span','Available to spend'));wallet.append(heading);
+   const balances=el('div',undefined,'hero-balances');balances.setAttribute('aria-busy','true');balances.append(el('p','Loading live balances\u2026','wallet-loading'));wallet.append(balances);
+   wallet.append(link('Get a live checkout quote \u2192','/checkout','btn wide'));
+   try{
+    const data=await ctx.call('balances');if(gen!==generation)return;balances.replaceChildren();balances.setAttribute('aria-busy','false');
+    for(const row of data.discovered){
+     const code=row.asset.code||row.asset.type,item=el('div',undefined,'hero-balance'),copy=el('div');item.append(assetIcon(code));
+     const duplicate=data.discovered.filter(r=>(r.asset.code||r.asset.type)===code).length>1;
+     copy.append(el('span',code+(duplicate&&row.asset.issuer?' · '+row.asset.issuer.slice(0,4)+'…'+row.asset.issuer.slice(-4):'')),el('strong',formatAsset(row.spendable||'0','').trim()));
+     if(row.eligible===false)copy.append(el('small','Not eligible','balance-ineligible'));item.append(copy);
+     const detail=el('details');detail.append(el('summary','Asset details'),el('p','Spendable: '+formatAsset(row.spendable||'0',code)),el('p','Total: '+formatAsset(row.balance||'0',code)));
+     if(row.asset.issuer)detail.append(el('code',row.asset.issuer));if(row.reason)detail.append(el('p',row.reason));if(row.eligible===false)detail.append(el('p','Not currently eligible for payment.'));item.append(detail);balances.append(item);
+    }
+    if(!data.discovered.length)balances.append(el('p','No supported balances found. Refresh in Wallet overview.'));
+   }catch(e){if(gen!==generation)return;balances.replaceChildren(el('p',e.message),link('Refresh or reconnect wallet','/#wallet','text-link'));balances.setAttribute('aria-busy','false')}
   }else{
-   demo.append(el('div','Interactive example · illustrative amounts','demo-label'),el('div','Alio Studio','demo-merchant'),el('small','Amount due'),el('h2',formatUSDC('10')));
-   const label=el('div',undefined,'line');label.append(el('b','Pay using'),el('span','USDC equivalents'));demo.append(label);
-   const amounts=[3,4,3],values=[];
-   ['USDC','XLM','Eligible asset'].forEach((name,i)=>{const row=el('label',undefined,'example-asset');row.append(el('span',name));const input=el('input');input.type='range';input.min='0';input.max='10';input.step='1';input.value=String(amounts[i]);input.setAttribute('aria-label','Illustrative '+name+' contribution');const out=el('b',String(amounts[i]));row.append(input,out);demo.append(row);values.push(input);input.oninput=()=>{out.textContent=input.value;sum()}});
-   const total=el('div',undefined,'demo-total'),remaining=el('p',undefined,'demo-remaining');demo.append(total,remaining);
-   function sum(){const n=values.reduce((sum,i)=>sum+BigInt(i.value),0n);total.textContent='Merchant receives '+formatUSDC(n.toString());remaining.textContent=n===10n?'Example allocation complete. No funds will move.':n<10n?formatUSDC((10n-n).toString())+' remaining in this example.':'Reduce the example by '+formatUSDC((n-10n).toString())+'.'}sum();
-   demo.append(el('p','Network fee: covered in eligible sponsored checkouts. One payment approval when account setup is complete.','fine-print'),link('Continue to real Testnet checkout','/checkout','btn wide'));
+   wallet.classList.add('hero-wallet--disconnected');wallet.append(el('h2','Your payment starts here.'),el('p','Connect a Stellar Testnet wallet to see your actual available balances.'));
+   const actions=el('div',undefined,'wallet-connect-actions');actions.append(link('Connect wallet','/#wallet','btn'),link('Try a test wallet','/#wallet','btn light'));wallet.append(actions);
   }
   const steps=section('One payment. More possibilities.','A familiar checkout, with more flexibility in how you pay.');const grid=el('div',undefined,'steps-grid');[['01','Connect your wallet','Alio discovers the assets you can use.'],['02','Choose how to pay','Combine eligible balances or let Alio find a payment route.'],['03','Pay once','Approve the payment. The merchant receives the agreed amount.']].forEach(([n,t,p])=>{const a=el('article');a.append(el('span',n,'step-number'),el('h3',t),el('p',p));grid.append(a)});steps.append(grid);
   const together=section('Your balances work better together.','A single balance may fall short. Alio can combine eligible assets to complete your payment.');together.classList.add('balance-story');const diagram=el('div',undefined,'settlement-diagram');diagram.append(el('div','USDC + XLM + eligible assets','source-assets'),el('span','→'),el('strong','Alio Checkout'),el('span','→'),el('div','One merchant settlement','settlement-output'));together.append(diagram,el('p','Available combinations depend on your spendable balances and live liquidity. INK is an Alio-issued demonstration asset with controlled liquidity.','fine-print'));
