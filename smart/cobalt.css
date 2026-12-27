@@ -55,6 +55,7 @@ body[data-cobalt-view=home] main{max-width:1344px;padding:0 28px}
 .demo-combine{display:grid;grid-template-columns:138px minmax(25px,1fr) 152px;align-items:center;min-height:132px}
 .demo-source{display:grid;grid-template-columns:25px minmax(0,1fr) auto;gap:8px;align-items:center;height:44px;font-size:15px}
 .demo-source strong{font-weight:700;font-variant-numeric:tabular-nums}
+.demo-sources{padding-right:12px}
 .demo-routes{width:100%;height:132px;overflow:visible;display:block}.demo-routes path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
 .demo-target{display:grid;gap:6px;justify-items:center;padding:14px 8px;background:#dcf8ef;border-radius:14px;text-align:center;color:#18162c}
 .demo-target span{font-size:11px;color:#14735d}.demo-target strong{font-size:22px;line-height:1.2;letter-spacing:-.5px;white-space:nowrap}
