@@ -1,3 +1,5 @@
+> Current release: new payments exclude INK. Historical USDC/INK receipts remain verifiable. New disposable accounts use official Friendbot XLM and buyer-owned USDC/EURC trustlines; no issuer, maker offer or treasury invoice grant is created.
+
 # Alio payment engine
 
 Alio Store now consumes a catalog-independent payment engine in `payment/`. Existing USDC/INK receipts, x402, wallet authentication, sponsored onboarding, delivery bundles, and the separate escrow project remain supported.
@@ -18,7 +20,7 @@ Alio Store now consumes a catalog-independent payment engine in `payment/`. Exis
 
 All authoritative arithmetic uses BigInt units of 10^-7. Values must fit signed Stellar int64 amounts. Quotes settle exactly the requested amount directly to the merchant. Direct settlement is preferred; remaining assets follow explicit customer preference, then deterministic identity order. A binary search finds the largest deliverable amount within each source balance and customer limit, including slippage. Conversion cost walks live order-book levels and rounds each debit upward.
 
-This is a conservative feasible-allocation strategy, **not a global minimum-cost optimizer**. Costs in unrelated asset units are not comparable without an independently defined valuation model. The UI exposes exclusions and the existing INK cap; the engine/API additionally accept per-asset caps and preferred order. Full manual allocation controls remain outstanding.
+This is a conservative feasible-allocation strategy, **not a global minimum-cost optimizer**. Costs in unrelated asset units are not comparable without an independently defined valuation model. The UI and API expose supported-asset exclusions, per-asset caps and preferred order. Retired assets cannot be re-enabled by a browser preference or legacy issuer argument.
 
 Split conversions currently use direct source/settlement books. Each source identity is used at most once, so legs cannot share an offer or intermediate pool. Multi-hop splits and liquidity-pool-only routes are deliberately unsupported. Horizon strict-receive discovery confirms each exact proposed receive amount. A preflight refresh checks balances, receiving capacity, sequence, quote-ledger hash and current depth; Stellar atomically enforces all send maxima even if liquidity changes after preflight. A quote is not an execution guarantee.
 

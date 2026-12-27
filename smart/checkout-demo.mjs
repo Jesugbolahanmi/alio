@@ -18,7 +18,7 @@ export function routePoint(index,progress){
  return {x:u*u*u*0+3*u*u*t*90+3*u*t*t*135+t*t*t*220,y:u*u*u*y+3*u*u*t*y+3*u*t*t*66+t*t*t*66};
 }
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
-export function assetIcon(code){const n=el('span',code==='USDC'?'$':code==='XLM'?'≋':code==='EURC'?'€':code==='INK'?'∕∕':code.slice(0,1),'asset-icon asset-icon--'+(['USDC','XLM','EURC','INK'].includes(code)?code.toLowerCase():'other'));n.setAttribute('aria-hidden','true');return n;}
+export function assetIcon(code){const n=el('span',code==='USDC'?'$':code==='XLM'?'≋':code==='EURC'?'€':code.slice(0,1),'asset-icon asset-icon--'+(['USDC','XLM','EURC'].includes(code)?code.toLowerCase():'other'));n.setAttribute('aria-hidden','true');return n;}
 export function createPaymentDemo(){
  const root=el('section',undefined,'payment-demo');root.setAttribute('aria-label','How to pay with Alio demonstration');
  const heading=el('div',undefined,'demo-heading');heading.append(el('h2','How to pay with Alio'),el('span','Demo only','demo-badge'));root.append(heading);

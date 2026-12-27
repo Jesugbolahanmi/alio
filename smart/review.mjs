@@ -86,48 +86,9 @@ export function review(o, tx, memo) {
       raw(String(o.card?.unit ?? price)),
   );
 }
-export function reviewSetup(tx, b, pub) {
-  const [begin, create, usd, ink, end, fund, grant] = tx.operations;
-  requireThat(new Set([b, pub.s, pub.v, pub.m, pub.i, issuer]).size === 6);
-  requireThat(
-    tx.operations.length === 7 &&
-      tx.source === pub.s &&
-      begin.type === "beginSponsoringFutureReserves" &&
-      !begin.source &&
-      begin.sponsoredId === b,
-  );
-  requireThat(
-    create.type === "createAccount" &&
-      create.destination === b &&
-      !create.source &&
-      raw(create.startingBalance) === 0n,
-  );
-  for (const [line, c] of [
-    [usd, "USDC"],
-    [ink, "INK"],
-  ])
-    requireThat(
-      line.source === b &&
-        line.type === "changeTrust" &&
-        raw(line.limit) === raw("20") &&
-        isAsset(line.line, c, pub.i),
-    );
-  requireThat(end.type === "endSponsoringFutureReserves" && end.source === b);
-  requireThat(
-    !fund.source &&
-      fund.type === "pathPaymentStrictReceive" &&
-      fund.sendAsset.isNative() &&
-      raw(fund.sendMax) === raw("12") &&
-      !fund.path.length &&
-      fund.destination === b &&
-      isAsset(fund.destAsset, "USDC", pub.i) &&
-      raw(fund.destAmount) === raw("0.6"),
-  );
-  requireThat(
-    grant.source === pub.i &&
-      grant.type === "payment" &&
-      grant.destination === b &&
-      isAsset(grant.asset, "INK", pub.i) &&
-      raw(grant.amount) === raw("0.4"),
-  );
+export function reviewSetup(tx,b,pub){
+ requireThat(tx.source===b&&b!==pub.s&&b!==pub.v&&tx.operations.length>=1&&tx.operations.length<=2,'Unexpected trustline setup');
+ const allowed={USDC:issuer,EURC:'GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO'},seen=new Set();
+ for(const op of tx.operations){requireThat(op.type==='changeTrust'&&!op.source&&allowed[op.line.code]===op.line.issuer&&op.limit==='1000.0000000'&&!seen.has(op.line.code),'Unexpected trustline setup');seen.add(op.line.code)}
+ requireThat(BigInt(tx.fee)===100n*BigInt(tx.operations.length)&&Number(tx.timeBounds.maxTime)<=Date.now()/1000+125,'Unexpected setup fee or expiry');
 }

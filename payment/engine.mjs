@@ -1,3 +1,4 @@
+import {policy as activePolicy} from './assets.mjs';
 import { Account, Memo, TransactionBuilder, Keypair, xdr, StrKey, Asset } from '@stellar/stellar-sdk';
 import { randomUUID, createHash } from 'node:crypto';
 import { TESTNET, assertTestnet, assertTransactionNetwork } from './network.mjs';
@@ -76,6 +77,8 @@ async function quote({buyer,merchant,settlement,total,sponsor,approved,preferenc
   check((funding?buyer===merchant:buyer!==merchant)&&buyer!==sponsor,'Buyer must differ from merchant and sponsor');
   sdkAsset(settlement);amount(total);
   check(Number.isSafeInteger(ttl)&&ttl>=15&&ttl<=180,'Invalid quote lifetime');
+  approved=approved.filter(a=>activePolicy().some(p=>key(p)===key(a)));
+  check(approved.some(a=>key(a)===key(settlement)),'Settlement asset is not supported for new payments');
   const data=snapshotData??await snapshot(buyer,merchant,approved);
   check(data.rows.some(row=>row.eligible&&amount(row.spendable)>0n),'Your wallet has no spendable assets. Fund your Testnet wallet or reconnect a funded wallet.');
   const fee=String(data.ledger.base_fee_in_stroops);
@@ -86,13 +89,15 @@ async function quote({buyer,merchant,settlement,total,sponsor,approved,preferenc
   const q={...(funding?{funding}:{}),...(purchase?{purchase}:{}),version:2,id:randomUUID(),network:'testnet',buyer,merchant,settlement,amount:fmt(amount(total)),sponsor,
     sequence:data.account.sequence,createdAt:new Date().toISOString(),expires:Math.floor(Date.now()/1000)+ttl,
     ledger:data.ledger.sequence,genesis:data.ledger.hash,fee,preferences,slippageBps,
-    legs:allocation.legs,assets:data.rows,diagnostics:allocation.diagnostics,strategy:allocation.strategy,
-    liquidityDisclosure:'Live Horizon path quotes; execution may use SDEX offers and liquidity pools. INK is an Alio demonstration asset. Liquidity counterparty and funding independence are unknown unless separately evidenced (Class U/C).'};
+    legs:allocation.legs,assets:data.rows.filter(r=>approved.some(a=>key(a)===key(r.asset))),diagnostics:allocation.diagnostics,strategy:allocation.strategy,
+    liquidityDisclosure:'Live Horizon path quotes; execution may use SDEX offers and liquidity pools. Liquidity counterparty and funding independence are unknown unless separately evidenced (Class U/C).'};
   q.xdr=buildPayment(q).toXDR();q.hash=transactionId(buildPayment(q));
   return q;
 }
 export async function preflightPayment(q,approved) {
   check(q.expires>Math.floor(Date.now()/1000)+3,'Quote expired. Review a new quote.');
+  approved=activePolicy();
+  check([q.settlement,...q.legs.flatMap(l=>[l.asset,...(l.path||[])])].every(a=>approved.some(p=>key(p)===key(a))),'This quote contains a retired or unsupported asset. Review a new payment quote.');
   check(buildPayment(q).toXDR()===q.xdr,'Quote encoding changed');
   const data=await snapshot(q.buyer,q.merchant,approved);
   if(q.funding){

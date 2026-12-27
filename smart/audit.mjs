@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { xdr, Keypair } from "@stellar/stellar-sdk";
 import { load, get, host, network, hash, txId } from "../network.mjs";
 import { decode, verify, amounts, receipt } from "./engine.mjs";
-import { reviewSetup } from "./review.mjs";
+import { reviewSetup } from "../payment/history/setup.mjs";
 import { raw, issuer } from "./planner.mjs";
 const { o, r, setup } = load("evidence/receipt.json");
 const init = decode(setup.envelope_xdr);

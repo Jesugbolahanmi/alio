@@ -38,7 +38,7 @@ body[data-cobalt-view=home] main{max-width:1344px;padding:0 28px}
 .hero-wallet>p{margin:0;font-size:15px;line-height:1.55}.wallet-connect-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}.wallet-connect-actions .btn{flex:1;font-size:14px;padding:12px 16px;white-space:nowrap}
 .wallet-loading{margin:0;font-size:14px}.hero-wallet--disconnected{justify-content:center}
 .asset-icon{display:inline-grid;place-items:center;flex-shrink:0;width:25px;height:25px;border-radius:50%;color:white;background:#5e6076;font-weight:600;font-size:17px;line-height:1;letter-spacing:-1px}
-.asset-icon--usdc{background:#287bdb}.asset-icon--xlm{background:#18162c;font-size:24px;transform:rotate(-20deg)}.asset-icon--eurc{background:#008d89}.asset-icon--ink{background:#6940ef}
+.asset-icon--usdc{background:#287bdb}.asset-icon--xlm{background:#18162c;font-size:24px;transform:rotate(-20deg)}.asset-icon--eurc{background:#008d89}
 .hero-balance>.asset-icon{width:32px;height:32px}
 .payment-demo{min-height:332px;padding:20px 28px 10px;display:flex;flex-direction:column;gap:8px}
 .demo-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}

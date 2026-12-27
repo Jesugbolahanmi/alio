@@ -36,7 +36,7 @@ import {
   verify,
   inventory,
 } from "./engine.mjs";
-import { requireThat } from "./review.mjs";
+import { reviewSetup, requireThat } from "./review.mjs";
 const port = Number(process.env.PORT || 4319),
   origin = (process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_URL?'https://'+process.env.VERCEL_URL:process.env.ALIO_ORIGIN) || "http://127.0.0.1:" + port,
   dir = ".alio-market";
@@ -187,7 +187,8 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
     requireThat(st,'Connect a wallet first.');
     const [a,ls]=await Promise.all([account(b),get(host+'/ledgers?order=desc&limit=1')]);
     const l=ls._embedded.records[0];requireThat(Math.abs(Date.now()-Date.parse(l.closed_at))<45000,'Network data is stale');
-    return {...available(a,st.pub.i,l.base_reserve_in_stroops),discovered:discover(a,l.base_reserve_in_stroops,policy(st.pub.i)),assets:a.balances.map(({asset_type,asset_code,asset_issuer,balance,is_authorized})=>({asset_type,asset_code,asset_issuer,balance,is_authorized})),mode:st.mode||'demo'};
+    const rows=discover(a,l.base_reserve_in_stroops,policy()).filter(r=>policy().some(p=>(p.type==='native'?'native':p.type+':'+p.code+':'+p.issuer)===(r.asset.type==='native'?'native':r.asset.type+':'+r.asset.code+':'+r.asset.issuer)));
+    return {discovered:rows,mode:st.mode||'demo'};
   }
   if(action==="pass"||action==="rotatePass")return issue(dir,st,action==="rotatePass");
   if (action === "reveal") {
@@ -239,23 +240,7 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
     return summary(st);
   }
   if (st.active?.signed) return summary(st);
-  if (action === "grant") {
-    requireThat(
-      !st.grant && st.status === "ready" && !st.apiPending,
-      "Check the existing wallet.",
-    );
-    session ??= await market(dir);
-    const tx = await grant(session, b);
-    st.active = null;
-    st.grant = { hash: txId(tx), pending: true };
-    await writeState(file, st);
-    try {
-      await submit(tx);
-      st.grant.pending = false;
-      await writeState(file, st);
-    } catch {}
-    return summary(st);
-  }
+  if(action==='grant')throw Error('Treasury funding is retired. Use the official Testnet faucet.');
   if (action === "xquote" || action === "xpay") {
     requireThat(!process.env.VERCEL,"x402 requires the persistent Node server in this build. No payment was sent.");
     requireThat(
@@ -330,6 +315,7 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
     await reserveSponsorship(st.pub.s,b,t.o.hash);
     t.hash = t.o.outer = txId(tx);
   }
+  if(!t.o)reviewSetup(tx,b,st.pub);
   t.signed = tx.toXDR();
   st.status = "pending";
   await writeState(file, st);

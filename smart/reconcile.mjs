@@ -52,7 +52,7 @@ export async function reconcile(st, file) {
   } else {
     st.status = t.o ? "ready" : "new";
     st.reason =
-      "Network rejected the transaction. No purchase funds moved. Alio covers any network fee. Request a new quote.";
+      t.o?'Network rejected the transaction. No purchase funds moved. Alio covers any network fee. Request a new quote.':'Wallet setup failed. Your Testnet wallet may have paid a network fee. Check its status before trying setup again.';
   }
   st.last = { hash: t.hash, success: r.successful };
   st.active = null;

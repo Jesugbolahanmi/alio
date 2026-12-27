@@ -267,7 +267,7 @@ function paymentDisplay() {
     return;
   }
   if (state.status === "new") {
-    body.innerHTML = "<p>Create a disposable wallet to try Alio with sponsored Testnet funds, or connect an existing funded Freighter wallet. No real funds are used here.</p><p>The disposable wallet starts with 0.60 test USDC and 0.40 INK store credit. Setup approves two test token trustlines; purchases need separate approval.</p>";
+    body.innerHTML = '<p>Connect an existing Stellar Testnet wallet, or create a disposable wallet funded with XLM by the official Testnet faucet. No real funds are used.</p><p>Setup adds USDC and EURC trustlines. Token balances are not supplied by Alio; a purchase needs available funds, an executable route and separate approval.</p>';
     const inexpensive=textBlock(body,'Try Focus clock for 1 test USDC','a');inexpensive.href='/store/products/focus';
     button("Connect Freighter wallet", connectFreighter);
     button("Create disposable test wallet", setup, true);
@@ -275,8 +275,8 @@ function paymentDisplay() {
     return;
   }
   body.innerHTML =
-    '<p>Total · <b>'+formatUSDC(productPrice(p))+'</b></p><label for="budget">Maximum store credit to use (INK)</label><input id="budget" type="number" min="0" max="1" step="0.0000001"><p>Alio uses available USDC first, then eligible selected assets with live conversion routes. Refresh balances to choose assets. Your INK limit applies separately. The starter balance covers a 1 test USDC product; higher prices need more eligible funds.</p>';
-  $("#budget").value = limit;
+    '<p>Total: <b>'+formatUSDC(productPrice(p))+'</b></p><input id="budget" type="hidden" value="0"><p>Alio checks supported wallet balances and executable payment routes. Set optional spending caps under available balances.</p>';
+  $("#budget").value = "0";
   if (view === "wallet") showWalletIdentity(body);
   button("Review payment", compare);
   button("Refresh balances", showBalances,true);
@@ -344,8 +344,6 @@ async function compare() {
     formatUSDC(o.payment?.amount||String(p.unit)) +
     '</h3><div>Alio covers the fee</div></div><details><summary>Exact payment and balance details</summary><pre>'+JSON.stringify({amount:o.payment?.amount||String(p.unit),balances:o.input.balances,legs:o.route.legs},null,2)+'</pre><p>Seller · ' +
     o.pub.v +
-    "</p><p>Store credit issuer · " +
-    o.pub.i +
     "</p><p>Fee sponsor · " +
     o.pub.s +
     '</p></details><p id="clock"></p>';
@@ -495,20 +493,7 @@ $("#service").onchange = () => {
   apiInfo();
   display();
 };
-function fundButton() {
-  if (state.status !== "ready" || state.pendingService) return;
-  if (!state.grant)
-    button(
-      "Add 10 test USDC (once)",
-      async () => {
-        msg("Requesting test funds from the demo sponsor…");
-        state = await call("grant");
-        display();
-      },
-      true,
-    );
-  else if (state.grant.pending) button("Check test funding", sync, true);
-}
+function fundButton() {}
 const selectedGift = () => giftList.find((x) => x.sku === $("#card").value);
 async function loadGifts() {
   const select = $("#card"),
@@ -588,18 +573,7 @@ function displayGift(el) {
     el,
     "Alio verifies your Stellar Testnet payment first, then orders through its separate Reloadly sandbox balance. Supplier delivery may remain pending and can be checked without paying again.",
   );
-  const label = textBlock(el, "Maximum store credit to use (INK)", "label");
-  label.htmlFor = "budget";
-  const input = document.createElement("input");
-  Object.assign(input, {
-    type: "number",
-    id: "budget",
-    value: limit,
-    min: "0",
-    max: "1",
-    step: "0.0000001",
-  });
-  el.append(input);
+  const input=document.createElement('input');input.id='budget';input.type='hidden';input.value='0';el.append(input);
   button("Review payment", compare);
   fundButton();
 }
@@ -776,7 +750,7 @@ function renderView(){
   if(confirmed){const icon=textBlock(heading,'✓','span');icon.className='confirmation-mark';icon.setAttribute('aria-hidden','true')}
   textBlock(heading,confirmed?'Your purchase is ready':titles[view],'h1');textBlock(heading,confirmed?'Payment independently confirmed on Stellar Testnet. Your purchase is available below.':view==='checkout'?'Check the recipient and amounts before you sign on Stellar Testnet.':view==='api'?'Choose a service. Each request needs your approval and uses test USDC only.':view==='gifts'?'Only eligible products returned by Reloadly sandbox can be purchased.':view==='studio'?'Your personal API pass':state.status==='new'?'A disposable Testnet wallet for trying Alio. No real funds.':'Alio checks your balances and available exchange offers before preparing a payment.').className='lead';
   if(view==='wallet'&&state.status==='new'){
-   ctx.className='dark-panel';ctx.innerHTML='<span class="eyebrow">Disposable demo · Stellar Testnet</span><h2>Your starter balance</h2><div><span class="large">1.00</span> test USDC value</div><p>Requested from the demo sponsor. Availability is checked during setup.</p><div class="line"><b>0.60 test USDC</b></div><div class="line"><b>0.40 INK store credit</b></div><div class="line"><b>0.00 XLM needed</b></div><p>Keep this browser profile. Clearing site data can remove access to this disposable wallet.</p>';
+   ctx.className='dark-panel';ctx.innerHTML='<span class="eyebrow">Disposable wallet - Stellar Testnet</span><h2>Start with Testnet XLM</h2><p>The official Testnet faucet funds a fresh account. Your actual spendable balance is read from the network.</p><p>Setup adds verified USDC and EURC trustlines. No Alio payment token or guaranteed USDC starter balance is supplied.</p><p>Keep this browser profile. Clearing site data can remove access to this disposable wallet.</p>';
   }else if(view==='api'){
    ctx.className='';for(const [kind,title,sku,price] of [['club','Book club kit','frankenstein','0.01'],['remote','402.md test response','wave','0.05']]){const b=document.createElement('button');b.className='service-card'+(service()===kind?' selected':'');b.append(artwork(products.find(p=>p.sku===sku)));const content=document.createElement('div');textBlock(content,title,'h3');textBlock(content,kind==='club'?'Alio / Ten reading activities':'wallet.402.md / Test confirmation');textBlock(content,formatUSDC(price,{cents:true})+' ('+formatUSDC(price)+')','b');b.append(content);b.disabled=legacyX402!==true;b.onclick=()=>{$('#service').value=kind;display()};ctx.append(b)}textBlock(ctx,'What is x402?','h3');textBlock(ctx,'An API can ask for payment before sending data. Alio shows its price before you approve. These are Testnet demonstration endpoints, not commercial subscriptions.');
   }else if(view==='gifts'){
@@ -923,7 +897,7 @@ async function showBalances(){
    textBlock(row,item.spendable?formatBalance(item.spendable,a.code||a.type)+' available':'Unavailable','b');
    if(item.spendable){const exact=textBlock(row,undefined,'details');textBlock(exact,'Exact balance','summary');textBlock(exact,formatAsset(item.spendable,a.code||a.type));}
    textBlock(row,item.reason||'Route availability checked at checkout','small');
-   if(item.eligible&&a.code!=='INK'){
+   if(item.eligible){
     const capLabel=textBlock(row,'Maximum '+a.code+' to spend (optional)','label');capLabel.className='spending-cap';
     const cap=document.createElement('input');cap.type='text';cap.inputMode='decimal';cap.placeholder='Use available balance';cap.value=paymentPreferences.limits?.[id]||'';cap.setAttribute('aria-label','Maximum '+a.code+' to spend');
     cap.onchange=()=>{paymentPreferences.limits??={};if(cap.value.trim())paymentPreferences.limits[id]=cap.value.trim();else delete paymentPreferences.limits[id]};capLabel.append(cap);
@@ -931,5 +905,5 @@ async function showBalances(){
    if(a.issuer)textBlock(row,'Issuer: '+a.issuer,'code');box.append(row);
   }
  }else for(const [asset,amount] of Object.entries(data.balances)){const row=document.createElement('div');row.className='line';textBlock(row,asset,'span');textBlock(row,value(amount),'b');box.append(row)}
- textBlock(box,data.mode==='demo'?'Disposable demo assets · USDC / INK':'Connected wallet · Only verified supported assets are eligible.');ctx.append(box);
+ textBlock(box,'Only supported Stellar Testnet assets are eligible for new payments.');ctx.append(box);
 }

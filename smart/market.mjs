@@ -1,28 +1,11 @@
-import { readState, writeState, locked, durable } from './storage.mjs';
-import { issuer as usdIssuer } from "./planner.mjs";
-import { existsSync, mkdirSync } from "node:fs";
-import {
-  Asset,
-  Keypair,
-  Operation,
-  TransactionBuilder,
-  Networks,
-  Account,
-} from "@stellar/stellar-sdk";
-import {
-  account,
-  host,
-  network,
-  submit,
-  save,
-  load,
-  get,
-  txId,
-} from "../network.mjs";
-import assert from "node:assert/strict";
+import {readState,writeState} from './storage.mjs';
+import {issuer as usdIssuer} from './planner.mjs';
+import {Asset,Keypair,TransactionBuilder,Networks,Account,Operation} from '@stellar/stellar-sdk';
+import {account,host,network} from '../network.mjs';
+import assert from 'node:assert/strict';
 export const assets = (i) => ({
   USDC: new Asset("USDC", usdIssuer),
-  INK: new Asset("INK", i),
+  EURC: new Asset("EURC", "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"),
   XLM: Asset.native(),
 });
 export const encode = (a) =>
@@ -41,123 +24,29 @@ export async function lookup(path) {
   if (!r.ok) throw Error("Horizon unavailable " + r.status);
   return r.json();
 }
+// Existing four-key files are read solely to preserve operator identity and history.
+// This bootstrap never creates an issuer, offer, pool or invoice-funding transfer.
 export async function market(dir) {
-
-  const file = dir + "/keys.json";
-  if (!await readState(file))
-    await writeState(
-      file,
-      Array.from({ length: 4 }, () => Keypair.random().secret()),
-    );
-  const [sponsor, issuer, maker, seller] = (await readState(file)).map((k) =>
-    Keypair.fromSecret(k),
-  );
-  const [s, i, m, v] = [sponsor, issuer, maker, seller].map((k) =>
-    k.publicKey(),
-  );
-  const a = assets(i),
-    pub = { s, i, m, v };
-  await network();
-  if (!(await lookup("/accounts/" + s))) {
-    const r = await fetch("https://friendbot.stellar.org/?addr=" + s, {
-      signal: AbortSignal.timeout(65000),
-    });
-    if (!r.ok && !(await lookup("/accounts/" + s)))
-      throw Error("Testnet faucet unavailable. Try again later.");
-  }
-  if (!(await lookup("/accounts/" + v))) {
-    const ops = [i, m, v].map((destination) =>
-      Operation.createAccount({ destination, startingBalance: "20" }),
-    );
-    for (const [source, asset] of [
-      [m, a.USDC],
-      [m, a.INK],
-      [v, a.USDC],
-    ])
-      ops.push(Operation.changeTrust({ source, asset, limit: "100000" }));
-
-    ops.push(
-      fund(a, m, "5", "100"),
-      Operation.manageSellOffer({
-        source: m,
-        selling: a.USDC,
-        buying: a.INK,
-        amount: "5",
-        price: "1",
-        offerId: "0",
-      }),
-    );
-    const tx = build(await account(s), ops);
-    tx.sign(sponsor, maker, seller);
-    await writeState(dir + "/market.json", { ...pub, hash: txId(tx) });
-    await submit(tx);
-  }
-  assert.equal((await readState(dir + "/market.json")).i, i);
-  return { sponsor, issuer, maker, pub, dir };
+ const file=dir+'/keys.json';let stored=await readState(file);
+ if(!stored){stored={version:2,sponsor:Keypair.random().secret(),seller:Keypair.random().secret()};await writeState(file,stored)}
+ const legacy=Array.isArray(stored),sponsor=Keypair.fromSecret(legacy?stored[0]:stored.sponsor),seller=Keypair.fromSecret(legacy?stored[3]:stored.seller);
+ const pub={s:sponsor.publicKey(),v:seller.publicKey(),...(legacy?{i:Keypair.fromSecret(stored[1]).publicKey(),m:Keypair.fromSecret(stored[2]).publicKey()}: {})};
+ await network();
+ if(!await lookup('/accounts/'+pub.s))throw Error('Fee sponsor is not funded on Testnet. The operator must fund its public address with Friendbot.');
+ if(!await lookup('/accounts/'+pub.v))throw Error('Store receiving account is not activated on Testnet. Configure the merchant before purchasing.');
+ return {sponsor,seller,pub,dir};
 }
-export async function welcome(ctx, b) {
-  const {
-      sponsor,
-      issuer,
-      pub: { s, i },
-    } = ctx,
-    a = assets(i);
-  assert(!Object.values(ctx.pub).includes(b));
-
-  const ops = [
-    Operation.beginSponsoringFutureReserves({ sponsoredId: b }),
-    Operation.createAccount({ destination: b, startingBalance: "0" }),
-    ...[a.USDC, a.INK].map((asset) =>
-      Operation.changeTrust({ source: b, asset, limit: "20" }),
-    ),
-    Operation.endSponsoringFutureReserves({ source: b }),
-    fund(a, b, "0.6", "12"),
-    Operation.payment({
-      source: i,
-      destination: b,
-      asset: a.INK,
-      amount: "0.4",
-    }),
-  ];
-  const tx = build(await account(s), ops);
-  tx.sign(sponsor, issuer);
-  return tx;
+export async function welcome(ctx,b){
+ assert(!Object.values(ctx.pub).includes(b));
+ if(!await lookup('/accounts/'+b)){
+  const r=await fetch('https://friendbot.stellar.org/?addr='+b,{signal:AbortSignal.timeout(65000)});
+  if(!r.ok&&!await lookup('/accounts/'+b))throw Error('Official Testnet faucet unavailable. Try again later.');
+ }
+ const a=await account(b),ops=[];
+ for(const asset of Object.values(assets()))if(!asset.isNative()&&!a.balances.some(l=>l.asset_code===asset.code&&l.asset_issuer===asset.issuer))ops.push(Operation.changeTrust({asset,limit:'1000'}));
+ if(!ops.length)throw Error('Wallet already has the supported verified trustlines. Connect the existing account.');
+ // Buyer reviews and signs its own trustlines; no sponsor funds the invoice.
+ return build(a,ops,100);
 }
-function fund(a, destination, destAmount, sendMax) {
-  return Operation.pathPaymentStrictReceive({
-    destination,
-    sendAsset: a.XLM,
-    sendMax,
-    destAsset: a.USDC,
-    destAmount,
-    path: [],
-  });
-}
-export async function books(i) {
-  const params = new URLSearchParams({
-    selling_asset_type: "credit_alphanum4",
-    selling_asset_code: "USDC",
-    selling_asset_issuer: usdIssuer,
-    buying_asset_type: "credit_alphanum4",
-    buying_asset_code: "INK",
-    buying_asset_issuer: i,
-    limit: "200",
-  });
-  const asks = (await get(host + "/order_book?" + params)).asks;
-  return {
-    INK: asks.map(({ amount, price_r }) => ({
-      amount,
-      n: price_r.n,
-      d: price_r.d,
-    })),
-  };
-}
-
-// Explicit once-per-browser test grant. Never debit a buyer for funding.
-export async function grant(ctx, b) {
-  const tx = build(await account(ctx.pub.s), [
-    fund(assets(ctx.pub.i), b, "10", "100"),
-  ]);
-  tx.sign(ctx.sponsor);
-  return tx;
-}
+export async function books(){return {}}
+export async function grant(){throw Error('Treasury invoice funding is retired. Use official Testnet faucets or existing public liquidity with explicit limits.');}

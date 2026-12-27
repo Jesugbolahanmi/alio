@@ -19,12 +19,8 @@ export const identity = a => a.asset_type === 'native' ? { ...NATIVE } :
 export const horizonParams = (a,prefix) => a.type === 'native' ? { [prefix+'_asset_type']: 'native' } : {
   [prefix+'_asset_type']: a.type, [prefix+'_asset_code']: a.code, [prefix+'_asset_issuer']: a.issuer,
 };
-export function policy(demoIssuer, additional = JSON.parse(process.env.ALIO_APPROVED_TESTNET_ASSETS||'[]')) {
-  if(!Array.isArray(additional))throw Error('Invalid approved Testnet asset configuration');
-  const approved = [NATIVE, USDC, EURC, ...(demoIssuer ? [{ type:'credit_alphanum4',code:'INK',issuer:demoIssuer }] : []), ...additional];
-  approved.forEach(sdkAsset);
-  return approved;
-}
+// New-payment eligibility is pinned. Legacy parameters cannot re-enable retired tokens.
+export function policy(){return [NATIVE,USDC,EURC]}
 const floorZero = n => n > 0n ? n : 0n;
 export function discover(account, reserve, approved, feeReserve = 0n) {
   const count = 2 + account.subentry_count + account.num_sponsoring - account.num_sponsored;

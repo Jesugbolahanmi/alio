@@ -1,3 +1,4 @@
+import {historicalAssets as assets} from '../payment/history/assets.mjs';
 import { validCard } from "./reloadly.mjs";
 import {
   Account,
@@ -15,7 +16,7 @@ import { readFileSync } from "node:fs";
 import { host, get, account, hash, txId } from "../network.mjs";
 import { catalogue } from "../checkout.mjs";
 import { available, capacity, price, plan, raw, fmt } from "./planner.mjs";
-import { assets, books } from "./market.mjs";
+import { books } from "./market.mjs";
 import { commitment, review, requireThat } from "./review.mjs";
 import { createQuote, buildPayment, preflightPayment, verifySettlement } from '../payment/engine.mjs';
 import { policy, USDC, key } from '../payment/assets.mjs';
@@ -67,67 +68,13 @@ export async function quote(pub, b, sku, limit, card, preferences = {}, mode = '
   requireThat(p, "Unknown product");
   if (card) inventory({ card, sku, digest: card.digest });
   else inventory(p);
-  if(!card){
-    const ink={type:'credit_alphanum4',code:'INK',issuer:pub.i};
-    const price=productPrice(p),purchase={sku:p.sku,digest:p.digest,price};
-    const payment=await createQuote({buyer:b,merchant:pub.v,settlement:USDC,total:price,purchase,sponsor:pub.s,approved:policy(pub.i),
-      // Only controlled INK retains exact pricing in demo mode. Live-market
-      // assets need the normal bounded tolerance even in a disposable wallet.
-      preferences:{...preferences,limits:{...preferences.limits,[key(ink)]:limit}},slippageBps:50,exactSources:mode==='demo'?[key(ink)]:[]});
-    return {id:payment.id,pub,b,sku,price,digest:p.digest,seq:payment.sequence,expires:payment.expires,ledger:payment.ledger,
-      input:{limit,balances:Object.fromEntries(payment.assets.filter(a=>a.asset.code).map(a=>[a.asset.code,a.spendable||'0'])),preferences},
+  {
+    const price=card?String(card.unit):productPrice(p),purchase=card?undefined:{sku:p.sku,digest:p.digest,price};
+    const payment=await createQuote({buyer:b,merchant:pub.v,settlement:USDC,total:price,...(purchase?{purchase}:{}),sponsor:pub.s,approved:policy(),preferences,slippageBps:50});
+    return {id:payment.id,pub,b,sku,price,...(card?{card}:{}),digest:p.digest,seq:payment.sequence,expires:payment.expires,ledger:payment.ledger,
+      input:{limit:'0',balances:Object.fromEntries(payment.assets.filter(a=>a.asset.code).map(a=>[a.asset.code,a.spendable||'0'])),preferences},
       route:{legs:payment.legs,feeMax:fmt(BigInt(payment.fee)*BigInt(payment.legs.length))},payment,hash:payment.hash,xdr:payment.xdr};
   }
-  const [a, seller, asks, ledgers] = await Promise.all([
-    account(b),
-    account(pub.v),
-    books(pub.i),
-    get(host + "/ledgers?order=desc&limit=1"),
-  ]);
-  const ledger = ledgers._embedded.records[0];
-  requireThat(
-    Math.abs(Date.parse(ledger.closed_at) - Date.now()) < 45000,
-    "Testnet data too old. Try again.",
-  );
-  requireThat(
-    a.account_id === b &&
-      seller.account_id === pub.v &&
-      !Object.values(pub).includes(b),
-  );
-  requireThat(
-    capacity(seller, pub.i) >= raw(String(card?.unit ?? price)),
-    "Seller cannot receive the full amount",
-  );
-  const fee = 100;
-  const input = {
-    unit: card?.unit ?? 1,
-    ...available(a, pub.i, ledger.base_reserve_in_stroops),
-    asks,
-    fee,
-    limit,
-  };
-  const o = {
-    id: randomUUID(),
-    ...(card ? { card } : {}),
-    pub,
-    b,
-    sku,
-    digest: p.digest,
-    seq: a.sequence,
-    expires: now() + 90,
-    ledger: ledger.sequence,
-    input,
-    route: plan(input),
-  };
-  const tx = assembleQuote(o);
-  o.hash = txId(tx);
-  o.xdr = tx.toXDR();
-  review(
-    o,
-    TransactionBuilder.fromXDR(o.xdr, Networks.TESTNET),
-    Buffer.from(hash(commitment(o)), "hex"),
-  );
-  return o;
 }
 export function decode(xdr) {
   return TransactionBuilder.fromXDR(xdr, Networks.TESTNET);
@@ -210,32 +157,8 @@ export const receipt = ({
 // Re-read the book before sending a signed purchase. Never recompute a
 // new debit silently. Stellar still enforces each cap after this check.
 export async function preflight(o) {
+  requireThat(o.payment,"Legacy quote retired. Request a fresh payment quote.");
   if(o.payment)return preflightPayment(o.payment,policy(o.pub.i));
-  const { pub, b, input } = o;
-  const [a, seller, asks, ledgers] = await Promise.all([
-    account(b),
-    account(pub.v),
-    books(pub.i),
-    get(host + "/ledgers?order=desc&limit=1"),
-  ]);
-  const l = ledgers._embedded.records[0];
-  requireThat(
-    Math.abs(Date.now() - Date.parse(l.closed_at)) < 45000 &&
-      o.expires > now() + 3,
-    "Quote expired or network behind. Request a fresh quote.",
-  );
-  requireThat(
-    a.sequence === o.seq &&
-      capacity(seller, pub.i) >= raw(String(o.card?.unit ?? price)),
-    "Account changed. Request a fresh quote.",
-  );
-  const funds = available(a, pub.i, l.base_reserve_in_stroops);
-  const next = plan({ ...input, ...funds, asks });
-  requireThat(
-    JSON.stringify(next.legs) === JSON.stringify(o.route.legs),
-    "Offers changed. Nothing submitted. Review a new split.",
-  );
-  return { ...funds, asks };
 }
 
 export function amounts(o, r) {
