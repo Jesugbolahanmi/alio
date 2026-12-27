@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-27T18:15:09.043Z",
+  "origin": "https://alio-fieldwork-sample.vercel.app",
+  "build": "df1acd7170e9052d5b1e4d1dbde9574b0c0d1b80",
+  "classification": "Controlled live recovery using only the dedicated already-paid acceptance order: clear merchant notification/acknowledgement flags, retain settled payment and history, request reconciliation, replay the same signed Alio event. No global notification pause or payment submission.",
+  "orderReference": "eafa757c-94fb-4504-8b50-4a4756936133",
+  "transactionHash": "e3dc3bc695b9c13c30f112945ed3e7ed9ecf46031517386253f09f07459c9b34",
+  "notificationRestored": true,
+  "fulfilmentAcknowledged": true,
+  "downloadHTTP": 200,
+  "forgedNotificationHTTP": 403,
+  "duplicateSignedNotification": "delivered without duplicate event or fulfilment record",
+  "settledEvent": "15460265-8882-4752-9665-95e3f6213638",
+  "finalPaymentStatus": "SETTLED",
+  "finalFulfilment": "FULFILLED",
+  "newPayments": 0
+}

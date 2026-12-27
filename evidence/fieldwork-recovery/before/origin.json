@@ -1,0 +1,11 @@
+{
+  "homeReferrerPolicy": "no-referrer",
+  "purchaseRequest": [
+    {
+      "method": "POST",
+      "path": "/buy",
+      "origin": "null"
+    }
+  ],
+  "noPaymentSubmitted": true
+}

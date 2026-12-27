@@ -1,0 +1,11 @@
+{
+  "origin": "https://alio-fieldwork-sample.vercel.app",
+  "classification": "Actual live Chromium checks after a forced fresh deployment. Existing paid session reused; cancelled test order retried as unpaid only.",
+  "checks": [
+    "A session issued by wallet recovery before forced redeployment still restores the paid download afterward",
+    "Live definitively cancelled unpaid checkout shows safe explicit retry",
+    "Explicit retry after definite cancellation creates an unpaid checkout; no wallet signing or payment",
+    "Anonymous recovery and download protection still hold after redeployment"
+  ],
+  "newPayments": 0
+}

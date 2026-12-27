@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-27T17:54:50.705Z",
+  "existingSessionInDurableDatabase": true,
+  "storageKeyDecryptsExistingRecord": true,
+  "orderHasIntent": true,
+  "orderReady": true,
+  "notificationVerified": true,
+  "eventCount": 6,
+  "alioStatusHTTP": 200,
+  "paymentStatus": "SETTLED",
+  "fulfilment": "FULFILLED",
+  "proofVerified": true,
+  "transactionHash": "e3dc3bc695b9c13c30f112945ed3e7ed9ecf46031517386253f09f07459c9b34",
+  "ownedOrderHTTP": 200,
+  "ownedOrderReady": true,
+  "hasRecoverySecret": false,
+  "hasReturnURL": false,
+  "newPayments": 0
+}

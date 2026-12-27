@@ -1,0 +1,22 @@
+{
+  "origin": "https://alio-fieldwork-sample-l2c14x35x-jesugbolahanmis-projects.vercel.app",
+  "build": {
+    "application": "Fieldwork controlled sample",
+    "network": "stellar:testnet",
+    "storage": "postgresql",
+    "commit": "df1acd7170e9052d5b1e4d1dbde9574b0c0d1b80",
+    "recoveryVersion": 1
+  },
+  "classification": "Actual Chromium and live merchant/Alio requests. Existing genuine paid order reused. New order remained unpaid. No wallet signing or transaction submission.",
+  "checks": [
+    "Anonymous order returns HTTP 200 with secure recovery and return action",
+    "Existing genuine Testnet order reconciles and protected download succeeds",
+    "Check existing order, refresh, Back and Forward retain authorized access",
+    "Actual Chromium layouts at 320/390/430px without horizontal overflow",
+    "Separate browser rejects wrong code and restores paid download with private code, without repayment",
+    "Actual purchase form reaches Alio hosted checkout without null-Origin/CSP rejection; no payment signed",
+    "Unpaid order recovery resumes the same checkout"
+  ],
+  "errors": [],
+  "newPayments": 0
+}

@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-27T18:13:31.545Z",
+  "origin": "https://alio-sage.vercel.app",
+  "mode": "commit-and-frontend-only",
+  "build": {
+    "commit": "f4affb86feff18c393712324bab50a999be052c9",
+    "builtAt": "2026-12-27T17:39:07.630Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  },
+  "checks": [
+    "Exact deployed commit, Testnet, PostgreSQL and twenty-product catalogue",
+    "Twelve frontend/HTML/stylesheet digests match after CRLF-to-LF normalization; only the exact Vercel feedback suffix is excluded from HTML"
+  ],
+  "frontendCanonicalDigests": {
+    "app.mjs": "54a7f6c331a803bf6ee9d71f2d811834c67eca02d03152efd286dc9cd7afbc31",
+    "platform.mjs": "c03a5b83e254d1f98b3797c706ffd4d89bd495618418cda92d4904b041f140c1",
+    "routing.mjs": "094a526fd221a8b956c5ab32c55f6fd14771014958cb316de60e78d3592095b7",
+    "ui.css": "763814645406de3977dd926279dedbacb934a54f9dff07fc4a5b578f5f3db6c8",
+    "checkout-app.mjs": "a97c31aad369ed28b5e6cd2f7f79e9702839200253321bc02c347a6a1a505f0f",
+    "checkout-demo.mjs": "624e12cae87d4c1ff18829a09e13e89a3fee16eee4cb6a3a952e85561c062d48",
+    "services-ui.mjs": "4541d3305b8866bc81678cebac8d8a8685630955e41ac3602cdf356fd9c45b89",
+    "ambient.mjs": "2cc1e7bc01bbca95680e2a106762639e883be8733ffc5938274b916b47012459",
+    "amounts.mjs": "ba145532d300cfc107512b46e1c8362349423029ed3e89ef7b30909992025ba8",
+    "styles.css": "56243a040ff1d3d154e8a065d7de201192d756cf49d460082b04fcb352207019",
+    "index.html": "97430bc5e767b1898c48ab5672d76033992a5dbaac903826c81919d8346fe680",
+    "checkout.html": "2993fc140f7f501edaab5b73c908de3a73b59a1b843d9e44bc01ecbcc40a6d4c"
+  },
+  "servedRawDigests": {
+    "app.mjs": "b2770f116f5556524cc04cecb2d7fbae0f5c9ab271e9cac5c53bba7efae8f3d6",
+    "platform.mjs": "da8c9990e6494bcf7ba020e49a55f11a7c52b63738f5d53ed09341862a68605c",
+    "routing.mjs": "d712abb738cb83e0425f7dbf15b440ed4cd55af0f37e1af37dd565806c25196d",
+    "ui.css": "f23f745c0511ccc26c9d3e80e53dc32d1c6a1fcd268ace7e55bc9edda7b6fe98",
+    "checkout-app.mjs": "d68210e86eaceb5d4ee71701688479b865ddab09a70cfa6746f28068bdcd6a66",
+    "checkout-demo.mjs": "3b1063f57c7dad2a5a15d3d52866a00b37d17041683f5b79d2e6bb16807ab4d7",
+    "services-ui.mjs": "d2289ac2a994a1597cbc907788c2a4511f2168974b2661d9e09d14ace2d3a9fb",
+    "ambient.mjs": "60d43e36aa90c15d4211aee5c05eb6b9bd311e6921876be63e8299ce3c200940",
+    "amounts.mjs": "f24fb83a9e0d4f8e479d901367bfdbbe40d27b76d6f08560162ecad95662203e",
+    "styles.css": "020d4aeee1fe677c8338ed291366188538db7f03f976670ab3951e1ab0b06da2",
+    "index.html": "0340dfbec2bef7ac0dc9393bd593e5e65f7f7a4c6af41c800ddca26718a8ad17",
+    "checkout.html": "4b3a74bf9a65647b16889c1e1e5fcba8c017feb6d05971b5ee5efd67c51f83cd"
+  },
+  "artworkDigests": {},
+  "status": "pass",
+  "newPayments": 0
+}

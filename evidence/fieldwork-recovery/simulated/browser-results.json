@@ -1,0 +1,19 @@
+{
+  "classification": "Browser-rendered simulated states with routed responses; NOT live pending/failed payments",
+  "checks": [
+    "Pending client makes exactly five bounded status checks, stops, and offers Refresh status without another payment",
+    "Nine simulated recovery states render at 390px without overflow"
+  ],
+  "states": [
+    "CREATED",
+    "SUBMITTED",
+    "RECOVERY_REQUIRED",
+    "FAILED",
+    "EXPIRED",
+    "CANCELLED",
+    "SETTLED",
+    "OUTAGE",
+    "NO_SESSION"
+  ],
+  "newPayments": 0
+}

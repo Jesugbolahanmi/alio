@@ -1,0 +1,17 @@
+{
+  "origin": "https://alio-fieldwork-sample-lfu1pxlxj-jesugbolahanmis-projects.vercel.app",
+  "at": "2026-12-27T18:10:36.620Z",
+  "classification": "Live merchant recovery; dedicated existing Testnet buyer signs ownership message only, no payment",
+  "checks": [
+    "Original paying wallet restores legacy purchase in a new session",
+    "Single-use challenge replay refused",
+    "Unrelated wallet with real public hash refused",
+    "Recovered session restores protected download",
+    "Original transaction hash unchanged"
+  ],
+  "orderReference": "eafa757c-94fb-4504-8b50-4a4756936133",
+  "transactionHash": "e3dc3bc695b9c13c30f112945ed3e7ed9ecf46031517386253f09f07459c9b34",
+  "paymentStatus": "SETTLED",
+  "fulfilment": "FULFILLED",
+  "newPayments": 0
+}
