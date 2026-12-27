@@ -1,0 +1,18 @@
+{
+  "origin": "https://alio-8qnmok4l9-jesugbolahanmis-projects.vercel.app",
+  "build": {
+    "commit": "ed1ff6c397a4d28e54237653d724c8043608065f",
+    "builtAt": "2026-12-27T17:03:23.071Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  },
+  "classification": "Actual anonymous page requests (preview automation header only where configured); no wallet or payment operations",
+  "checks": [
+    "One visible automatic demonstration",
+    "Actual anonymous 5/10 wallet context survives refresh without unrelated product",
+    "Actual supported-assets documentation route",
+    "Visible Testnet and no horizontal overflow at 320/390/430/1366"
+  ],
+  "errors": [],
+  "newPayments": 0
+}

@@ -11,6 +11,10 @@ for(const path of ['/smart/server.mjs','/.env','/.git/config',...products.flatMa
 assert.equal((await get('/api/worker')).status,401);checks.push('All public product ZIP/encrypted paths, private paths and unauthenticated worker denied');
 const digests={};for(const file of ['app.mjs','platform.mjs','routing.mjs','ui.css','checkout-app.mjs','checkout-demo.mjs','services-ui.mjs','ambient.mjs','amounts.mjs','styles.css','index.html','checkout.html']){
  const path=file==='index.html'?'/':file==='checkout.html'?'/pay/00000000-0000-4000-8000-000000000001':'/'+file;
- const response=await get(path);assert.equal(response.status,200);const digest=b=>createHash('sha256').update(b).digest('hex'),local=digest(fs.readFileSync('smart/'+file)),remote=digest(Buffer.from(await response.arrayBuffer()));assert.equal(remote,local,file+' differs from reviewed source');digests[file]=remote;
-}checks.push('Twelve deployed frontend/HTML/stylesheet digests match reviewed local source byte for byte');
+ const response=await get(path);assert.equal(response.status,200);const digest=b=>createHash('sha256').update(b).digest('hex'),local=digest(fs.readFileSync('smart/'+file));let bytes=Buffer.from(await response.arrayBuffer());
+ // Vercel appends its own opt-in preview feedback script after the HTML document.
+ // Ignore only that exact provider suffix, never arbitrary application markup.
+ if(file.endsWith('.html'))bytes=Buffer.from(bytes.toString('utf8').replace(/<script async data-explicit-opt-in="true" data-deployment-id="dpl_[A-Za-z0-9]+" src="https:\/\/vercel\.live\/_next-live\/feedback\/feedback\.js"><\/script>$/,''));
+ const remote=digest(bytes);assert.equal(remote,local,file+' differs from reviewed source');digests[file]=remote;
+}checks.push('Ten deployed frontend/stylesheet byte digests and two HTML digests match source; only the exact Vercel feedback suffix is excluded from HTML');
 const result={at:new Date().toISOString(),origin,build:config.build,checks,frontendDigests:digests,status:'pass',newPayments:0},out='evidence/ui-final-refinement/'+label;fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/release.json',JSON.stringify(result,null,2));console.log(JSON.stringify({status:'pass',origin,commit:config.build.commit,checks:checks.length,newPayments:0}));

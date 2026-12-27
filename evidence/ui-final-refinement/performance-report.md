@@ -47,3 +47,19 @@ Fresh contexts during concurrent release/browser verification, same desktop/netw
 | /help | 4548 | 0.0112 |
 
 LCP target of 2.5 seconds was missed. This prompted parallel public startup requests, early SDK/module/font hints and font-display swap. These affect loading only; financial APIs and transaction construction stay unchanged. Results after this refinement are measured separately. CLS remains below 0.1. INP remains unestablished.
+
+## Startup-refinement preview
+
+Actual protected preview ed1ff6c, measured without concurrent acceptance/browser jobs.
+
+| Route | LCP ms | CLS |
+|---|---:|---:|
+| / | 2948 | 0.0117 |
+| /checkout | 2524 | 0.0030 |
+| /store | 3108 | 0.0036 |
+| /merchants | 3024 | 0.0068 |
+| /developers | 2832 | 0.0117 |
+| /services | 2568 | 0.0641 |
+| /help | 2724 | 0.0112 |
+
+Range 2.524?3.108 seconds; target still not met consistently. A final heading-font/public-data preload pass is verified separately.

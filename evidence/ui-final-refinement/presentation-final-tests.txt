@@ -1,0 +1,20 @@
+✔ Cobalt example follows the exact fourteen-second stage boundaries and loops (2.4865ms)
+✔ Cobalt example paths converge progressively to one settlement destination (0.3882ms)
+✔ Cobalt demonstration remains independent of payment, wallet, network and persistent state (0.8875ms)
+✔ USDC whole, fractional and integer-cent displays preserve exact values (1.061ms)
+✔ seven-decimal exact quantities and tiny nonzero balance summaries never show zero (0.3339ms)
+✔ all 20 catalogue prices are validated strings and preserve inexpensive products (0.8186ms)
+✔ historical order prices stay independent of current catalogue price (48.3182ms)
+✔ product snapshot binds SKU, digest and exact authoritative price into signed commitment (0.4735ms)
+✔ server quotes each product at its catalogue price and all supported tiers settle exactly (mocked) (167.5412ms)
+✔ wallet context preserves only supported presentation selections and strips foreign terms (1.2369ms)
+✔ documentation fragments never become a wallet or product route (0.2492ms)
+✔ spendable display retains exact precision without rounding upward (0.3859ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1300.4624

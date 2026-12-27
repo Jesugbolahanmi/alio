@@ -19,3 +19,5 @@ Production publication follows this verified preview. Rollback remains the prior
 ## First live verification
 
 Build 5b4e4b5a4c75f8933dbb2323efc96d6d3942e76d deployed as dpl_5HpYFu3fLgCmq7LZnix29Y2TLzKC. All nineteen grouped browser checks pass with 44 responsive cases at 320/390/430/1366 and all twenty product pages. Page errors and failed requests: zero. Exact commit, frontend digests, protected files and genuine historical protected re-download recovery pass. No new payment. First live LCP exceeded the requested target, prompting a small frontend startup follow-up; original measurements are retained.
+
+Loading-refinement preview ed1ff6c397a4d28e54237653d724c8043608065f (dpl_CRappsbuCSwybyDE8RVNVzJ8C8jv) passed twelve exact frontend/HTML digests, actual anonymous 5/10 context/refresh, demo, docs, desktop/mobile smoke and measured accessibility/performance checks. Vercel appends a feedback script to preview HTML; only that identified suffix is excluded when hashing HTML. Static module/stylesheet bytes remain exact.
