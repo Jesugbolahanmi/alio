@@ -1,0 +1,47 @@
+{
+  "origin": "https://alio-54bruml18-jesugbolahanmis-projects.vercel.app",
+  "at": "2026-12-27T14:03:23.205Z",
+  "classification": "Live Stellar Testnet; dedicated automated signer, not wallet-extension acceptance",
+  "buyer": "GCC6WJZV3JRLKTEJM5QOSUHY4MTGHRZV744QBCPKO43CRSLJUF2TGNFC",
+  "setupHash": "6dab4b4e46cecbd01c9a6f2c23d8026f541cf537e8a4edcf984245965595e2b9",
+  "hash": "9f409304ae444ab25f5d728bba09ea7f2b5ab9f1854655098e4677bdc1106640",
+  "amount": "1.0000000",
+  "spent": [
+    {
+      "asset": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "amount": "0.6139346",
+      "maximum": "0.6170042",
+      "delivered": "1.0000000",
+      "claims": [
+        {
+          "venue": "pool",
+          "source": {
+            "type": "native",
+            "code": "XLM"
+          },
+          "destination": {
+            "type": "credit_alphanum4",
+            "code": "USDC",
+            "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+          },
+          "sourceAmount": "0.6139346",
+          "destinationAmount": "1.0000000",
+          "poolId": "4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f"
+        }
+      ],
+      "path": []
+    }
+  ],
+  "digest": "cf9aeaa81ff84f82e69115b318fc5ca6c85d95484c0e8f0194e401917a69ae32",
+  "checks": [
+    "Official Friendbot funded buyer XLM only",
+    "Buyer signed only USDC/EURC trustlines",
+    "No INK returned in balances or new quote",
+    "One capped XLM source settled exact 1 USDC",
+    "Backend verified settlement and protected ZIP digest"
+  ],
+  "status": "pass"
+}
