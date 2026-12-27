@@ -5,11 +5,13 @@ sys.path.insert(0,str(Path('.python').resolve()))
 from playwright.sync_api import sync_playwright,expect
 subprocess.run(['node','scripts/prepare-checkout-ux-fixture.mjs'],check=True)
 origin=os.getenv('ALIO_TEST_ORIGIN','http://127.0.0.1:4320');f=json.loads(Path('.alio-ux-fixture.json').read_text())
-out=Path('evidence/checkout-ux');out.mkdir(parents=True,exist_ok=True)
+out=Path('evidence/checkout-ux')/os.getenv('ALIO_UX_LABEL','local');out.mkdir(parents=True,exist_ok=True)
 checks=[];errors=[];actions=[]
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=r'C:\Program Files\Google\Chrome\Application\chrome.exe',headless=True)
- ctx=b.new_context(viewport={'width':1440,'height':1000});page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+ headers={}
+ if os.getenv('ALIO_PREVIEW_ACCESS_FILE'):headers['x-vercel-protection-bypass']=json.loads(Path(os.environ['ALIO_PREVIEW_ACCESS_FILE']).read_text())['secret']
+ ctx=b.new_context(viewport={'width':1440,'height':1000},extra_http_headers=headers);page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(origin);expect(page.locator('.hero-settlement')).to_be_visible();expect(page.locator('.hero-wallet')).to_have_count(0)
  demo=page.locator('.payment-demo');expect(demo).to_have_attribute('data-playing','false');before=demo.get_attribute('data-elapsed');page.wait_for_timeout(800);assert before==demo.get_attribute('data-elapsed')
  page.get_by_role('button',name='Play payment demonstration',exact=True).click();page.wait_for_timeout(400);expect(demo).to_have_attribute('data-playing','true');checks.append('Hero settlement illustration; no landing wallet; demo waits for explicit Play')

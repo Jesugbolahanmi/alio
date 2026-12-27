@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-27T13:36:43.297Z",
+  "origin": "https://alio-5ajqd5ai4-jesugbolahanmis-projects.vercel.app",
+  "build": {
+    "commit": "222ebf6e936f260d192e5fcb120f6b937c6eb63b",
+    "builtAt": "2026-12-27T13:34:53.538Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  },
+  "checks": [
+    "Expected deployed Git commit, Stellar Testnet, PostgreSQL and twenty-product catalogue",
+    "All twenty public ZIP/encrypted-product URLs and private server paths denied",
+    "Unauthenticated worker denied",
+    "Primary navigation prioritizes Checkout, Store and For merchants"
+  ],
+  "status": "pass",
+  "newPayments": 0
+}
