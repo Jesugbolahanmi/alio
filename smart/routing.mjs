@@ -16,10 +16,21 @@ export function pathFor(route) {
   return ({home:'/',store:'/store',api:'/services',gifts:'/gift-cards',purchases:'/activity',help:'/help'})[page]||'/#'+route;
 }
 
+// The public sandbox offers fixed denominations only for its provisioned receiving assets.
+// This helper is used by both UI and API; the server still pins the receiving account.
+export const sandboxAmounts=Object.freeze({USDC:Object.freeze(['1','5','10']),XLM:Object.freeze(['0.06','1','1.2','5','10'])});
+export function sandboxSelection(value){
+ if(!value||typeof value!=='object')return null;
+ const settlement=value.settlement===undefined?'USDC':value.settlement;
+ const amount=value.amount;
+ if(typeof settlement!=='string'||!Object.hasOwn(sandboxAmounts,settlement)||!sandboxAmounts[settlement].includes(amount))return null;
+ return {settlement,amount};
+}
+
 // Presentation context only. The backend remains authoritative for invoices and prices.
 export function walletContext(value,products=[]){
  if(!value||typeof value!=='object')return null;
- if(value.kind==='demo'&&['1','5','10'].includes(value.amount))return {kind:'demo',amount:value.amount};
+ if(value.kind==='demo'){const selection=sandboxSelection(value);if(!selection)return null;return {kind:'demo',amount:selection.amount,...(value.settlement!==undefined?{settlement:selection.settlement}:{})}}
  if(value.kind==='store'&&products.some(p=>p.sku===value.sku))return {kind:'store',sku:value.sku};
  if(value.kind==='return'&&/^\/(?:services(?:\/(?:fortune|portrait|orders\/[a-f0-9-]{36}))?|receipt\/(?:[a-f0-9-]{36}|[a-f0-9]{64})|activity\/[a-f0-9-]{36})$/.test(value.path))return {kind:'return',path:value.path};
  return null;

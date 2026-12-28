@@ -64,3 +64,33 @@ test('unrelated edges, missing intermediary flow, excessive source debit and wro
 test('integer rounding and exact settlement hold for 120 bounded executable-path allocations',async()=>{
  for(let n=1;n<=120;n++){const total=fmt(BigInt(n)*111111n);const q=await routeAllocation({settlement:USDC,total,rows:[row(USDC,fmt(raw(total)/3n)),row(NATIVE,'10')],approved,slippageBps:50,router});assert.equal(q.legs.reduce((s,l)=>s+raw(l.out),0n),raw(total));for(const l of q.legs)assert(raw(l.max)>=raw(l.expected))}
 });
+
+import {assertBundle,parsePool,exactOut,sharedCosts,sharedPoolAllocation,revalidateShared} from '../payment/routing/shared-pool.mjs';
+const terminalPool={id:'a'.repeat(64),type:'constant_product',fee_bp:30,reserves:[{asset:USDC.code+':'+USDC.issuer,amount:'1000000'},{asset:'native',amount:'620000'}]};
+const bridgePool={id:'b'.repeat(64),type:'constant_product',fee_bp:30,reserves:[{asset:EURC.code+':'+EURC.issuer,amount:'1000'},{asset:USDC.code+':'+USDC.issuer,amount:'1500000'}]};
+const testPools=async path=>{
+ if(path==='/liquidity_pools/'+terminalPool.id)return terminalPool;
+ if(path==='/liquidity_pools/'+bridgePool.id)return bridgePool;
+ const reserves=new URLSearchParams(path.split('?')[1]).get('reserves');
+ return {_embedded:{records:reserves.includes('native')?[terminalPool]:[bridgePool]}};
+};
+test('shared pool aggregate exact-output quote respects both balances and rejects unbound overlap',async()=>{
+ const q=await sharedPoolAllocation({settlement:NATIVE,total:'1.20',rows:[row(USDC,'1'),row(EURC,'0.0007')],approved:[NATIVE,USDC,EURC],preferences:{order:[key(USDC),key(EURC)]},get:testPools});
+ assert.equal(q.legs.length,2);assert.equal(q.legs.reduce((s,l)=>s+raw(l.out),0n),raw('1.20'));assert.deepEqual(q.legs[1].path,[USDC]);
+ assert(raw(q.legs[0].max)<=raw('1'));assert(raw(q.legs[1].max)<=raw('0.0007'));
+ assert.throws(()=>assertDisjoint(q.legs,NATIVE),/share liquidity/);
+ assert(assertBundle(q.legs,NATIVE,[NATIVE,USDC,EURC]));
+ assert(await revalidateShared(q.legs,NATIVE,[NATIVE,USDC,EURC],testPools));
+ const changed=async path=>path.endsWith(terminalPool.id)?{...terminalPool,reserves:[{...terminalPool.reserves[0],amount:'2000000'},terminalPool.reserves[1]]}:testPools(path);
+ await assert.rejects(revalidateShared(q.legs,NATIVE,[NATIVE,USDC,EURC],changed),/exceeds approved maximum/);
+ const tampered=structuredClone(q.legs);tampered[1].path=[EURC];assert.throws(()=>assertBundle(tampered,NATIVE),/direction/);
+});
+test('shared pools refuse unsupported assets, insufficient combined caps and malformed endpoints',async()=>{
+ const opts={settlement:NATIVE,total:'1.2',rows:[row(USDC,'1'),row(EURC,'0.0007')],approved:[NATIVE,USDC,EURC],get:testPools};
+ await assert.rejects(sharedPoolAllocation({...opts,preferences:{limits:{[key(USDC)]:'0.05',[key(EURC)]:'0.00001'}}}),/No safe shared-pool/);
+ await assert.rejects(sharedPoolAllocation({...opts,approved:[NATIVE,USDC]}),/two eligible/);
+ assert.throws(()=>parsePool(terminalPool,EURC,NATIVE),/endpoints/);
+ const terminal=parsePool(terminalPool,USDC,NATIVE),bridge=parsePool(bridgePool,EURC,USDC);
+ const [a,b]=sharedCosts(terminal,bridge,raw('0.6'),raw('0.6'));
+ assert(a>=exactOut(terminal,raw('0.6')));assert(b>=exactOut(bridge,exactOut(terminal,raw('0.6'))));
+});

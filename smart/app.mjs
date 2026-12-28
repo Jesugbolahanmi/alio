@@ -44,7 +44,7 @@ function rememberStore(){if(view!=='store'||restoringStore)return;const data={se
 function restoreStore(){let saved=history.state?.storeUI;try{saved??=JSON.parse(sessionStorage.getItem('alio.ui.store')||'null')}catch{}if(!saved)return null;$('#search').value=typeof saved.search==='string'?saved.search.slice(0,200):'';if([...$('#category').options].some(o=>o.value===saved.category))$('#category').value=saved.category;if(['featured','az','za'].includes(saved.sort))$('#sort').value=saved.sort;pageNo=Number.isInteger(saved.page)&&saved.page>=0&&saved.page<4?saved.page:0;return saved}
 async function resumeWalletContext(){
  if(state.status!=='ready')return false;
- if(activeWalletContext?.kind==='demo'){history.pushState({checkoutAmount:activeWalletContext.amount},'','/checkout');await route(true);return true}
+ if(activeWalletContext?.kind==='demo'){history.pushState({checkoutAmount:activeWalletContext.amount,checkoutSettlement:activeWalletContext.settlement||'USDC'},'','/checkout');await route(true);return true}
  if(activeWalletContext?.kind==='return'){history.pushState({},'',activeWalletContext.path);await route(true);return true}
  return false;
 }
@@ -869,7 +869,7 @@ function initializeUI(){
    let target=u.pathname+u.hash;
    if(u.hash&&u.pathname===location.pathname&&u.pathname!=='/developers')target=pathFor(u.hash.slice(1));
    if(/^\/pay\//.test(target)||!/^\/(?:$|store(?:\/products\/[a-z0-9-]+)?$|services(?:\/(?:fortune|portrait|orders\/[a-f0-9-]{36}))?(?:\?.*)?$|gift-cards$|activity(?:\/[a-f0-9-]{36})?$|receipt\/(?:[a-f0-9-]{36}|[a-f0-9]{64})$|checkout$|merchants$|developers(?:#[a-z0-9-]+)?$|help$|#)/.test(target))return;
-   e.preventDefault();rememberStore();const context=a.dataset.walletKind==='demo'?validateWalletContext({kind:'demo',amount:a.dataset.amount},products):a.dataset.walletReturn?validateWalletContext({kind:'return',path:a.dataset.walletReturn},products):null;history.pushState(context?{walletContext:context}:{},'',target);$('#nav-drawer')?.removeAttribute('open');document.body.classList.remove('menu-open');route().catch(e=>msg(e.message));
+   e.preventDefault();rememberStore();const context=a.dataset.walletKind==='demo'?validateWalletContext({kind:'demo',amount:a.dataset.amount,settlement:a.dataset.settlement},products):a.dataset.walletReturn?validateWalletContext({kind:'return',path:a.dataset.walletReturn},products):null;history.pushState(context?{walletContext:context}:{},'',target);$('#nav-drawer')?.removeAttribute('open');document.body.classList.remove('menu-open');route().catch(e=>msg(e.message));
  });
  window.addEventListener('popstate',()=>route().catch(e=>msg(e.message)));
  $('.skip').onclick=e=>{e.preventDefault();$('#content').focus();$('#content').scrollIntoView({block:'start'})};

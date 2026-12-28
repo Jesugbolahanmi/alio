@@ -1,0 +1,144 @@
+{
+  "at": "2026-12-28T10:40:48.337Z",
+  "network": "testnet",
+  "buyer": "GANOODWNHNA2BSPZTIFNCXQM2BYCUOKFD7K7DXN7NMEZD5NBFLR3HVXL",
+  "classification": "Independent API-driven sandbox acceptance: disposable buyer controlled locally, free Testnet funds, no real funds, no personal wallet, no browser extension approval. Existing public liquidity only. No new liquidity pools/offers.",
+  "build": {
+    "commit": "f26e18c89d2970ff161f041a4507bfc4a418c5f9",
+    "builtAt": "2026-12-28T09:25:08.334Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  },
+  "setup": "0865c6a03b49aa1bb825062f6a866af77b5d0a61a92937d8dd6040c0c8fa348c",
+  "acquisition": {
+    "hash": "3d37531a2794d8225a1be9fb3919637692a5ea083530850a86ec88089fad0918",
+    "route": [
+      {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      }
+    ],
+    "amount": "0.0050000"
+  },
+  "initialBalances": [
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "balance": "0.0050000"
+    },
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "balance": "0.0000000"
+    },
+    {
+      "asset": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "balance": "9999.4496135"
+    }
+  ],
+  "merchant": "GBRQ2ZOO454PO54ZCADVQM4BQYZ5NHUCMCOG57O7MHXVAAAHNIG24Z5K",
+  "merchantBefore": "49.0000000",
+  "quotedLegs": [
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "expected": "0.0050000",
+      "max": "0.0050000",
+      "out": "0.8757368",
+      "path": []
+    },
+    {
+      "asset": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "expected": "0.0776282",
+      "max": "0.0776282",
+      "out": "0.1242632",
+      "path": []
+    }
+  ],
+  "paymentStatus": "SETTLED",
+  "ledger": 6486164,
+  "hash": "3f68a9ea5cf2faf86613eb35391707d06fe57b06d4d7b301eef06d7105200eaf",
+  "closedAt": "2026-12-28T10:41:21Z",
+  "operations": [
+    {
+      "type": "path_payment_strict_receive",
+      "from": "GANOODWNHNA2BSPZTIFNCXQM2BYCUOKFD7K7DXN7NMEZD5NBFLR3HVXL",
+      "to": "GBRQ2ZOO454PO54ZCADVQM4BQYZ5NHUCMCOG57O7MHXVAAAHNIG24Z5K",
+      "source_asset_type": "credit_alphanum4",
+      "source_asset_code": "EURC",
+      "source_asset_issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+      "source_amount": "0.0050000",
+      "amount": "0.8757368",
+      "asset_code": "USDC",
+      "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "path": []
+    },
+    {
+      "type": "path_payment_strict_receive",
+      "from": "GANOODWNHNA2BSPZTIFNCXQM2BYCUOKFD7K7DXN7NMEZD5NBFLR3HVXL",
+      "to": "GBRQ2ZOO454PO54ZCADVQM4BQYZ5NHUCMCOG57O7MHXVAAAHNIG24Z5K",
+      "source_asset_type": "native",
+      "source_amount": "0.0776282",
+      "amount": "0.1242632",
+      "asset_code": "USDC",
+      "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "path": []
+    }
+  ],
+  "finalBalances": [
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "balance": "0.0000000"
+    },
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "balance": "0.0000000"
+    },
+    {
+      "asset": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "balance": "9999.3719853"
+    }
+  ],
+  "merchantAfter": "50.0000000",
+  "delivery": {
+    "filename": "alio-checkout-field-guide.txt",
+    "digest": "ee891627411fa804882c4c8e3ec61bdcf81e4c89ccdf3df7aec5e3c06ebdceb4",
+    "fulfilment": "FULFILLED",
+    "reDownloadMatches": true,
+    "reconciledHash": "3f68a9ea5cf2faf86613eb35391707d06fe57b06d4d7b301eef06d7105200eaf"
+  },
+  "status": "PASS",
+  "officialHorizon": "https://horizon-testnet.stellar.org/transactions/3f68a9ea5cf2faf86613eb35391707d06fe57b06d4d7b301eef06d7105200eaf",
+  "limitations": [
+    "Free Testnet assets only. The buyer was an automated disposable signer, not a physical wallet extension.",
+    "Testnet prices are not commercial pricing. No new liquidity was seeded.",
+    "This was an Alio-operated sandbox merchant, not independent commercial adoption."
+  ]
+}

@@ -8,7 +8,8 @@ import { paymentCommitment, reviewPayment } from './review.mjs';
 import { raw, fmt } from '../smart/planner.mjs';
 import { discovery } from './routing/discover.mjs';
 import { routeAllocation } from './routing/optimizer.mjs';
-import { assertDisjoint, candidate } from './routing/paths.mjs';
+import { candidate } from './routing/paths.mjs';
+import { assertBundle, sharedPoolAllocation, revalidateShared } from './routing/shared-pool.mjs';
 import { verifyClaims } from './routing/verification.mjs';
 
 const hash=data=>createHash('sha256').update(data).digest();
@@ -40,7 +41,7 @@ export async function strictReceive(source,settlement,out) {
 }
 export function buildPayment(q) {
   check(q.network==='testnet','Only Testnet payments are supported');
-  if(q.version===2)assertDisjoint(q.legs,q.settlement);
+  if(q.version===2)assertBundle(q.legs,q.settlement);
   const builder=new TransactionBuilder(new Account(q.buyer,q.sequence),{fee:q.fee,networkPassphrase:TESTNET.passphrase,timebounds:{minTime:0,maxTime:q.expires}});
   // SDK operations are imported here to keep browser review independent.
   for(const leg of q.legs){
@@ -85,12 +86,18 @@ async function quote({buyer,merchant,settlement,total,sponsor,approved,preferenc
   check(/^\d+$/.test(fee)&&BigInt(fee)>=100n&&BigInt(fee)<=1000n,'Network minimum fee exceeds sponsorship policy');
   const capacity=receivingCapacity(data.seller,settlement);
   check(capacity===null||capacity>=amount(total),'Merchant cannot receive the settlement amount');
-  const allocation=await routeAllocation({settlement,total,rows:data.rows,approved,preferences,slippageBps,exactSources,router:discovery(json)});
+  let allocation;
+  const routing={settlement,total,rows:data.rows,approved,preferences,slippageBps,exactSources};
+  try{allocation=await routeAllocation({...routing,router:discovery(json)})}
+  catch(e){
+    if(funding||!e.message.includes('Insufficient executable liquidity'))throw e;
+    allocation=await sharedPoolAllocation({...routing,get:json});
+  }
   const q={...(funding?{funding}:{}),...(purchase?{purchase}:{}),version:2,id:randomUUID(),network:'testnet',buyer,merchant,settlement,amount:fmt(amount(total)),sponsor,
     sequence:data.account.sequence,createdAt:new Date().toISOString(),expires:Math.floor(Date.now()/1000)+ttl,
     ledger:data.ledger.sequence,genesis:data.ledger.hash,fee,preferences,slippageBps,
     legs:allocation.legs,assets:data.rows.filter(r=>approved.some(a=>key(a)===key(r.asset))),diagnostics:allocation.diagnostics,strategy:allocation.strategy,
-    liquidityDisclosure:'Live Horizon path quotes; execution may use SDEX offers and liquidity pools. Liquidity counterparty and funding independence are unknown unless separately evidenced (Class U/C).'};
+    liquidityDisclosure:allocation.legs.some(l=>l.poolBound)?'Conservative aggregate bound from current public Horizon pool reserves. Strict receive pins the merchant amount and each source maximum. Execution may use SDEX offers or pools; it is atomic, not guaranteed. Liquidity counterparty and funding independence are unknown (Class U).':'Live Horizon path quotes; execution may use SDEX offers and liquidity pools. Liquidity counterparty and funding independence are unknown unless separately evidenced (Class U/C).'};
   q.xdr=buildPayment(q).toXDR();q.hash=transactionId(buildPayment(q));
   return q;
 }
@@ -114,12 +121,14 @@ export async function preflightPayment(q,approved) {
   check(capacity===null||capacity>=amount(q.amount),'Merchant receiving capacity changed');
   // Recheck each exact allocation, never silently optimize another configuration.
   const books=q.version===2?null:await orderBooks(data.rows,q.settlement);
-  if(q.version===2)assertDisjoint(q.legs,q.settlement,approved);
+  const shared=q.version===2&&assertBundle(q.legs,q.settlement,approved);
+  if(shared)await revalidateShared(q.legs,q.settlement,approved,json);
   for(const leg of q.legs){
     const row=data.rows.find(r=>r.id===leg.id);
     check(row?.eligible&&raw(row.spendable)>=raw(leg.max),'Selected asset balance or authorization changed');
     if(leg.id!==key(q.settlement)){
       if(q.version===2){
+        if(shared)continue; // aggregate pool cost and every individual cap were revalidated above
         const paths=await strictReceive(leg.asset,q.settlement,leg.out);
         check(paths.some(p=>{try{const c=candidate(p,leg.asset,q.settlement,leg.out,approved);return JSON.stringify(c.path)===JSON.stringify(leg.path)&&raw(c.expected)<=raw(leg.max)}catch{return false}}),'Approved route is unavailable or exceeds your maximum. Requote.');
         continue;
