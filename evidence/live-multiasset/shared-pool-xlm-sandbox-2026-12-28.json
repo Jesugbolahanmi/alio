@@ -1,0 +1,193 @@
+{
+  "classification": "Two-source shared-pool XLM settlement acceptance on isolated upgraded sandbox checkout; actual Stellar Testnet, automated disposable signer, free test assets; production unchanged.",
+  "network": "testnet",
+  "buyer": "GAVRRP2D4O7AUIOT7RBBELGK74MSHR4V32PWADO3PQQMTYQS2IRC6COR",
+  "merchant": "GBJEMEU2FECRFBEDAF7EENJMADQKD2DKNEPT6VC7YE5PIOUUG6BMHDVJ",
+  "sponsor": "GAWT4XQR62ECPYU7MOMV43HX2VFQLCMHKFMITJA227R6YPYH74SI35ZM",
+  "checks": {
+    "legacyUSDC": true,
+    "immutableCurrency": true,
+    "unsupportedRejected": true
+  },
+  "sponsorship": "fe4cea6e463f2ff325ce86e31ca35b212f227bbba3ccb6aac72fac92b1739fc9",
+  "sponsoredAccount": {
+    "numSponsored": 4,
+    "numSponsoring": 0,
+    "subentryCount": 2,
+    "nativeBalance": "0.0000000"
+  },
+  "eurcQuotedAtOneUSDC": "0.0006761",
+  "funding": [
+    "f529d7f47468a40fdb8c4546bf5ac2c37ad0789a656c941e5b7ffc2e135ac397",
+    "c57ccc1a799e7c674214ea917a072964d7c1881653306ba0fac0fe62bc1b22c5"
+  ],
+  "before": {
+    "buyerUSDC": "1.0000000",
+    "buyerXLM": "0.0000000",
+    "buyerEURC": "0.0006761",
+    "merchantXLM": "9999.9999900"
+  },
+  "legs": [
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "USDC",
+        "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+      },
+      "id": "credit_alphanum4:USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "code": "USDC",
+      "expected": "0.9654597",
+      "out": "0.6000000",
+      "max": "0.9654597",
+      "path": [],
+      "poolBound": {
+        "mode": "shared-pool-v1",
+        "terminal": "4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f",
+        "bridge": "9ef4c440a71739db7d79f13b1be9815e6ac9be6cd94f1ef93e7917c60d916b7f"
+      },
+      "liquidity": "Conservative shared-pool bound; actual execution may use order-book offers or pool liquidity",
+      "provenance": "U"
+    },
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "id": "credit_alphanum4:EURC:GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+      "code": "EURC",
+      "expected": "0.0006495",
+      "out": "0.6000000",
+      "max": "0.0006495",
+      "path": [
+        {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        }
+      ],
+      "poolBound": {
+        "mode": "shared-pool-v1",
+        "terminal": "4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f",
+        "bridge": "9ef4c440a71739db7d79f13b1be9815e6ac9be6cd94f1ef93e7917c60d916b7f"
+      },
+      "liquidity": "Conservative shared-pool bound; actual execution may use order-book offers or pool liquidity",
+      "provenance": "U"
+    }
+  ],
+  "receipt": {
+    "network": "testnet",
+    "paymentId": "80895bde-8452-446a-8890-ab2ad792f6b5",
+    "buyer": "GAVRRP2D4O7AUIOT7RBBELGK74MSHR4V32PWADO3PQQMTYQS2IRC6COR",
+    "merchant": "GBJEMEU2FECRFBEDAF7EENJMADQKD2DKNEPT6VC7YE5PIOUUG6BMHDVJ",
+    "settlement": {
+      "type": "native",
+      "code": "XLM"
+    },
+    "amount": "1.2000000",
+    "spent": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        "amount": "0.9654590",
+        "maximum": "0.9654597",
+        "delivered": "0.6000000",
+        "claims": [
+          {
+            "venue": "pool",
+            "source": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "destination": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "sourceAmount": "0.9654590",
+            "destinationAmount": "0.6000000",
+            "poolId": "4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f"
+          }
+        ],
+        "path": []
+      },
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "EURC",
+          "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+        },
+        "amount": "0.0006495",
+        "maximum": "0.0006495",
+        "delivered": "0.6000000",
+        "claims": [
+          {
+            "venue": "pool",
+            "source": {
+              "type": "credit_alphanum4",
+              "code": "EURC",
+              "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+            },
+            "destination": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "sourceAmount": "0.0006495",
+            "destinationAmount": "0.9654590",
+            "poolId": "9ef4c440a71739db7d79f13b1be9815e6ac9be6cd94f1ef93e7917c60d916b7f"
+          },
+          {
+            "venue": "pool",
+            "source": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "destination": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "sourceAmount": "0.9654590",
+            "destinationAmount": "0.6000000",
+            "poolId": "4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f"
+          }
+        ],
+        "path": [
+          {
+            "type": "credit_alphanum4",
+            "code": "USDC",
+            "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+          }
+        ]
+      }
+    ],
+    "hash": "045bf91bc47dd28e856084077abef00e840316b1132276afd3bc1b398274f451",
+    "innerHash": "9e572c31f494f78ff8c40f0877ea77d8da8fb0734c2af3c3053fdd6fd00a8a95",
+    "ledger": 6486671,
+    "at": "2026-12-28T11:23:36Z",
+    "fee": "300",
+    "feePayer": "GAWT4XQR62ECPYU7MOMV43HX2VFQLCMHKFMITJA227R6YPYH74SI35ZM",
+    "verified": true,
+    "settled": true
+  },
+  "hash": "045bf91bc47dd28e856084077abef00e840316b1132276afd3bc1b398274f451",
+  "ledger": 6486671,
+  "after": {
+    "merchantXLM": "10001.1999900",
+    "buyerUSDC": "0.0345410",
+    "buyerXLM": "0.0000000",
+    "buyerEURC": "0.0000266"
+  },
+  "duplicateSameHash": true,
+  "delivery": {
+    "filename": "alio-checkout-field-guide.txt",
+    "sha256": "813d88c6cfd0dc4d631ed205b25048725192ba942d06d735a76b413d093eabad",
+    "reDownloadMatches": true,
+    "fulfilment": "FULFILLED"
+  },
+  "status": "PASS"
+}
