@@ -1,8 +1,7 @@
 name: Checkout disposable PostgreSQL
 on:
   push:
-    branches: [ci/customer-recovery-integration]
-  workflow_dispatch:
+    branches: [ci/checkout-lock-recovery]
 permissions:
   contents: read
 jobs:
@@ -11,7 +10,7 @@ jobs:
     timeout-minutes: 10
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:17-alpine
         env:
           POSTGRES_USER: alio_ci
           POSTGRES_PASSWORD: disposable_ci_only
@@ -28,5 +27,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node tests/postgres-actions.mjs
+      - run: node tests/postgres-commit-loss.mjs
+      - run: node --experimental-vm-modules tests/postgres-journal-actions.mjs
       - run: node --experimental-vm-modules --test tests/customer-recovery-offline.mjs tests/payment-concurrency-offline.mjs tests/payment-http-lock-offline.mjs tests/intent-atomic-offline.mjs tests/storage-lock-offline.mjs
+      - run: node --test tests/checkout-lock.test.mjs
       - run: npm run test:public
