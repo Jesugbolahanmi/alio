@@ -2,6 +2,7 @@
 // and payment requests; never call this script in the unapproved CI stage.
 import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
+import {once} from 'node:events';
 import {readFileSync} from 'node:fs';
 import pg from 'pg';
 import {Keypair,Account,Asset,Operation,TransactionBuilder,Networks} from '@stellar/stellar-sdk';
@@ -15,7 +16,6 @@ process.env.ALIO_DATABASE_URL=db;delete process.env.VERCEL;delete process.env.VE
 assert.match(process.env.ALIO_STORAGE_KEY||'',/^[a-f0-9]{64}$/);assert.match(process.env.ALIO_PRODUCT_KEY||'',/^[a-f0-9]{64}$/);
 const admin=new pg.Client({connectionString:db});await admin.connect();
 const check=await admin.query('SELECT current_database() AS db,current_user AS usr');assert.deepEqual(check.rows[0],{db:'alio_ci_disposable',usr:'alio_ci'});await admin.end();
-const initialized=spawnSync(process.execPath,['scripts/testnet-acceptance.mjs','--init'],{stdio:'inherit',env:process.env});assert.equal(initialized.status,0);
 const buyer=Keypair.fromSecret(JSON.parse(readFileSync('.alio-testnet-acceptance/state.json','utf8')).secret),sponsor=Keypair.random(),seller=Keypair.random();
 const storage=await import('../smart/storage.mjs');
 await storage.locked(async()=>{assert.equal(await storage.readState('.alio-market/keys.json'),null);await storage.writeState('.alio-market/keys.json',{version:2,sponsor:sponsor.secret(),seller:seller.secret()})});
@@ -52,4 +52,4 @@ try{
  assert.ok(ready,'Loopback application did not become ready');
  const result=spawnSync(process.execPath,['scripts/testnet-acceptance.mjs','--execute','--approved-testnet-payments'],{env,stdio:'inherit',timeout:240000});
  assert.equal(result.status,0,'Testnet acceptance failed or timed out; inspect existing journal before any retry');
-}finally{server.kill('SIGTERM')}
+}finally{if(server.exitCode===null){const stopped=once(server,'exit');server.kill('SIGTERM');await stopped}}

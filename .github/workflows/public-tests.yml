@@ -57,6 +57,8 @@ jobs:
       - run: node scripts/build-release.mjs
         env:
           ALIO_BUILD_COMMIT: ${{ github.sha }}
+      - run: node scripts/ci-loopback-smoke.mjs
+      - run: node scripts/testnet-acceptance.mjs --init
       - if: ${{ inputs.execute_testnet == true }}
         run: node scripts/ci-loopback-testnet.mjs
         env:
