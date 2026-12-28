@@ -39,12 +39,12 @@ jobs:
       - name: Run exact-release PostgreSQL suite
         working-directory: .alio-exact-release
         run: |
-          set -e
+          set -eo pipefail
           node tests/postgres-actions.mjs
           node tests/postgres-commit-loss.mjs
           node --experimental-vm-modules tests/postgres-journal-actions.mjs
           mkdir -p .alio-baseline
-          git archive 9474691b234ff32c4bd32d1e778959c75cbf6499 | tar -x -C .alio-baseline
+          git -C "$GITHUB_WORKSPACE" archive 9474691b234ff32c4bd32d1e778959c75cbf6499 | tar -x -C .alio-baseline
           node tests/postgres-rollback-compat.mjs
           node --experimental-vm-modules --test tests/customer-recovery-offline.mjs tests/payment-concurrency-offline.mjs tests/payment-http-lock-offline.mjs tests/intent-atomic-offline.mjs tests/storage-lock-offline.mjs tests/store-reconcile-offline.mjs
           node --test tests/checkout-lock.test.mjs tests/server-contention.test.mjs tests/store-sign-lock.test.mjs
