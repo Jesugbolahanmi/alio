@@ -7,7 +7,7 @@ import {Keypair,Networks,Account,TransactionBuilder,Operation,Asset} from '@stel
 import {USDC} from '../payment/assets.mjs';
 
 assert.equal(process.env.GITHUB_ACTIONS,'true');
-assert.equal(process.env.GITHUB_WORKFLOW,'Checkout disposable PostgreSQL');
+assert.ok(process.env.GITHUB_WORKFLOW==='Checkout disposable PostgreSQL'||(process.env.GITHUB_WORKFLOW==='Public regression tests'&&process.env.GITHUB_EVENT_NAME==='workflow_dispatch'&&process.env.GITHUB_REF==='refs/heads/ci/checkout-lock-recovery'));
 process.env.ALIO_DATABASE_URL='postgresql://alio_ci:disposable_ci_only@127.0.0.1:55432/alio_ci_disposable';
 process.env.ALIO_STORAGE_KEY='b'.repeat(64);
 process.env.ALIO_PRODUCT_KEY=randomBytes(32).toString('hex');

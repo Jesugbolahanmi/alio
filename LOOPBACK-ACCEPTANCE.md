@@ -1,0 +1,17 @@
+# Disposable loopback acceptance
+
+The existing `public-tests.yml` workflow already supports manual dispatch on the default branch. This branch adds a manual-only `loopback-acceptance` job restricted to `ci/checkout-lock-recovery`. The default `execute_testnet` input is false. A normal dispatch runs PostgreSQL compatibility checks, mocked application acceptance, and a fresh 20-product encrypted dummy build; it does not contact a faucet or submit a transaction. The separate Testnet step runs only when `execute_testnet` is explicitly true. Do not enable or dispatch it until the user separately approves Testnet transactions.
+
+The job creates its own PostgreSQL 17 service, uses the fixed CI database and generates fresh encryption keys and products. No production environment, credentials, keys or data are loaded. The candidate app is launched only on `127.0.0.1:4319`; the harness rejects other origins in CI. The already deployment-disabled CI branch is the only target, and no Vercel or deployment command is involved.
+
+## Compatibility scope
+
+The job extracts commit `9474691b234ff32c4bd32d1e778959c75cbf6499` beside the candidate and runs both implementations sequentially on the same disposable PostgreSQL database. It creates and retries an intent in each direction, then checks that a signed journal can be read and its recovery status updated by both versions. It does not prove full rollback safety under every in-flight payment, failed write or ambiguous commit. In particular, the baseline did not atomically persist an intent and its idempotency index; rolling back reintroduces that failure mode. Stop new payment submissions and independently reconcile in-flight journals before any real rollback. Deployed source parity is not established by this test.
+
+## Approved Testnet step
+
+When approval is granted, the script generates fresh buyer, sponsor and seller identities, obtains XLM only from official Friendbot, establishes official Testnet USDC trustlines, and prints only the buyer public address. A person must fund that address using the official [Circle faucet](https://faucet.circle.com) while the runner waits up to 15 minutes. The [Stellar setup guide](https://developers.stellar.org/docs/build/agentic-payments/x402/quickstart-guide) describes the official faucet and trustline steps. Faucet availability, rate limits, interactive verification and Testnet availability may block the run.
+
+The harness checks the expected source commit and Testnet configuration, creates one USDC and one XLM checkout with stable IDs, reviews and signs the exact quote, and saves a local signed-attempt marker before attempting submission. It intentionally aborts the response and checks the existing checkout instead of resubmitting. It independently verifies each Horizon receipt, amount, asset, buyer, recipient and signatures, then audits the fresh buyer's transaction history for exactly one payment transaction per checkout. If no response was interrupted, if the receipt is ambiguous, or if the account history does not prove the expected transactions, acceptance fails closed. The ephemeral state is not uploaded as an artifact; never rerun an ambiguous payment with a new wallet as a substitute for reconciliation.
+
+This live stage is prepared but has not been executed. The mocked tests do not prove live settlement, browser outage UX, or a production rollout or rollback. Full dummy product bytes are generated only in the runner checkout. No Vercel preview or deployment is created.

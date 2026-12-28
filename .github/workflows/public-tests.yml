@@ -3,6 +3,12 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      execute_testnet:
+        description: 'I explicitly approve Testnet faucet, trustline and payment transactions'
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -19,3 +25,39 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:public
+
+  loopback-acceptance:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/ci/checkout-lock-recovery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: alio_ci
+          POSTGRES_PASSWORD: disposable_ci_only
+          POSTGRES_DB: alio_ci_disposable
+        ports: ['55432:5432']
+        options: >-
+          --health-cmd "pg_isready -U alio_ci -d alio_ci_disposable"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: mkdir -p .alio-baseline && git archive 9474691b234ff32c4bd32d1e778959c75cbf6499 | tar -x -C .alio-baseline
+      - run: node tests/postgres-rollback-compat.mjs
+      - run: node tests/postgres-app-acceptance.mjs
+      - run: node scripts/ci-loopback-fixtures.mjs
+      - run: node scripts/build-release.mjs
+        env:
+          ALIO_BUILD_COMMIT: ${{ github.sha }}
+      - if: ${{ inputs.execute_testnet == true }}
+        run: node scripts/ci-loopback-testnet.mjs
+        env:
+          ALIO_TESTNET_PAYMENTS_APPROVED: 'yes'
