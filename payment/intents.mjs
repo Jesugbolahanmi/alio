@@ -80,14 +80,15 @@ export async function submitIntent(i,signed,ctx,transport=submit,validate=async(
   }
   return reconcileIntent(claim.intent);
 }
-export async function reconcileIntent(snapshot){
-  const i=await locked(()=>currentIntent(snapshot.id));
+export async function reconcileIntent(snapshot,validate=async()=>{}){
+  const i=await locked(async()=>{await validate();return currentIntent(snapshot.id)});
   if(!i.signed||i.status==='SETTLED')return i;
   const r=await fetch(TESTNET.horizon+'/transactions/'+i.quote.outer,{signal:AbortSignal.timeout(15000)});
   let receipt,unused=false;
   if(r.status===404)unused=await expiredUnused(i.signed);
   else {check(r.ok,'Testnet verification temporarily unavailable');receipt=await r.json()}
   return transaction(async()=>{
+    await validate();
     const current=await currentIntent(i.id);
     if(current.status==='SETTLED'||current.signed!==i.signed||!same(current.quote,i.quote))return current;
     if(!receipt){

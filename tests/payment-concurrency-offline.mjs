@@ -39,6 +39,13 @@ test('reconciliation releases the lock and never overwrites a newer settlement',
  await f.transaction(async()=>{const row=await f.get();row.status='SETTLED';row.proof={verified:true};await f.writeState('.alio-market/intents/'+row.id+'.json',row)});
  g.release();assert.equal((await pending).status,'SETTLED');assert.equal((await f.get()).proof.verified,true);
 });
+test('revoked authorization prevents reconciliation from committing after network wait',async()=>{
+ const f=await fixture();await f.api.quoteIntent(await f.get(),'buyer',f.ctx,{});
+ await f.transaction(async()=>{const row=await f.get();row.signed='signed-envelope';row.quote.outer='outer-hash';row.status='SUBMITTED';await f.writeState('.alio-market/intents/'+row.id+'.json',row)});
+ let authorized=true;const validate=async()=>{if(!authorized)throw Error('session revoked')};
+ const g=gate();f.setFetchGate(g);const pending=f.api.reconcileIntent(await f.get(),validate);await g.entered;
+ authorized=false;g.release();await assert.rejects(pending,/session revoked/);assert.equal((await f.get()).status,'SUBMITTED');
+});
 test('ambiguous submission releases the lock and concurrent retries send one journaled envelope',async()=>{
  const f=await fixture();await f.api.quoteIntent(await f.get(),'buyer',f.ctx,{});const snapshot=await f.get();
  const g=gate();let sends=0;const transport=async()=>{sends++;g.enter();await g.wait;throw Error('lost reply')};

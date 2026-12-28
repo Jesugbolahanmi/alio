@@ -6,7 +6,7 @@ import { sandboxSelection } from './routing.mjs';
 import { sponsorPayment, verifySettlement } from '../payment/engine.mjs';
 import { merchantHTTP } from '../payment/http.mjs';
 import { checkoutIntent, publicIntent, quoteIntent, submitIntent, reconcileIntent, createIntent, acknowledgeFulfilment } from '../payment/intents.mjs';
-import { customerPayments, customerPayment } from '../payment/customer.mjs';
+import { customerPayments, customerPayment, reconcileCustomerPayment } from '../payment/customer.mjs';
 import { fulfilGift } from './fulfilment.mjs';
 import { issueDownload, consumeDownload } from './downloads.mjs';
 import { settledFulfilment } from './entitlements.mjs';
@@ -167,10 +167,18 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
       return {id:o.id||o.outer,kind:'store',sku:o.sku,merchantName:'Alio Store',merchant:o.pub.v,description:catalogue.find(p=>p.sku===o.sku)?.title||o.card?.title||o.sku,amount:settledStorePrice(o),settlement:{code:'USDC'},status:'SETTLED',fulfilment:fulfilment||'ready',createdAt:r.created_at,orderReference:o.sku,proof};
     }
     const intent=await customerPayment(st,b,id);
-    if(action==='paymentDetails')return publicIntent(intent);
-    requireThat(intent.merchantId==='alio-sandbox'&&intent.status==='SETTLED'&&intent.proof,'This resource requires a verified sandbox payment');
-    await acknowledgeFulfilment(intent,'sandbox-resource-v1');
-    return {filename:'alio-checkout-field-guide.txt',content:'ALIO CHECKOUT FIELD GUIDE\n\nYour payment was independently verified on Stellar Testnet.\n\n1. Discover approved spendable assets.\n2. Review an executable quote and maximum spending.\n3. Approve one atomic payment.\n4. Verify exact merchant settlement before delivering.\n5. Reconcile uncertain payments without charging again.\n\nThis is a controlled Alio demonstration resource. Testnet assets have no cash value.\nPayment: '+intent.id+'\nTransaction: '+intent.proof.hash+'\n'};
+    const authority={owner:st.owner,mode:st.mode,expires:st.sessionExpires};
+    return async()=>reconcileCustomerPayment(intent,{buyer:b,id,readSession:()=>readState(file),
+      authorize:async current=>{
+        requireThat(current&&current.owner===hash(token)&&current.owner===authority.owner&&current.mode===authority.mode&&current.sessionExpires===authority.expires,'Wallet session changed. Reconnect to check this payment.');
+        if(current.mode==='external')requireThat(current.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+      },
+      finish:async current=>{
+        if(action==='paymentDetails')return publicIntent(current);
+        requireThat(current.merchantId==='alio-sandbox'&&current.status==='SETTLED'&&current.proof,'This resource requires a verified sandbox payment');
+        await acknowledgeFulfilment(current,'sandbox-resource-v1');
+        return {filename:'alio-checkout-field-guide.txt',content:'ALIO CHECKOUT FIELD GUIDE\n\nYour payment was independently verified on Stellar Testnet.\n\n1. Discover approved spendable assets.\n2. Review an executable quote and maximum spending.\n3. Approve one atomic payment.\n4. Verify exact merchant settlement before delivering.\n5. Reconcile uncertain payments without charging again.\n\nThis is a controlled Alio demonstration resource. Testnet assets have no cash value.\nPayment: '+current.id+'\nTransaction: '+current.proof.hash+'\n'};
+      }});
   }
   if(action==='demoCheckout'){
     requireThat(st&&st.status==='ready'&&!st.active?.signed&&!st.apiPending,'Connect a wallet and resolve pending payments first');
