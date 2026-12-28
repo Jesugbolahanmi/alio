@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createCipheriv,createHash,randomBytes,randomUUID} from 'node:crypto';
 import {Keypair,Networks,Account,TransactionBuilder,Operation,Asset} from '@stellar/stellar-sdk';
+import {USDC} from '../payment/assets.mjs';
 
 assert.equal(process.env.GITHUB_ACTIONS,'true');
 assert.equal(process.env.GITHUB_WORKFLOW,'Checkout disposable PostgreSQL');
@@ -27,9 +28,10 @@ const storage=await import('../smart/storage.mjs'),{handler}=await import('../sm
 const token=randomBytes(32).toString('hex'),buyerKey=Keypair.random(),buyer=buyerKey.publicKey(),other=Keypair.random().publicKey();
 const hash=x=>createHash('sha256').update(x).digest('hex');
 await storage.locked(async()=>{for(const b of [buyer,other])await storage.writeState('.alio-market/'+b+'.json',{owner:hash(token),mode:'external',sessionExpires:Date.now()+60000,status:'ready',b,pub:{},orders:[]})});
-let outage=false,holdBuyer=false,enter,release,holdReceipt=false,enterReceipt,releaseReceipt;
+let outage=false,holdBuyer=false,enter,release,holdReceipt=false,enterReceipt,releaseReceipt,enterSubmit,releaseSubmit,sends=0;
 const started=new Promise(r=>enter=r),gate=new Promise(r=>release=r),receiptStarted=new Promise(r=>enterReceipt=r),receiptGate=new Promise(r=>releaseReceipt=r);
-globalThis.fetch=async url=>{
+const submitStarted=new Promise(r=>enterSubmit=r),submitGate=new Promise(r=>releaseSubmit=r);
+globalThis.fetch=async (url,options={})=>{
  const u=new URL(String(url));assert.equal(u.origin,'https://horizon-testnet.stellar.org','external network forbidden in CI');
  if(u.pathname==='/')return {ok:true,status:200,json:async()=>({network_passphrase:Networks.TESTNET})};
  if(u.pathname.startsWith('/accounts/')){
@@ -38,6 +40,10 @@ globalThis.fetch=async url=>{
   return {ok:true,status:200,json:async()=>({account_id:u.pathname.split('/').at(-1),subentry_count:0,num_sponsoring:0,num_sponsored:0,balances:[]})};
  }
  if(u.pathname==='/ledgers')return {ok:true,status:200,json:async()=>({_embedded:{records:[{closed_at:new Date().toISOString(),base_reserve_in_stroops:5000000}]}})};
+ if(u.pathname==='/transactions'&&options.method==='POST'){
+  sends++;const envelope=options.body.get('tx');const tx=TransactionBuilder.fromXDR(envelope,Networks.TESTNET);
+  enterSubmit();await submitGate;return {ok:true,status:200,json:async()=>({hash:Buffer.from(tx.hash()).toString('hex'),successful:true})};
+ }
  if(u.pathname.startsWith('/transactions/')){
   if(holdReceipt){enterReceipt();await receiptGate}
   return outage?{ok:false,status:503}:{ok:false,status:404};
@@ -54,22 +60,25 @@ try{
  const id=randomUUID(),create={action:'demoCheckout',b:other,token,id,limit:'1',settlement:'USDC'};
  const [first,second]=await Promise.all([api(create),api(create)]);
  assert.equal(first.status,200);assert.equal(second.status,200);assert.equal(first.body.checkoutURL,second.body.checkoutURL);
- release();assert.equal((await balance).status,200);
+ release();assert.equal((await balance).status,200);holdBuyer=false;
  // Discarding a response and retrying must recover the same capability and intent.
  const retry=await api(create);assert.equal(retry.status,200);assert.equal(retry.body.checkoutURL,first.body.checkoutURL);
  const [path,cap]=first.body.checkoutURL.split('#'),intentId=path.split('/').at(-1);
  const info=await api({action:'checkoutInfo',id:intentId,checkoutToken:cap});assert.equal(info.status,200);assert.equal(info.body.status,'CREATED');
  outage=true;const failed=await api({...create,id:randomUUID()});assert.equal(failed.status,409);
  outage=false;const recovered=await api(create);assert.equal(recovered.body.checkoutURL,first.body.checkoutURL);
- // A genuine Testnet XDR journal remains pending on missing/outage receipts.
- // No transaction submission is made by this test.
- const tx=new TransactionBuilder(new Account(buyer,'1'),{fee:'100',networkPassphrase:Networks.TESTNET}).addOperation(Operation.payment({destination:other,asset:Asset.native(),amount:'1'})).setTimeout(120).build();tx.sign(buyerKey);
- const signed=tx.toXDR(),txHash=Buffer.from(tx.hash()).toString('hex');
- await storage.locked(async()=>{const st=await storage.readState('.alio-market/'+buyer+'.json');st.status='pending';st.active={hash:txHash,signed};await storage.writeState('.alio-market/'+buyer+'.json',st)});
- holdReceipt=true;const checking=api({action:'status',b:buyer,token});await receiptStarted;
+ // Sign a genuine Testnet setup XDR, but intercept all ledger traffic. The
+ // signed envelope must commit before the single simulated POST starts.
+ const tx=new TransactionBuilder(new Account(buyer,'1'),{fee:'100',networkPassphrase:Networks.TESTNET}).addOperation(Operation.changeTrust({asset:new Asset('USDC',USDC.issuer),limit:'1000'})).setTimeout(120).build();
+ const txHash=Buffer.from(tx.hash()).toString('hex'),signature=Buffer.from(buyerKey.sign(tx.hash())).toString('base64');
+ await storage.locked(async()=>{const st=await storage.readState('.alio-market/'+buyer+'.json');st.status='new';st.pub={s:other,v:Keypair.random().publicKey()};st.active={hash:txHash,xdr:tx.toXDR()};await storage.writeState('.alio-market/'+buyer+'.json',st)});
+ holdReceipt=true;const sign=api({action:'sign',b:buyer,token,id:txHash,signature});await submitStarted;
+ const before=await storage.locked(()=>storage.readState('.alio-market/'+buyer+'.json'));assert.ok(before.active.signed);assert.equal(before.status,'pending');
+ const duplicate=await api({action:'sign',b:buyer,token,id:txHash,signature});assert.equal(duplicate.body.status,'pending');assert.equal(sends,1);
+ releaseSubmit();await receiptStarted;const checking=api({action:'status',b:buyer,token});
  const concurrent=await api({...create,id:randomUUID()});assert.equal(concurrent.status,200);
- holdReceipt=false;releaseReceipt();assert.equal((await checking).body.status,'pending');
+ holdReceipt=false;releaseReceipt();assert.equal((await sign).body.status,'pending');assert.equal((await checking).body.status,'pending');assert.equal(sends,1);
  outage=true;assert.equal((await api({action:'status',b:buyer,token})).status,409);
- const journal=await storage.locked(()=>storage.readState('.alio-market/'+buyer+'.json'));assert.equal(journal.active.signed,signed);assert.equal(journal.status,'pending');
+ const journal=await storage.locked(()=>storage.readState('.alio-market/'+buyer+'.json'));assert.equal(journal.active.signed,before.active.signed);assert.equal(journal.status,'pending');
  console.log('PASS: full dummy catalogue build and PostgreSQL-backed handler concurrency, lost response, recovery and simulated upstream outage');
 }finally{await storage.closeStorage()}
