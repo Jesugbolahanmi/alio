@@ -44,6 +44,7 @@ test('merchant and developer pages render a complete linked integration guide wi
 test('sandbox selection permits only fixed receiver-supported assets and exact allowed amounts',()=>{
  assert.deepEqual(sandboxSelection({amount:'1'}),{settlement:'USDC',amount:'1'});
  assert.deepEqual(sandboxSelection({settlement:'XLM',amount:'0.06'}),{settlement:'XLM',amount:'0.06'});
+ assert.deepEqual(sandboxSelection({settlement:'XLM',amount:'1.2'}),{settlement:'XLM',amount:'1.2'});
  for(const value of [{settlement:'EURC',amount:'1'},{settlement:'INK',amount:'1'},{settlement:'__proto__',amount:'1'},{settlement:null,amount:'1'},{settlement:{code:'XLM'},amount:'1'},{settlement:'USDC',amount:'0.06'},{settlement:'XLM',amount:1},{settlement:'XLM',amount:'100'}])assert.equal(sandboxSelection(value),null);
  assert.deepEqual(Object.keys(sandboxAmounts),['USDC','XLM']);
  assert.deepEqual(walletContext({kind:'demo',amount:'0.06',settlement:'XLM',merchant:'attacker'},products),{kind:'demo',amount:'0.06',settlement:'XLM'});
@@ -70,7 +71,7 @@ test('public sandbox renders asset choice and sends the selected fixed amount to
  try{
   await renderPlatform('checkout-landing',{wallet:true,call:async(action,payload)=>{calls.push({action,payload});return{checkoutURL:'/pay/example#private'}}});
   const nodes=flatten(root),currency=nodes.find(n=>n.attrs['aria-label']==='Sandbox settlement asset'),amount=nodes.find(n=>n.attrs['aria-label']==='Sandbox payment amount');
-  assert.deepEqual(currency.children.map(n=>n.value),['USDC','XLM']);assert.equal(currency.value,'XLM');assert.equal(amount.value,'0.06');assert.ok(amount.children.some(n=>n.textContent==='0.06 Testnet XLM'));
+  assert.deepEqual(currency.children.map(n=>n.value),['USDC','XLM']);assert.equal(currency.value,'XLM');assert.equal(amount.value,'0.06');assert.ok(amount.children.some(n=>n.textContent==='0.06 Testnet XLM'));assert.ok(amount.children.some(n=>n.textContent==='1.2 Testnet XLM'));
   currency.value='USDC';currency.onchange();assert.equal(amount.value,'1');assert.deepEqual(globalThis.history.state,{checkoutSettlement:'USDC',checkoutAmount:'1'});
   currency.value='XLM';currency.onchange();amount.value='0.06';amount.onchange();
   await nodes.find(n=>n.tag==='button'&&n.textContent==='Continue to payment').onclick();
