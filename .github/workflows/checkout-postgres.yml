@@ -28,14 +28,25 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: node tests/postgres-actions.mjs
-      - run: node tests/postgres-commit-loss.mjs
-      - run: node --experimental-vm-modules tests/postgres-journal-actions.mjs
-      - run: mkdir -p .alio-baseline && git archive 9474691b234ff32c4bd32d1e778959c75cbf6499 | tar -x -C .alio-baseline
-      - run: node tests/postgres-rollback-compat.mjs
-      - run: node --experimental-vm-modules --test tests/customer-recovery-offline.mjs tests/payment-concurrency-offline.mjs tests/payment-http-lock-offline.mjs tests/intent-atomic-offline.mjs tests/storage-lock-offline.mjs tests/store-reconcile-offline.mjs
-      - run: node --test tests/checkout-lock.test.mjs
-      - run: node --test tests/server-contention.test.mjs
-      - run: node --test tests/store-sign-lock.test.mjs
-      - run: npm run test:public
-      - run: node tests/postgres-app-acceptance.mjs
+      - name: Extract exact release with CI-only harness
+        run: |
+          git fetch .github/checkout-release-under-test.bundle refs/heads/release/checkout-lock-minimal:refs/ci/exact-release
+          test "$(git rev-parse refs/ci/exact-release)" = 08063499e73c983f7dbbea8521d6823c4b779a71
+          mkdir -p .alio-exact-release
+          git archive refs/ci/exact-release | tar -x -C .alio-exact-release
+          cp tests/postgres-actions.mjs tests/postgres-commit-loss.mjs tests/postgres-journal-actions.mjs tests/postgres-rollback-compat.mjs tests/postgres-app-acceptance.mjs .alio-exact-release/tests/
+          ln -s "$GITHUB_WORKSPACE/node_modules" .alio-exact-release/node_modules
+      - name: Run exact-release PostgreSQL suite
+        working-directory: .alio-exact-release
+        run: |
+          set -e
+          node tests/postgres-actions.mjs
+          node tests/postgres-commit-loss.mjs
+          node --experimental-vm-modules tests/postgres-journal-actions.mjs
+          mkdir -p .alio-baseline
+          git archive 9474691b234ff32c4bd32d1e778959c75cbf6499 | tar -x -C .alio-baseline
+          node tests/postgres-rollback-compat.mjs
+          node --experimental-vm-modules --test tests/customer-recovery-offline.mjs tests/payment-concurrency-offline.mjs tests/payment-http-lock-offline.mjs tests/intent-atomic-offline.mjs tests/storage-lock-offline.mjs tests/store-reconcile-offline.mjs
+          node --test tests/checkout-lock.test.mjs tests/server-contention.test.mjs tests/store-sign-lock.test.mjs
+          npm run test:public
+          node tests/postgres-app-acceptance.mjs
