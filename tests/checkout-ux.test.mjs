@@ -32,6 +32,7 @@ test('hosted checkout submits untouched displayed caps and preserves edits and e
   '/payment/review.mjs':dataModule('export function paymentCommitment(){throw Error("Unexpected quote review")} export function reviewPayment(){throw Error("Unexpected transaction review")}'),
   '/planner.mjs':await pure('../smart/planner.mjs'),
   '/amounts.mjs':await pure('../smart/amounts.mjs'),
+  '/demo-recovery.mjs':await pure('../smart/demo-recovery.mjs'),
  };
  const source=(await readFile(new URL('../smart/checkout-app.mjs',import.meta.url),'utf8'))
   .replace(/from\s*(['"])(\/[^'"]+)\1/g,(_,quote,path)=>{assert.ok(Object.hasOwn(imports,path),'Unexpected UI import: '+path);return 'from '+JSON.stringify(imports[path])});

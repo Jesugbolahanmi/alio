@@ -1,3 +1,4 @@
+import { completeDemoRecovery, withDemoLock } from '/demo-recovery.mjs';
 import {reviewSetup} from '/review.mjs';
 import {mountAmbient} from '/ambient.mjs';
 mountAmbient().setView('checkout');
@@ -43,7 +44,7 @@ function emptyWallet(){
 async function load(){
  $('#checkout-disconnect').hidden=!wallet;
  clear();quote=null;stage('Loading your checkout');
- const i=intent=await api('checkoutInfo');$('#merchant').replaceChildren();text($('#merchant'),'MERCHANT','small','eyebrow');text($('#merchant'),i.merchantName,'h2');text($('#merchant'),(i.settlement.code==='USDC'?formatUSDC(i.amount):formatAsset(i.amount,i.settlement.code)),'h2');const detail=text($('#merchant'),undefined,'details');text(detail,'Order and settlement details','summary');text(detail,i.description);text(detail,'Order '+i.orderReference);text(detail,i.merchant,'code');if(i.settlement.issuer)text(detail,'Issuer: '+i.settlement.issuer,'code');
+ const i=intent=await api('checkoutInfo');if(i.merchantId==='alio-sandbox'&&i.status==='SETTLED')try{await withDemoLock(navigator.locks,()=>completeDemoRecovery(localStorage,i.id))}catch{}$('#merchant').replaceChildren();text($('#merchant'),'MERCHANT','small','eyebrow');text($('#merchant'),i.merchantName,'h2');text($('#merchant'),(i.settlement.code==='USDC'?formatUSDC(i.amount):formatAsset(i.amount,i.settlement.code)),'h2');const detail=text($('#merchant'),undefined,'details');text(detail,'Order and settlement details','summary');text(detail,i.description);text(detail,'Order '+i.orderReference);text(detail,i.merchant,'code');if(i.settlement.issuer)text(detail,'Issuer: '+i.settlement.issuer,'code');
  if(i.status==='SETTLED'){
   stage('Payment independently confirmed');text($('#checkout-details'),'✓','div','confirmation-mark');text($('#checkout-details'),`The merchant received exactly ${i.settlement.code==='USDC'?formatUSDC(i.proof.amount):formatAsset(i.proof.amount,i.settlement.code)}.`);
   text($('#checkout-details'),'Delivery: '+i.fulfilment);const execution=text($('#checkout-details'),undefined,'details');text(execution,'Actual payment details','summary');text(execution,JSON.stringify(i.proof,null,2),'pre');

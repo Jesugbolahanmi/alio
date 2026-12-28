@@ -24,9 +24,10 @@ let offers = [];
 import { club, prepareX, payX, reconcileX } from "./x402.mjs";
 import { reconcile } from "./reconcile.mjs";
 import { createServer } from "node:http";
+import { randomUUID } from 'node:crypto';
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { StrKey, TransactionBuilder, Networks } from "@stellar/stellar-sdk";
-import { market, welcome } from "./market.mjs";
+import { market, marketIdentity, verifyMarket, welcome } from "./market.mjs";
 import { load, save, hash, submit, txId } from "../network.mjs";
 import { catalogue } from "../checkout.mjs";
 import {
@@ -74,6 +75,7 @@ const files = new Map([
 files.set('/styles.css','smart/styles.css');
 files.set('/platform.css','smart/platform.css');
 files.set('/platform.mjs','smart/platform.mjs');
+files.set('/demo-recovery.mjs','smart/demo-recovery.mjs');
 files.set('/routing.mjs','smart/routing.mjs');
 for(const path of ['/store','/services','/gift-cards','/merchants','/developers','/activity','/help'])files.set(path,'smart/index.html');
 for (const name of readdirSync('smart/assets')) if (/^[a-zA-Z0-9.-]+\.png$/.test(name)) files.set('/assets/'+name,'smart/assets/'+name);
@@ -171,12 +173,21 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
     requireThat(st&&st.status==='ready'&&!st.active?.signed&&!st.apiPending,'Connect a wallet and resolve pending payments first');
     const choice=sandboxSelection({amount:limit,settlement:extra.settlement});
     requireThat(choice&&/^[a-f0-9-]{36}$/.test(id),'Choose an allowed sandbox asset and amount');
-    session??=await market(dir);
+    const identity=await marketIdentity(dir),authority={owner:st.owner,mode:st.mode,expires:st.sessionExpires};
     // Fixed server-side identity and receiving account. Distinct description binds the currency to the idempotency request without invalidating historic USDC keys.
     const settlement=choice.settlement==='XLM'?NATIVE:USDC;
     const description='Alio Checkout field guide · controlled Testnet demonstration'+(choice.settlement==='XLM'?' · XLM settlement':'');
-    const result=await createIntent({id:'alio-sandbox',name:'Alio Sandbox Studio',destination:session.pub.v,settlement},{amount:choice.amount,orderReference:'sandbox-'+id,description,idempotencyKey:b+':'+id});
-    return {checkoutURL:'/pay/'+result.intent.id+'#'+result.checkoutToken};
+    return async()=>{
+      await verifyMarket(identity);
+      return locked(async()=>{
+        const current=await readState(file),latest=await marketIdentity(dir);
+        requireThat(current&&current.status==='ready'&&!current.active?.signed&&!current.apiPending&&current.owner===hash(token)&&current.owner===authority.owner&&current.mode===authority.mode&&current.sessionExpires===authority.expires,'Wallet session changed or has a pending payment. Reconnect and check its status.');
+        if(current.mode==='external')requireThat(current.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+        requireThat(JSON.stringify(latest.pub)===JSON.stringify(identity.pub),'Merchant configuration changed. Retry checkout.');
+        const result=await createIntent({id:'alio-sandbox',name:'Alio Sandbox Studio',destination:identity.pub.v,settlement},{amount:choice.amount,orderReference:'sandbox-'+id,description,idempotencyKey:b+':'+id});
+        return {checkoutURL:'/pay/'+result.intent.id+'#'+result.checkoutToken};
+      });
+    };
   }
   if(action==='checkoutQuote'||action==='checkoutSubmit'){
     requireThat(st&&st.status==='ready'&&!st.active?.signed&&!st.apiPending,'Connect a wallet and resolve pending payments first.');
@@ -431,7 +442,9 @@ export async function handler(req, res) {
       if (text.length > 4096) throw Error("Request too large");
     }
     const body=JSON.parse(text);
-    const result = await locked(()=>api(body, res));
+    const lockMeta={requestId:randomUUID(),action:typeof body.action==='string'&&/^[A-Za-z]{1,40}$/.test(body.action)?body.action:'invalid'};
+    let result = await locked(()=>api(body, res),lockMeta);
+    if(typeof result==='function')result=await result();
     if(body.action==='checkoutSubmit')try{await dispatchOutbox({limit:5})}catch{console.warn('Webhook delivery deferred');}
     if (!res.writableEnded) reply(200, result);
   } catch (e) {

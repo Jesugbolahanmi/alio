@@ -33,7 +33,7 @@ export function publicIntent(i){
 }
 async function persist(i){return transaction(async()=>{i.updatedAt=new Date().toISOString();if(i.merchantId!=='alio-sandbox')await queueEvents(i);await writeState(name(i.id),i);return i})}
 export async function createIntent(m,{amount:total,orderReference,description,idempotencyKey}){
-  return locked(async()=>{
+  return transaction(async()=>{
     check(amount(total)>0n&&amount(total)<=amount('100'),'Invalid Testnet order amount');
     check(typeof orderReference==='string'&&orderReference.length>0&&orderReference.length<=120&&typeof description==='string'&&description.length<=200,'Invalid merchant order');
     check(typeof idempotencyKey==='string'&&idempotencyKey.length>=8&&idempotencyKey.length<=120,'Supply an idempotency key');

@@ -1,3 +1,4 @@
+import { pendingDemo, recordDemoCheckout, withDemoLock, startAnotherDemo } from './demo-recovery.mjs';
 import {createPaymentDemo,assetIcon} from './checkout-demo.mjs';
 import {formatUSDC,formatAsset,formatBalance} from './amounts.mjs';
 import { routeFor, sandboxAmounts, sandboxSelection } from './routing.mjs';
@@ -38,7 +39,10 @@ export async function renderPlatform(view,ctx){
   updateAmounts(restored.amount);currency.onchange=()=>{updateAmounts(select.value);remember()};select.onchange=remember;
   order.append(currencyLabel,label,el('small','Stellar Testnet / No monetary value. The sandbox receiver supports USDC and native XLM.'));grid.append(order);
   const wallet=el('article',undefined,'sandbox-wallet');wallet.append(el('h3',ctx.wallet?'Your wallet is connected':'Choose your wallet'),el('p',ctx.wallet?'Continue to discover real balances and review a fresh executable quote.':'Connect Freighter or try a disposable wallet with free Testnet XLM. Your selected checkout stays with you.'));
-  if(ctx.wallet)action(wallet,'Continue to payment',async()=>{const r=await ctx.call('demoCheckout',{id:crypto.randomUUID(),limit:select.value,settlement:currency.value});location.href=r.checkoutURL});
+  if(ctx.wallet){
+   action(wallet,'Continue to payment',async()=>{const limit=select.value,settlement=currency.value,id=await withDemoLock(navigator.locks,()=>pendingDemo(localStorage,ctx.wallet.b,limit,settlement,()=>crypto.randomUUID()));const r=await ctx.call('demoCheckout',{id,limit,settlement});await withDemoLock(navigator.locks,()=>recordDemoCheckout(localStorage,ctx.wallet.b,limit,settlement,id,r.checkoutURL));location.href=r.checkoutURL});
+   action(wallet,'Start another completed checkout',async()=>{await withDemoLock(navigator.locks,()=>startAnotherDemo(localStorage,ctx.wallet.b,select.value,currency.value));},'light');
+  }
   else {for(const [title,cls] of [['Connect my wallet','btn'],['Try with a test wallet','btn light']]){const a=link(title,'/#wallet',cls);a.dataset.walletKind='demo';a.onclick=()=>{a.dataset.amount=select.value;a.dataset.settlement=currency.value};wallet.append(a)}}
   wallet.append(el('p','Disposable keys stay in this browser profile. Clearing site data can remove access. Testnet assets have no cash value.','fine-print'),link('Buy an existing Store product instead →','/store','text-link'));grid.append(wallet);
   const how=section('Every payment has a clear outcome.');how.append(el('p','A quote checks your selected assets against live routes. You approve maximum source amounts. Alio verifies exact merchant settlement before making the demonstration resource available. If confirmation is uncertain, check the existing payment in Activity.'),link('Payment help','/help','text-link'));

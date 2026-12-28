@@ -63,21 +63,25 @@ test('public sandbox renders asset choice and sends the selected fixed amount to
   get textContent(){return this._text+this.children.map(x=>x.textContent).join(' ')}
  }
  const root=new E('main'),old={document:globalThis.document,history:globalThis.history,location:globalThis.location};
+ const originals=Object.fromEntries(['localStorage','navigator'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
+ const data=new Map();Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)}});
+ Object.defineProperty(globalThis,'navigator',{configurable:true,value:{locks:{request:(_name,fn)=>Promise.resolve().then(fn)}}});
  const flatten=n=>[n,...n.children.flatMap(flatten)];
  globalThis.document={createElement:t=>new E(t),createTextNode:s=>{const n=new E('#text');n.textContent=s;return n},querySelector:s=>s==='#platform-view'?root:null};
  globalThis.history={state:{checkoutSettlement:'XLM',checkoutAmount:'0.06'},replaceState(v){this.state=v}};
  globalThis.location={href:''};
  let calls=[];
  try{
-  await renderPlatform('checkout-landing',{wallet:true,call:async(action,payload)=>{calls.push({action,payload});return{checkoutURL:'/pay/example#private'}}});
+  const checkoutURL='/pay/22222222-2222-4222-8222-222222222222#'+'a'.repeat(64);
+  await renderPlatform('checkout-landing',{wallet:{b:'wallet'},call:async(action,payload)=>{calls.push({action,payload});return{checkoutURL}}});
   const nodes=flatten(root),currency=nodes.find(n=>n.attrs['aria-label']==='Sandbox settlement asset'),amount=nodes.find(n=>n.attrs['aria-label']==='Sandbox payment amount');
   assert.deepEqual(currency.children.map(n=>n.value),['USDC','XLM']);assert.equal(currency.value,'XLM');assert.equal(amount.value,'0.06');assert.ok(amount.children.some(n=>n.textContent==='0.06 Testnet XLM'));assert.ok(amount.children.some(n=>n.textContent==='1.2 Testnet XLM'));
   currency.value='USDC';currency.onchange();assert.equal(amount.value,'1');assert.deepEqual(globalThis.history.state,{checkoutSettlement:'USDC',checkoutAmount:'1'});
   currency.value='XLM';currency.onchange();amount.value='0.06';amount.onchange();
   await nodes.find(n=>n.tag==='button'&&n.textContent==='Continue to payment').onclick();
-  assert.equal(calls[0].action,'demoCheckout');assert.equal(calls[0].payload.settlement,'XLM');assert.equal(calls[0].payload.limit,'0.06');assert.equal(globalThis.location.href,'/pay/example#private');
+  assert.equal(calls[0].action,'demoCheckout');assert.equal(calls[0].payload.settlement,'XLM');assert.equal(calls[0].payload.limit,'0.06');assert.equal(globalThis.location.href,checkoutURL);
   await renderPlatform('checkout-landing',{wallet:false});
   const link=flatten(root).find(n=>n.tag==='a'&&n.textContent==='Try with a test wallet');link.onclick();
   assert.deepEqual(walletContext({kind:'demo',amount:link.dataset.amount,settlement:link.dataset.settlement},products),{kind:'demo',amount:'0.06',settlement:'XLM'});
- }finally{for(const [k,v] of Object.entries(old)){if(v===undefined)delete globalThis[k];else globalThis[k]=v}}
+ }finally{for(const [k,v] of Object.entries(old)){if(v===undefined)delete globalThis[k];else globalThis[k]=v}for(const [k,v] of Object.entries(originals)){if(v)Object.defineProperty(globalThis,k,v);else delete globalThis[k]}}
 });
