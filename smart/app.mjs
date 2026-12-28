@@ -9,7 +9,7 @@ import { renderPlatform,disposePlatform } from './platform.mjs';
 import {assetIcon} from './checkout-demo.mjs';
 import {mountAmbient} from './ambient.mjs';
 const ambient=mountAmbient();
-import {deliveryStatus} from './delivery.mjs';
+import {deliveryStatus,paymentAvailabilityMessage} from './delivery.mjs';
 import {renderServices,externalCall} from './services-ui.mjs';
 const $ = (s) => document.querySelector(s),
   { Networks, StrKey, TransactionBuilder } = StellarSdk;
@@ -21,7 +21,7 @@ const hex = (buf) =>
 const digest = async (x) =>
   new Uint8Array(await crypto.subtle.digest("SHA-256", x));
 const decode = (x) => TransactionBuilder.fromXDR(x, Networks.TESTNET);
-const msg = (s) => { $("#status").textContent = s; $('#global-status').textContent = view==='home'||view==='store'||view==='detail'||view==='purchases'?s:''; };
+const msg = (s) => { s=paymentAvailabilityMessage(s); $("#status").textContent = s; $('#global-status').textContent = view==='home'||view==='store'||view==='detail'||view==='purchases'?s:''; };
 const capabilitiesPromise=fetch('/config').then(r=>r.ok?r.json():{}).catch(()=>({}));
 const products = await (async()=>{try{const r=await fetch('/products',{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error();return await r.json()}catch{document.querySelector('#boot-state').textContent='Alio could not load. Check your connection and refresh this page.';throw Error('Product catalogue unavailable')}})();
 const capabilities=await capabilitiesPromise;

@@ -1,5 +1,5 @@
 import { authenticateMerchant, createIntent, loadIntent, quoteIntent, submitIntent, reconcileIntent, cancelIntent, publicIntent, notifyMerchant, acknowledgeFulfilment } from './intents.mjs';
-import { market } from '../smart/market.mjs';
+import { marketIdentity, verifyMarket } from '../smart/market.mjs';
 import { readState, writeState, locked } from '../smart/storage.mjs';
 import {dispatchOutbox,merchantEvents,redeliverEvent} from './outbox.mjs';
 
@@ -23,25 +23,27 @@ export async function merchantHTTP(req,res,origin){
       let text='';for await(const part of req){text+=part;if(Buffer.byteLength(text)>20000)throw Error('Request too large')}
       body=JSON.parse(text);
     }
-    const result=await locked(async()=>{
+    let result=await locked(async()=>{
       const rateKey='.alio-market/merchant-rate/'+m.id+'.json';let rate=await readState(rateKey);
       if(!rate||Date.now()-rate.start>60000)rate={start:Date.now(),count:0};
       if(rate.count++>=60)throw Error('Merchant rate limit exceeded');await writeState(rateKey,rate);
       if(!id&&req.method==='POST'){const created=await createIntent(m,{...body,idempotencyKey:req.headers['idempotency-key']});return {...created,checkoutURL:origin+'/pay/'+created.intent.id+'#'+created.checkoutToken}}
       let i=await loadIntent(id,m);
       if(req.method==='GET'){
-        i=await reconcileIntent(i);
-        return action==='receipt'?i.proof||{status:i.status}:publicIntent(i);
+        return async()=>{const latest=await reconcileIntent(i);return action==='receipt'?latest.proof||{status:latest.status}:publicIntent(latest)};
       }
-      if(action==='quote')return quoteIntent(i,body.buyer,await market('.alio-market'),body.preferences);
-      if(action==='submit')i=await submitIntent(i,body.signedXdr,await market('.alio-market'));
-      else if(action==='cancel')i=await cancelIntent(i);
-      else if(action==='status')i=await reconcileIntent(i);
-      else if(action==='notify')i=await reconcileIntent(i);
+      if(action==='quote'||action==='submit'){
+        const identity=await marketIdentity('.alio-market');
+        const validate=async()=>{const latest=await marketIdentity('.alio-market');if(JSON.stringify(identity.pub)!==JSON.stringify(latest.pub))throw Error('Merchant configuration changed. Retry checkout.');await loadIntent(id,m)};
+        return async()=>{await verifyMarket(identity);if(action==='quote')return quoteIntent(i,body.buyer,identity,body.preferences,validate);return publicIntent(await submitIntent(i,body.signedXdr,identity,undefined,validate))};
+      }
+      if(action==='cancel')i=await cancelIntent(i);
+      else if(action==='status'||action==='notify')return async()=>publicIntent(await reconcileIntent(i));
       else if(action==='fulfil')i=await acknowledgeFulfilment(i,body.reference);
       else throw Error('Unknown payment action');
       return publicIntent(i);
     });
+    if(typeof result==='function')result=await result();
     if(['notify','submit'].includes(action))try{await dispatchOutbox({merchantId:m.id,paymentId:id,limit:5})}catch{console.warn('Webhook delivery deferred');}
     send(200,result);
   }catch(e){send(409,{error:e.message.slice(0,220)})}

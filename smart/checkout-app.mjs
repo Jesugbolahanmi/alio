@@ -1,4 +1,6 @@
+import { completeDemoRecovery, withDemoLock } from '/demo-recovery.mjs';
 import {reviewSetup} from '/review.mjs';
+import {paymentAvailabilityMessage} from '/delivery.mjs';
 import {mountAmbient} from '/ambient.mjs';
 mountAmbient().setView('checkout');
 import * as Freighter from '/freighter.mjs';
@@ -10,7 +12,7 @@ const id=location.pathname.startsWith('/pay/')?location.pathname.split('/')[2]:l
 const checkoutToken=location.pathname.startsWith('/pay/')?location.hash.slice(1):location.hash.slice(1).split('/')[1];
 let wallet,quote,intent,busy=false,clock,preferences={excluded:[],limits:{},order:[]},manual=false,editing=false;
 function text(root,value,tag='p',cls){const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;root.append(n);return n}
-function status(message){$('#checkout-status').textContent=message}
+function status(message){$('#checkout-status').textContent=paymentAvailabilityMessage(message)}
 function stage(message){$('#stage').textContent=message;status('')}
 async function storage(key,value){return new Promise((resolve,reject)=>{const open=indexedDB.open('alio-store-v5',1);open.onupgradeneeded=()=>open.result.createObjectStore('keys');open.onerror=()=>reject(open.error);open.onsuccess=()=>{const db=open.result,tx=db.transaction('keys',value?'readwrite':'readonly'),s=tx.objectStore('keys'),r=value?s.put(value,key):s.get(key);tx.oncomplete=()=>{db.close();resolve(r.result)};tx.onerror=()=>reject(tx.error)}})}
 async function disconnect(){
@@ -43,7 +45,7 @@ function emptyWallet(){
 async function load(){
  $('#checkout-disconnect').hidden=!wallet;
  clear();quote=null;stage('Loading your checkout');
- const i=intent=await api('checkoutInfo');$('#merchant').replaceChildren();text($('#merchant'),'MERCHANT','small','eyebrow');text($('#merchant'),i.merchantName,'h2');text($('#merchant'),(i.settlement.code==='USDC'?formatUSDC(i.amount):formatAsset(i.amount,i.settlement.code)),'h2');const detail=text($('#merchant'),undefined,'details');text(detail,'Order and settlement details','summary');text(detail,i.description);text(detail,'Order '+i.orderReference);text(detail,i.merchant,'code');if(i.settlement.issuer)text(detail,'Issuer: '+i.settlement.issuer,'code');
+ const i=intent=await api('checkoutInfo');if(i.merchantId==='alio-sandbox'&&i.status==='SETTLED')try{await withDemoLock(navigator.locks,()=>completeDemoRecovery(localStorage,i.id))}catch{}$('#merchant').replaceChildren();text($('#merchant'),'MERCHANT','small','eyebrow');text($('#merchant'),i.merchantName,'h2');text($('#merchant'),(i.settlement.code==='USDC'?formatUSDC(i.amount):formatAsset(i.amount,i.settlement.code)),'h2');const detail=text($('#merchant'),undefined,'details');text(detail,'Order and settlement details','summary');text(detail,i.description);text(detail,'Order '+i.orderReference);text(detail,i.merchant,'code');if(i.settlement.issuer)text(detail,'Issuer: '+i.settlement.issuer,'code');
  if(i.status==='SETTLED'){
   stage('Payment independently confirmed');text($('#checkout-details'),'✓','div','confirmation-mark');text($('#checkout-details'),`The merchant received exactly ${i.settlement.code==='USDC'?formatUSDC(i.proof.amount):formatAsset(i.proof.amount,i.settlement.code)}.`);
   text($('#checkout-details'),'Delivery: '+i.fulfilment);const execution=text($('#checkout-details'),undefined,'details');text(execution,'Actual payment details','summary');text(execution,JSON.stringify(i.proof,null,2),'pre');
@@ -88,7 +90,7 @@ async function prepare(){
   else{const sig=await crypto.subtle.sign('Ed25519',wallet.key,tx.hash());tx.addSignature(wallet.b,btoa(String.fromCharCode(...new Uint8Array(sig))));signed=tx.toXDR()}
   const signedTx=S.TransactionBuilder.fromXDR(signed,S.Networks.TESTNET);if(BufferlessHex(signedTx.hash())!==q.hash)throw Error('Wallet changed the quoted transaction');
   clear();stage('Submitting and verifying settlement');button('Check existing payment',load,true);
-  try{await api('checkoutSubmit',{signedXdr:signed});await load()}catch(e){stage('Payment needs a status check');text($('#checkout-details'),e.message+' Check this existing payment before approving anything else.');}
+  try{await api('checkoutSubmit',{signedXdr:signed});await load()}catch(e){stage('Payment needs a status check');text($('#checkout-details'),paymentAvailabilityMessage(e.message)+' Check this existing payment before approving anything else.');}
  });
  button('Change payment assets',async()=>{editing=true;await load()},true);button('Cancel review',async()=>{clear();quote=null;editing=false;stage('Payment review cancelled');text($('#checkout-details'),'No payment was submitted. Your order remains available.');button('Review again',load);anchor($('#checkout-actions'),'View Activity','/activity','btn light')},true);const refresh=button('Refresh quote',async()=>{editing=false;await load()},true);refresh.hidden=true;const tick=()=>{const left=Math.max(0,Math.floor(q.expires-Date.now()/1000-3));expires.textContent=left?'Quote valid for '+left+' seconds':'Quote expired. Edit payment to request a fresh quote.';approve.dataset.expired=left?'':'true';approve.disabled=!left;refresh.hidden=!!left};tick();clock=setInterval(tick,1000);
 }

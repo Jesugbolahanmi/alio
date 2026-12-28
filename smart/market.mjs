@@ -26,16 +26,21 @@ export async function lookup(path) {
 }
 // Existing four-key files are read solely to preserve operator identity and history.
 // This bootstrap never creates an issuer, offer, pool or invoice-funding transfer.
-export async function market(dir) {
+export async function marketIdentity(dir) {
  const file=dir+'/keys.json';let stored=await readState(file);
  if(!stored){stored={version:2,sponsor:Keypair.random().secret(),seller:Keypair.random().secret()};await writeState(file,stored)}
  const legacy=Array.isArray(stored),sponsor=Keypair.fromSecret(legacy?stored[0]:stored.sponsor),seller=Keypair.fromSecret(legacy?stored[3]:stored.seller);
  const pub={s:sponsor.publicKey(),v:seller.publicKey(),...(legacy?{i:Keypair.fromSecret(stored[1]).publicKey(),m:Keypair.fromSecret(stored[2]).publicKey()}: {})};
+ return {sponsor,seller,pub,dir};
+}
+export async function verifyMarket(ctx) {
+ const {pub}=ctx;
  await network();
  if(!await lookup('/accounts/'+pub.s))throw Error('Fee sponsor is not funded on Testnet. The operator must fund its public address with Friendbot.');
  if(!await lookup('/accounts/'+pub.v))throw Error('Store receiving account is not activated on Testnet. Configure the merchant before purchasing.');
- return {sponsor,seller,pub,dir};
+ return ctx;
 }
+export async function market(dir) {return verifyMarket(await marketIdentity(dir));}
 export async function welcome(ctx,b){
  assert(!Object.values(ctx.pub).includes(b));
  if(!await lookup('/accounts/'+b)){
