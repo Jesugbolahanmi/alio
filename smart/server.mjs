@@ -4,6 +4,7 @@ import { available } from './planner.mjs';
 import { discover, policy, NATIVE, USDC } from '../payment/assets.mjs';
 import { sandboxSelection } from './routing.mjs';
 import { sponsorPayment, verifySettlement } from '../payment/engine.mjs';
+import { publicAPI } from '../payment/public-api.mjs';
 import { merchantHTTP } from '../payment/http.mjs';
 import { checkoutIntent, publicIntent, quoteIntent, submitIntent, reconcileIntent, createIntent, acknowledgeFulfilment } from '../payment/intents.mjs';
 import { customerPayments, customerPayment } from '../payment/customer.mjs';
@@ -364,6 +365,7 @@ export async function handler(req, res) {
       res.setHeader('Cache-Control','private, no-store, max-age=0');return reply(200,result);
     }catch{return reply(409,{error:'External request could not be completed. Check the existing order before paying again.'})}
   }
+  if(await publicAPI(req,res,origin))return;
   if(await merchantHTTP(req,res,origin))return;
   if(req.method==="POST"&&req.url==="/v1/qr"){
     if((req.headers.origin&&req.headers.origin!==origin)||req.headers['content-type']?.split(';')[0]!=='application/json')return reply(403,{});

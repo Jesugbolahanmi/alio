@@ -16,3 +16,5 @@
 .service-price{display:block;font-size:2rem;line-height:1.2;margin:.75rem 0}
 .wallet-controls{position:relative;min-width:0}.wallet-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:30;display:grid;gap:14px;width:min(290px,calc(100vw - 32px));padding:20px;background:white;border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 35px #16152a1a}.wallet-menu code{overflow-wrap:anywhere;font-size:12px;color:var(--muted)}.wallet-menu a{font-size:14px}.wallet-menu button{width:100%}#wallet-nav>span:last-child:not(:first-child){flex:none} .hosted-checkout .header-inner{flex-wrap:wrap;padding-block:12px}
 @media(max-width:768px){.wallet-menu{position:fixed;top:90px;right:16px}}
+
+.public-quote-output{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:.8rem}
