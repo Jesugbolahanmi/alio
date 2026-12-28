@@ -1,0 +1,75 @@
+// CI-only application handler acceptance: disposable database and fake Horizon.
+// It replaces catalogue ciphertext only in the disposable Actions checkout.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createCipheriv,createHash,randomBytes,randomUUID} from 'node:crypto';
+import {Keypair,Networks,Account,TransactionBuilder,Operation,Asset} from '@stellar/stellar-sdk';
+
+assert.equal(process.env.GITHUB_ACTIONS,'true');
+assert.equal(process.env.GITHUB_WORKFLOW,'Checkout disposable PostgreSQL');
+process.env.ALIO_DATABASE_URL='postgresql://alio_ci:disposable_ci_only@127.0.0.1:55432/alio_ci_disposable';
+process.env.ALIO_STORAGE_KEY='b'.repeat(64);
+process.env.ALIO_PRODUCT_KEY=randomBytes(32).toString('hex');
+process.env.ALIO_BUILD_COMMIT=process.env.GITHUB_SHA;
+process.env.VERCEL='1';process.env.VERCEL_ENV='preview';process.env.ALIO_ORIGIN='https://ci.invalid';delete process.env.VERCEL_URL;
+const products=JSON.parse(readFileSync('catalog.json','utf8'));assert.equal(products.length,20);
+mkdirSync('private/catalogue',{recursive:true});
+for(const p of products){
+ const data=Buffer.from('Disposable CI product: '+p.sku+'\n');p.digest=createHash('sha256').update(data).digest('hex');
+ const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',Buffer.from(process.env.ALIO_PRODUCT_KEY,'hex'),iv);
+ cipher.setAAD(Buffer.from(p.sku+'\0'+p.digest));const encrypted=Buffer.concat([cipher.update(data),cipher.final()]);
+ writeFileSync('private/catalogue/'+p.sku+'.enc',Buffer.concat([iv,cipher.getAuthTag(),encrypted]));
+}
+writeFileSync('catalog.json',JSON.stringify(products));
+const {buildRelease}=await import('../scripts/build-release.mjs');buildRelease();
+const {productData}=await import('../smart/products.mjs');for(const p of products)assert.match(productData(p.sku).toString(),/^Disposable CI product:/);
+const storage=await import('../smart/storage.mjs'),{handler}=await import('../smart/server.mjs');
+const token=randomBytes(32).toString('hex'),buyerKey=Keypair.random(),buyer=buyerKey.publicKey(),other=Keypair.random().publicKey();
+const hash=x=>createHash('sha256').update(x).digest('hex');
+await storage.locked(async()=>{for(const b of [buyer,other])await storage.writeState('.alio-market/'+b+'.json',{owner:hash(token),mode:'external',sessionExpires:Date.now()+60000,status:'ready',b,pub:{},orders:[]})});
+let outage=false,holdBuyer=false,enter,release,holdReceipt=false,enterReceipt,releaseReceipt;
+const started=new Promise(r=>enter=r),gate=new Promise(r=>release=r),receiptStarted=new Promise(r=>enterReceipt=r),receiptGate=new Promise(r=>releaseReceipt=r);
+globalThis.fetch=async url=>{
+ const u=new URL(String(url));assert.equal(u.origin,'https://horizon-testnet.stellar.org','external network forbidden in CI');
+ if(u.pathname==='/')return {ok:true,status:200,json:async()=>({network_passphrase:Networks.TESTNET})};
+ if(u.pathname.startsWith('/accounts/')){
+  if(outage)return {ok:false,status:503};
+  if(holdBuyer&&u.pathname==='/accounts/'+buyer){enter();await gate}
+  return {ok:true,status:200,json:async()=>({account_id:u.pathname.split('/').at(-1),subentry_count:0,num_sponsoring:0,num_sponsored:0,balances:[]})};
+ }
+ if(u.pathname==='/ledgers')return {ok:true,status:200,json:async()=>({_embedded:{records:[{closed_at:new Date().toISOString(),base_reserve_in_stroops:5000000}]}})};
+ if(u.pathname.startsWith('/transactions/')){
+  if(holdReceipt){enterReceipt();await receiptGate}
+  return outage?{ok:false,status:503}:{ok:false,status:404};
+ }
+ throw Error('Unexpected network request: '+u.pathname);
+};
+async function api(body){
+ const req={method:'POST',url:'/api',headers:{host:'ci.invalid',origin:'https://ci.invalid','content-type':'application/json'},async *[Symbol.asyncIterator](){yield JSON.stringify(body)}};
+ let status,result;const res={writableEnded:false,setHeader(){},writeHead(n){status=n},end(v){this.writableEnded=true;result=JSON.parse(v)}};
+ await handler(req,res);return {status,body:result};
+}
+try{
+ holdBuyer=true;const balance=api({action:'balances',b:buyer,token});await started;
+ const id=randomUUID(),create={action:'demoCheckout',b:other,token,id,limit:'1',settlement:'USDC'};
+ const [first,second]=await Promise.all([api(create),api(create)]);
+ assert.equal(first.status,200);assert.equal(second.status,200);assert.equal(first.body.checkoutURL,second.body.checkoutURL);
+ release();assert.equal((await balance).status,200);
+ // Discarding a response and retrying must recover the same capability and intent.
+ const retry=await api(create);assert.equal(retry.status,200);assert.equal(retry.body.checkoutURL,first.body.checkoutURL);
+ const [path,cap]=first.body.checkoutURL.split('#'),intentId=path.split('/').at(-1);
+ const info=await api({action:'checkoutInfo',id:intentId,checkoutToken:cap});assert.equal(info.status,200);assert.equal(info.body.status,'CREATED');
+ outage=true;const failed=await api({...create,id:randomUUID()});assert.equal(failed.status,409);
+ outage=false;const recovered=await api(create);assert.equal(recovered.body.checkoutURL,first.body.checkoutURL);
+ // A genuine Testnet XDR journal remains pending on missing/outage receipts.
+ // No transaction submission is made by this test.
+ const tx=new TransactionBuilder(new Account(buyer,'1'),{fee:'100',networkPassphrase:Networks.TESTNET}).addOperation(Operation.payment({destination:other,asset:Asset.native(),amount:'1'})).setTimeout(120).build();tx.sign(buyerKey);
+ const signed=tx.toXDR(),txHash=Buffer.from(tx.hash()).toString('hex');
+ await storage.locked(async()=>{const st=await storage.readState('.alio-market/'+buyer+'.json');st.status='pending';st.active={hash:txHash,signed};await storage.writeState('.alio-market/'+buyer+'.json',st)});
+ holdReceipt=true;const checking=api({action:'status',b:buyer,token});await receiptStarted;
+ const concurrent=await api({...create,id:randomUUID()});assert.equal(concurrent.status,200);
+ holdReceipt=false;releaseReceipt();assert.equal((await checking).body.status,'pending');
+ outage=true;assert.equal((await api({action:'status',b:buyer,token})).status,409);
+ const journal=await storage.locked(()=>storage.readState('.alio-market/'+buyer+'.json'));assert.equal(journal.active.signed,signed);assert.equal(journal.status,'pending');
+ console.log('PASS: full dummy catalogue build and PostgreSQL-backed handler concurrency, lost response, recovery and simulated upstream outage');
+}finally{await storage.closeStorage()}

@@ -137,14 +137,18 @@ export function proof(record, b, terms, encoded) {
   );
   return pre;
 }
-export async function reconcileX(st, file) {
+export async function reconcileX(st, file, authorize=async()=>{}) {
   let x = st.apiPending;
   if (!x?.hash || !x.data) return;
   const record = await lookup("/transactions/" + x.hash);
   if (!record) return;
-  const a = pin(x.terms, x.kind, st.pub);
-  proof(record, st.b, a, x.encoded);
-  (st.services ??= []).push({
+  return locked(async()=>{
+  const current=await readState(file);
+  await authorize(current);
+  if(!current||JSON.stringify(current.apiPending)!==JSON.stringify(x))return current;
+  const a = pin(x.terms, x.kind, current.pub);
+  proof(record, current.b, a, x.encoded);
+  (current.services ??= []).push({
     kind: x.kind,
     hash: x.hash,
     data: x.data,
@@ -152,8 +156,10 @@ export async function reconcileX(st, file) {
     terms: x.terms,
     encoded: x.encoded,
   });
-  delete st.apiPending;
-  await writeState(file, st);
+  delete current.apiPending;
+  await writeState(file, current);
+  return current;
+  });
 }
 export async function prepareX(st, kind) {
   ensure(
@@ -258,7 +264,8 @@ export async function payX(st, file, id, signature) {
       );
     journal.data = data;
     await writeState(file, st);
-    await reconcileX(st, file);
+    const current=await reconcileX(st, file);
+    if(current&&!current.apiPending){st.services=current.services;delete st.apiPending}
   } catch {
     /* A lost HTTP response is never authority for another debit. */
   }

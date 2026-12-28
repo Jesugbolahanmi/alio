@@ -1,4 +1,4 @@
-import { readState, writeState, locked, durable } from './storage.mjs';
+import { readState, writeState, locked, transaction, durable } from './storage.mjs';
 import { challenge, authenticate } from './auth.mjs';
 import { available } from './planner.mjs';
 import { discover, policy, NATIVE, USDC } from '../payment/assets.mjs';
@@ -269,19 +269,23 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
     st = { owner: hash(token), pub: session.pub, status: "new", b, orders: [] };
   }
   if (action === "status") {
-    if (st.apiPending)
-      try {
-        await reconcileX(st, file);
-      } catch {}
-    if (st.grant?.pending) {
-      const r = await lookup("/transactions/" + st.grant.hash);
-      if (r?.hash === st.grant.hash && r.successful) {
-        st.grant.pending = false;
-        await writeState(file, st);
+    const authority={owner:st.owner,mode:st.mode,expires:st.sessionExpires};
+    const authorize=async current=>{
+      requireThat(current&&current.owner===hash(token)&&current.owner===authority.owner&&current.mode===authority.mode&&current.sessionExpires===authority.expires,'Wallet session changed. Reconnect to check its status.');
+      if(current.mode==='external')requireThat(current.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+    };
+    return async()=>{
+      if(st.apiPending)try{await reconcileX(st,file,authorize)}catch{}
+      if(st.grant?.pending){
+        const r=await lookup('/transactions/'+st.grant.hash);
+        if(r?.hash===st.grant.hash&&r.successful)await locked(async()=>{
+          const current=await readState(file);await authorize(current);
+          if(JSON.stringify(current.grant)===JSON.stringify(st.grant)){current.grant.pending=false;await writeState(file,current)}
+        });
       }
-    }
-    if (st.active?.signed) await reconcile(st, file);
-    return summary(st);
+      if(st.active?.signed)await reconcile(st,file,authorize);
+      return locked(async()=>{const current=await readState(file);await authorize(current);return summary(current)});
+    };
   }
   if (st.active?.signed) return summary(st);
   if(action==='grant')throw Error('Treasury funding is retired. Use the official Testnet faucet.');
@@ -341,8 +345,14 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
     action === "sign" && st.active?.hash === id,
     "Request a fresh quote.",
   );
-  let t = st.active,
-    tx = attach(t.xdr, b, signature);
+  const snapshot=JSON.stringify(st), authority={owner:st.owner,mode:st.mode,expires:st.sessionExpires};
+  const authorize=async current=>{
+    requireThat(current&&current.owner===hash(token)&&current.owner===authority.owner&&current.mode===authority.mode&&current.sessionExpires===authority.expires,'Wallet session changed. Reconnect and check payment status.');
+    if(current.mode==='external')requireThat(current.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+  };
+  const identity=st.active.o?await marketIdentity(dir):null;
+  return async()=>{
+  let t = st.active, tx = attach(t.xdr, b, signature);
   requireThat(
     Number(tx.timeBounds.maxTime) > Date.now() / 1000 + 3,
     "Quote expired. Request a fresh quote.",
@@ -350,37 +360,45 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
   if (t.o) {
     inventory(t.o);
     await preflight(t.o);
-    session ??= await market(dir);
-    requireThat(session.pub.s === st.pub.s);
+    await verifyMarket(identity);
+    requireThat(identity.pub.s === st.pub.s);
     if (t.o.card) {
       // Recheck catalogue before payment; do not place a supplier order yet.
       await vendor.match(t.o.card);
     }
-    tx = t.o.payment ? sponsorPayment(t.o.payment,tx.toXDR(),session.sponsor) : TransactionBuilder.buildFeeBumpTransaction(
+    tx = t.o.payment ? sponsorPayment(t.o.payment,tx.toXDR(),identity.sponsor) : TransactionBuilder.buildFeeBumpTransaction(
       st.pub.s,
       "1000000",
       tx,
       Networks.TESTNET,
     );
-    if(!t.o.payment)tx.sign(session.sponsor);
-    await reserveSponsorship(st.pub.s,b,t.o.hash);
+    if(!t.o.payment)tx.sign(identity.sponsor);
     t.hash = t.o.outer = txId(tx);
   }
   if(!t.o)reviewSetup(tx,b,st.pub);
-  t.signed = tx.toXDR();
-  st.status = "pending";
-  await writeState(file, st);
+  const envelope=tx.toXDR();
+  const claim=await transaction(async()=>{
+    const current=await readState(file);await authorize(current);
+    if(current.active?.signed){
+      requireThat(current.active.xdr===t.xdr&&current.active.o?.hash===t.o?.hash,'Payment changed. Check its status.');
+      return {state:current,send:false};
+    }
+    requireThat(JSON.stringify(current)===snapshot,'Wallet session changed. Request a fresh quote.');
+    requireThat(Number((tx.innerTransaction||tx).timeBounds.maxTime)>Date.now()/1000+3,'Quote expired. Request a fresh quote.');
+    if(identity){const latest=await marketIdentity(dir);requireThat(JSON.stringify(latest.pub)===JSON.stringify(identity.pub),'Merchant configuration changed. Retry.');await reserveSponsorship(st.pub.s,b,t.o.hash)}
+    current.active=t;current.active.signed=envelope;current.status='pending';await writeState(file,current);
+    return {state:current,send:true};
+  });
+  if(!claim.send){await reconcile(claim.state,file,authorize);return locked(async()=>{const current=await readState(file);await authorize(current);return summary(current)})}
   try {
     await submit(tx);
   } catch (e) {
     // Even after a timeout the submission could have reached a ledger.
     console.warn("Checking submitted hash", id, e.message);
   }
-  await reconcile(st, file);
-  if(t.o?.card&&st.orders.some(o=>o.o.hash===t.o.hash)){
-    try{await fulfilGift(st,file,t.o.sku,vendor)}catch{/* Paid, delivery pending is explicit in the order. */}
-  }
-  return summary(st);
+  await reconcile(claim.state, file,authorize);
+  return locked(async()=>{const current=await readState(file);await authorize(current);return summary(current)});
+  };
 }
 export async function handler(req, res) {
   const reply = (code, v) => {
