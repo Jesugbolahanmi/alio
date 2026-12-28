@@ -1,0 +1,125 @@
+{
+  "at": "2026-12-28T15:22:24.750Z",
+  "network": "testnet",
+  "scope": "Isolated local full HTTP entry point; disposable accounts; no production changes",
+  "tests": [
+    "Public zero-USDC two-asset quote; no executable envelope",
+    "Signed merchant wallet enrollment and private API token",
+    "Authenticated checkout, atomic ledger settlement, independent balance and ledger verification, idempotent retry, separate fulfillment acknowledgement"
+  ],
+  "proof": {
+    "network": "testnet",
+    "paymentId": "571665f2-feff-4c16-8124-8df00b50c56e",
+    "buyer": "GCPPHO2MAEGTOLUG2CRJFSNH7WLMVXVJSVUJMCTAREMBIUULPX2636AV",
+    "merchant": "GB2GORITHSYCFYUXJ2XA7TMBVONDGX63CVFKCUVZZP5LPWYKWXR2LTT7",
+    "settlement": {
+      "type": "credit_alphanum4",
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "amount": "1.0000000",
+    "spent": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "EURC",
+          "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+        },
+        "amount": "0.0004084",
+        "maximum": "0.0004105",
+        "delivered": "0.6598305",
+        "claims": [
+          {
+            "venue": "pool",
+            "source": {
+              "type": "credit_alphanum4",
+              "code": "EURC",
+              "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+            },
+            "destination": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "sourceAmount": "0.0004084",
+            "destinationAmount": "0.6598305",
+            "poolId": "9ef4c440a71739db7d79f13b1be9815e6ac9be6cd94f1ef93e7917c60d916b7f"
+          }
+        ],
+        "path": []
+      },
+      {
+        "asset": {
+          "type": "native",
+          "code": "XLM"
+        },
+        "amount": "0.2132445",
+        "maximum": "0.2143108",
+        "delivered": "0.3401695",
+        "claims": [
+          {
+            "venue": "pool",
+            "source": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "destination": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "sourceAmount": "0.2132445",
+            "destinationAmount": "0.3401695",
+            "poolId": "4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f"
+          }
+        ],
+        "path": []
+      }
+    ],
+    "hash": "f65741a459e0287130560503ecede6dc78899f9016a0f64455a073fd517f3a6e",
+    "innerHash": "4911634515ce1b07ceab38f8f4c35e338eaaa9b5504b916514fd41d016bc23ef",
+    "ledger": 6489543,
+    "at": "2026-12-28T15:22:56Z",
+    "fee": "300",
+    "feePayer": "GDDPLF2G44E4TDTJROBCQQYDJKRMXXJGA6EHDSWFFA4LJJVPPWYHIYYJ",
+    "verified": true,
+    "settled": true
+  },
+  "publicQuote": {
+    "network": "testnet",
+    "indicative": true,
+    "settlement": {
+      "type": "credit_alphanum4",
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "amount": "1.0000000",
+    "ledger": 6489540,
+    "quotedAt": "2026-12-28T15:22:46.945Z",
+    "legs": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "EURC",
+          "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+        },
+        "expected": "0.0004084",
+        "max": "0.0004105",
+        "out": "0.6598305",
+        "path": []
+      },
+      {
+        "asset": {
+          "type": "native",
+          "code": "XLM"
+        },
+        "expected": "0.2132445",
+        "max": "0.2143108",
+        "out": "0.3401695",
+        "path": []
+      }
+    ],
+    "strategy": "Settlement first, then preferred source order with bounded alternative-path, partial-budget and source-exclusion backtracking. Pair-disjoint routes only. No global optimum or future execution guarantee.",
+    "warning": "Estimate only. Create an authenticated payment intent and request a fresh quote to validate recipient capacity, sequence, fee sponsorship and execution. No transaction or payment is created."
+  }
+}
