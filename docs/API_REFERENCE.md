@@ -1,4 +1,4 @@
-﻿# Alio merchant API reference
+# Alio merchant API reference
 
 Base URL: `https://alio-sage.vercel.app`. Stellar Testnet only. Configure a merchant through server-only `ALIO_MERCHANTS`, with its own funded destination and authorized settlement trustline. Self-service registration is not available.
 
@@ -64,7 +64,7 @@ All are under `/api/v1/payment-intents` and require merchant authentication.
 | POST | `/:id/notify` | Attempt a due signed notification; requires configured public HTTPS receiver |
 | POST | `/:id/fulfil` | Body `reference`; idempotently acknowledge merchant delivery after settlement |
 
-`preferences.excluded` and `preferences.order` contain exact asset keys. `preferences.limits` maps those keys to source-unit decimal strings. Native uses `native`; issued assets use `type:code:issuer`. Current allocation keeps direct settlement first and admits conservative direct-book splits. Merchant integrations can normally let hosted Checkout handle these details.
+`preferences.excluded` and `preferences.order` contain exact asset keys. `preferences.limits` maps those keys to source-unit decimal strings. Native uses `native`; issued assets use `type:code:issuer`. Current executable-path-v2 allocation keeps direct settlement first and admits conservative live path splits only when the selected route edges do not compete. Merchant integrations can normally let hosted Checkout handle these details.
 
 Errors use JSON `{ "error": "..." }` with a non-2xx response; current validation/authentication errors use 409. Unknown endpoints use 404; unsupported methods use 405. Do not build financial logic from message text alone. After any uncertain submission, query the original status rather than creating a new charge.
 
@@ -72,4 +72,4 @@ Errors use JSON `{ "error": "..." }` with a non-2xx response; current validation
 
 `SETTLED` requires server-side ledger verification. Fulfilment is separate. Check the expected amount, asset/issuer, merchant address, order and verified receipt before delivering. A return URL or browser message is not settlement evidence.
 
-Webhook headers and signature validation are documented in `MERCHANT_INTEGRATION.md`. Keep timestamp checks and durable event deduplication. A trusted worker must call `/notify`; no automatic scheduling is installed. The separate `examples/merchant.mjs` also exposes `/my-order`: its HttpOnly browser order cookie identifies the order, and the merchant retrieves the authenticated receipt before returning its real downloadable guide. This polling route does not claim webhook delivery.
+Webhook headers and signature validation are documented in `MERCHANT_INTEGRATION.md`. Keep timestamp checks and durable event deduplication. Submission attempts notification delivery immediately; the authenticated Vercel daily worker is a backstop, not a continuous queue. Merchant-authenticated `GET /api/v1/events` and `POST /api/v1/events/:eventId/redeliver` support durable status and replay. See the [integration quickstart](INTEGRATION_GUIDE.md). The separate `examples/merchant.mjs` also exposes `/my-order`: its HttpOnly browser order cookie identifies the order, and the merchant retrieves the authenticated receipt before returning its real downloadable guide. This polling route does not claim webhook delivery.

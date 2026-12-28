@@ -7,14 +7,14 @@ For hosting, retain the existing Vercel project and set `ALIO_DATABASE_URL`, `AL
 Automation commands:
 
 ```text
+npm run test:public
+npm run verify:proof
+# Authorized operator with configured catalogue only:
 npm test
-node scripts/verify-payment-engine.mjs
-node scripts/verify-recovery.mjs
-python scripts/verify-marketplace.py
 ```
 
-The Python script needs Playwright and Chromium/Chrome. Set `ALIO_TEST_ORIGIN` to an explicitly configured deployed origin for a hosted buyer journey. The two Node scripts need public Testnet access. The suite creates real Testnet transactions and controlled INK offers. It does not use real-value funds. The live evidence distinguishes public SDEX/independently issued USDC from Alio-created INK liquidity. Never interpret controlled liquidity as independent-market coverage.
+The proof command reads the live Dec 28 receipt and buyer ledger history from public Horizon without writing any transaction. Older live Node/Python scripts with controlled INK offers are historical and must not be used as current setup instructions. Friendbot supplies free Testnet XLM; official USDC and EURC trustlines initially carry no balances. Use only executable paths of approved assets. Testnet prices are not commercially representative.
 
-After a Testnet reset, preserve old receipts and records as historical. Check the configured issuers and merchant/sponsor accounts against current Testnet before resuming. Create a new isolated development state namespace with `market(<new ignored directory>)` for automation; do not delete production purchase records. Recreate necessary Testnet trustlines, sponsored onboarding, merchant balances and controlled offers, then rerun live verification. The current marketplace's legacy infrastructure initializer is not a full automatic reset migration; operator review is required before re-enabling checkout following a reset.
+After a Testnet reset, preserve old receipts and records as historical. Check the configured issuers and merchant/sponsor accounts against current Testnet before resuming. Create a new isolated development state namespace with `market(<new ignored directory>)` for automation; do not delete production purchase records. Recreate necessary Testnet trustlines and merchant/sponsor resources using authorized Testnet setup. Never recreate retired INK offers to manufacture current liquidity; verify available public routes before fresh acceptance. The current marketplace's legacy infrastructure initializer is not a full automatic reset migration; operator review is required before re-enabling checkout following a reset.
 
 Reconciliation must resolve existing signed transactions before replacing a payment. A 404 alone is insufficient. Never clear an unresolved order because of a browser refresh, application restart, deployment change or timeout.
