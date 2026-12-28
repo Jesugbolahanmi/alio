@@ -1,7 +1,8 @@
 import { readState, writeState, locked, durable } from './storage.mjs';
 import { challenge, authenticate } from './auth.mjs';
 import { available } from './planner.mjs';
-import { discover, policy } from '../payment/assets.mjs';
+import { discover, policy, NATIVE, USDC } from '../payment/assets.mjs';
+import { sandboxSelection } from './routing.mjs';
 import { sponsorPayment, verifySettlement } from '../payment/engine.mjs';
 import { merchantHTTP } from '../payment/http.mjs';
 import { checkoutIntent, publicIntent, quoteIntent, submitIntent, reconcileIntent, createIntent, acknowledgeFulfilment } from '../payment/intents.mjs';
@@ -168,9 +169,13 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
   }
   if(action==='demoCheckout'){
     requireThat(st&&st.status==='ready'&&!st.active?.signed&&!st.apiPending,'Connect a wallet and resolve pending payments first');
-    requireThat(['1','5','10'].includes(limit)&&/^[a-f0-9-]{36}$/.test(id),'Choose an allowed sandbox amount');
+    const choice=sandboxSelection({amount:limit,settlement:extra.settlement});
+    requireThat(choice&&/^[a-f0-9-]{36}$/.test(id),'Choose an allowed sandbox asset and amount');
     session??=await market(dir);
-    const result=await createIntent({id:'alio-sandbox',name:'Alio Sandbox Studio',destination:session.pub.v},{amount:limit,orderReference:'sandbox-'+id,description:'Alio Checkout field guide · controlled Testnet demonstration',idempotencyKey:b+':'+id});
+    // Fixed server-side identity and receiving account. Distinct description binds the currency to the idempotency request without invalidating historic USDC keys.
+    const settlement=choice.settlement==='XLM'?NATIVE:USDC;
+    const description='Alio Checkout field guide · controlled Testnet demonstration'+(choice.settlement==='XLM'?' · XLM settlement':'');
+    const result=await createIntent({id:'alio-sandbox',name:'Alio Sandbox Studio',destination:session.pub.v,settlement},{amount:choice.amount,orderReference:'sandbox-'+id,description,idempotencyKey:b+':'+id});
     return {checkoutURL:'/pay/'+result.intent.id+'#'+result.checkoutToken};
   }
   if(action==='checkoutQuote'||action==='checkoutSubmit'){
