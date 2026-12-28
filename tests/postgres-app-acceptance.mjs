@@ -31,6 +31,7 @@ await storage.locked(async()=>{for(const b of [buyer,other])await storage.writeS
 let outage=false,holdBuyer=false,enter,release,holdReceipt=false,enterReceipt,releaseReceipt,enterSubmit,releaseSubmit,sends=0;
 const started=new Promise(r=>enter=r),gate=new Promise(r=>release=r),receiptStarted=new Promise(r=>enterReceipt=r),receiptGate=new Promise(r=>releaseReceipt=r);
 const submitStarted=new Promise(r=>enterSubmit=r),submitGate=new Promise(r=>releaseSubmit=r);
+const within=async(p,label)=>{let timer;try{return await Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Timed out waiting for '+label)),10000)})])}finally{clearTimeout(timer)}};
 globalThis.fetch=async (url,options={})=>{
  const u=new URL(String(url));assert.equal(u.origin,'https://horizon-testnet.stellar.org','external network forbidden in CI');
  if(u.pathname==='/')return {ok:true,status:200,json:async()=>({network_passphrase:Networks.TESTNET})};
@@ -56,7 +57,7 @@ async function api(body){
  await handler(req,res);return {status,body:result};
 }
 try{
- holdBuyer=true;const balance=api({action:'balances',b:buyer,token});await started;
+ holdBuyer=true;const balance=api({action:'balances',b:buyer,token});await within(started,'balance request');
  const id=randomUUID(),create={action:'demoCheckout',b:other,token,id,limit:'1',settlement:'USDC'};
  const [first,second]=await Promise.all([api(create),api(create)]);
  assert.equal(first.status,200);assert.equal(second.status,200);assert.equal(first.body.checkoutURL,second.body.checkoutURL);
@@ -72,10 +73,10 @@ try{
  const tx=new TransactionBuilder(new Account(buyer,'1'),{fee:'100',networkPassphrase:Networks.TESTNET}).addOperation(Operation.changeTrust({asset:new Asset('USDC',USDC.issuer),limit:'1000'})).setTimeout(120).build();
  const txHash=Buffer.from(tx.hash()).toString('hex'),signature=Buffer.from(buyerKey.sign(tx.hash())).toString('base64');
  await storage.locked(async()=>{const st=await storage.readState('.alio-market/'+buyer+'.json');st.status='new';st.pub={s:other,v:Keypair.random().publicKey()};st.active={hash:txHash,xdr:tx.toXDR()};await storage.writeState('.alio-market/'+buyer+'.json',st)});
- holdReceipt=true;const sign=api({action:'sign',b:buyer,token,id:txHash,signature});await submitStarted;
+ holdReceipt=true;const sign=api({action:'sign',b:buyer,token,id:txHash,signature});await within(Promise.race([submitStarted,sign.then(r=>{throw Error('Sign ended before submission: '+JSON.stringify(r))})]),'submission');
  const before=await storage.locked(()=>storage.readState('.alio-market/'+buyer+'.json'));assert.ok(before.active.signed);assert.equal(before.status,'pending');
  const duplicate=await api({action:'sign',b:buyer,token,id:txHash,signature});assert.equal(duplicate.body.status,'pending');assert.equal(sends,1);
- releaseSubmit();await receiptStarted;const checking=api({action:'status',b:buyer,token});
+ releaseSubmit();await within(Promise.race([receiptStarted,sign.then(r=>{throw Error('Sign ended before reconciliation: '+JSON.stringify(r))})]),'receipt lookup');const checking=api({action:'status',b:buyer,token});
  const concurrent=await api({...create,id:randomUUID()});assert.equal(concurrent.status,200);
  holdReceipt=false;releaseReceipt();assert.equal((await sign).body.status,'pending');assert.equal((await checking).body.status,'pending');assert.equal(sends,1);
  outage=true;assert.equal((await api({action:'status',b:buyer,token})).status,409);
