@@ -118,7 +118,10 @@ function summary(state) {
 }
 async function api({ action, b, token, sku, limit, id, signature, preferences, checkoutToken, signedXdr, downloadToken, ...extra }, res) {
   if(action==='quote')requireThat(!['price','amount','total','unit'].some(k=>Object.hasOwn(extra,k)),'Store price is determined by the product SKU');
-  if(action==='checkoutInfo')return publicIntent(await reconcileIntent(await checkoutIntent(id,checkoutToken)));
+  if(action==='checkoutInfo'){
+    const intent=await checkoutIntent(id,checkoutToken);
+    return async()=>publicIntent(await reconcileIntent(intent));
+  }
   requireThat(
     typeof token === "string" &&
       /^[0-9a-f]{64}$/.test(token) &&
@@ -191,14 +194,22 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
   }
   if(action==='checkoutQuote'||action==='checkoutSubmit'){
     requireThat(st&&st.status==='ready'&&!st.active?.signed&&!st.apiPending,'Connect a wallet and resolve pending payments first.');
-    const intent=await checkoutIntent(id,checkoutToken);session??=await market(dir);
-    if(action==='checkoutQuote'){
-      const q=await quoteIntent(intent,b,session,preferences);
-      st.paymentIds=[...new Set([...(st.paymentIds||[]),intent.id])];await writeState(file,st);
-      return q;
-    }
-    requireThat(intent.quote?.buyer===b,'This wallet did not approve the checkout quote');
-    return publicIntent(await submitIntent(intent,signedXdr,session));
+    const intent=await checkoutIntent(id,checkoutToken),identity=await marketIdentity(dir);
+    const authority={owner:st.owner,mode:st.mode,expires:st.sessionExpires};
+    if(action==='checkoutSubmit')requireThat(intent.quote?.buyer===b,'This wallet did not approve the checkout quote');
+    const validate=async()=>{
+      const current=await readState(file),latest=await marketIdentity(dir);
+      requireThat(current&&current.status==='ready'&&!current.active?.signed&&!current.apiPending&&current.owner===hash(token)&&current.owner===authority.owner&&current.mode===authority.mode&&current.sessionExpires===authority.expires,'Wallet session changed or has a pending payment. Reconnect and check its status.');
+      if(current.mode==='external')requireThat(current.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+      requireThat(JSON.stringify(identity.pub)===JSON.stringify(latest.pub),'Merchant configuration changed. Retry checkout.');
+      await checkoutIntent(id,checkoutToken);
+      if(action==='checkoutQuote'){current.paymentIds=[...new Set([...(current.paymentIds||[]),intent.id])];await writeState(file,current)}
+    };
+    return async()=>{
+      await verifyMarket(identity);
+      if(action==='checkoutQuote')return quoteIntent(intent,b,identity,preferences,validate);
+      return publicIntent(await submitIntent(intent,signedXdr,identity,undefined,validate));
+    };
   }
   if(action==='balances'){
     requireThat(st,'Connect a wallet first.');

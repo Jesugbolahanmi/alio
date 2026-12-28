@@ -1,4 +1,6 @@
-﻿# Checkout lock candidate and release gates
+# Checkout lock candidate and release gates
+
+Update: this review records the earlier candidate. For the subsequent payment lock refactor and current validation, see [CHECKOUT-PAYMENT-REVIEW.md](CHECKOUT-PAYMENT-REVIEW.md).
 
 Base: `9474691b234ff32c4bd32d1e778959c75cbf6499`, matching the public build metadata and remote main observed on 28 December 2026. Metadata is not a byte-for-byte deployment attestation. This branch is a review candidate, not an approved release.
 
