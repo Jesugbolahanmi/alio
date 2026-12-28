@@ -1,5 +1,7 @@
 # Merchant integration
 
+Start with the [complete integration guide](INTEGRATION_GUIDE.md) for provisioning, copyable checkout creation, receipt verification, signed webhook handling, recovery and dated USDC/XLM/EURC acceptance evidence.
+
 Configure `ALIO_MERCHANTS` server-side as described in `.env.example`. Use a distinct funded Testnet destination with an authorized trustline for the settlement asset. A merchant API token should be random and kept on the merchant's server; Alio stores its SHA-256 hash in configuration. Each request supplies `X-Alio-Merchant: <id>` and `Authorization: Bearer <token>`. Browser clients never receive this API token.
 
 Create a checkout:
@@ -14,7 +16,7 @@ Idempotency-Key: merchant-order-1001
 {"amount":"1.0000000","orderReference":"1001","description":"Your existing digital resource"}
 ```
 
-Return `checkoutURL` to the customer. It opens `/pay/:paymentId` with an opaque access capability in the fragment. Legacy `/checkout#id/token` links redirect compatibly. The page supports Freighter or the existing disposable wallet saved by Alio Store. Creating a new disposable wallet is linked to the store's disclosed sponsored onboarding. Quotes and signing use the same engine as store purchases. Checkout capabilities grant limited access to that order, so treat the full URL as private.
+Return `checkoutURL` to the customer. It opens `/pay/:paymentId` with an opaque access capability in the fragment. Legacy `/checkout#id/token` links redirect compatibly. The page supports Varial (formerly Freighter; the UI button still says Freighter) or the existing disposable wallet saved by Alio Store. Creating a disposable wallet uses Friendbot XLM and official USDC/EURC trustlines, not funded token balances. Quotes and signing use the same engine as store purchases. Checkout capabilities grant limited access to that order, so treat the full URL as private.
 
 Endpoints under `/api/v1/payment-intents/:id`:
 
@@ -37,3 +39,5 @@ Notification records persist attempt counts, leases, next retry time and deliver
 Run `node examples/merchant.mjs` with the four server environment variables documented at the top of that file to serve the independent example at `http://127.0.0.1:4320`. It creates Alio checkouts over HTTP and exposes an independent text resource only after verifying a signed event and fetching the corresponding receipt. Expose `/events` through an HTTPS public hostname you control before configuring it as a webhook destination. The sample does not include a Stellar SDK or construct transactions. `node scripts/verify-merchant-api.mjs` separately exercises real Testnet settlement and the merchant HTTP API using isolated automation accounts; it does not claim a delivered external webhook.
 
 The current hosted controlled sample is in `fieldwork/` at https://alio-fieldwork-sample.vercel.app. It retains an HttpOnly order cookie in its own private encrypted database schema. Its signed event receiver independently checks Alio's receipt and the exact Stellar Testnet envelope before delivering its real interview guide at `/order` and `/download`. An actual hosted 0.03 Testnet USDC payment, signed delivery notification, outage/retry, duplicate event and stale-signature rejection were verified; see [merchant evidence](../evidence/phase-2/completion/MERCHANT-VERIFICATION.md). The older `examples/merchant.mjs` is retained as historical local code. Neither sample is an independent commercial partner. See [API reference](API_REFERENCE.md) for server examples and [deployment limits](../evidence/phase-2/completion/DEPLOYMENT.md) for worker scheduling and database boundaries.
+
+See [latest Fieldwork recovery report](../evidence/fieldwork-recovery/REPORT.md) for live Dec 27 recovery, single-use original-wallet ownership proof, private recovery code, and replay-safe delivery.
