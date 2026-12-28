@@ -8,9 +8,9 @@ Built for Stellar Hacks: Full Orbit. **Stellar Testnet only** — test tokens ha
 
 ## Judge start here
 
-1. Open [Alio Checkout](https://alio-sage.vercel.app/checkout), select **1 Testnet USDC** for the Alio Sandbox Studio field guide.
+1. Open [Alio Checkout](https://alio-sage.vercel.app/checkout), select **USDC** and **1 Testnet USDC** for the Alio Sandbox Studio field guide, or choose **XLM** and an allowed native XLM amount to exercise alternate settlement. EURC is verified separately but requires a merchant receiving trustline and is not available in the public sandbox.
 2. Pick **Create a test wallet** for free Testnet XLM from Friendbot, or **Connect Freighter** (the wallet extension is now named Varial) with an existing funded Testnet wallet. New disposable wallets get official USDC/EURC trustlines, **not USDC or EURC balances**. Keep disposable keys in the original browser; no real funds or seed phrase are required.
-3. Choose **Continue to payment**. Review the exact merchant amount, available routes, source limits and fee; approve only if the quote is executable. To test multiple sources, use a funded Testnet wallet with XLM and official EURC, set the preferred source order or limits, and start with zero USDC.
+3. Choose **Continue to payment**. Review the exact merchant amount, available routes, source limits and fee; approve only if the quote is executable. To test multiple sources, use a funded Testnet wallet with XLM and official EURC, set the preferred source order or limits, and start with zero USDC. For XLM settlement, choose 0.06 XLM, cap the XLM source at 0.05 XLM, and include eligible EURC if a live route exists. Never assume Testnet prices are real-world prices.
 4. Confirm settlement and download the field guide. Reopen the same payment via Activity rather than creating a replacement if interrupted. If Testnet liquidity changes or Friendbot is unavailable, use the dated on-chain proof below; a quote alone is not a payment.
 
 ### Verified live: zero USDC, two assets, one payment
@@ -31,6 +31,8 @@ Both strict-receive operations settled atomically in ledger 6482805; the merchan
 - After `npm ci`, run `npm run verify:proof` to verify the public Horizon transaction, operations and fresh buyer's pre-payment USDC history without secrets or submitting transactions.
 
 This was real Testnet execution through the live sandbox checkout API with an automated disposable signer, not a physical wallet-extension run or an independent commercial merchant. Both routes used existing public liquidity pools, with no new liquidity seeded for this test; ultimate pool-provider ownership is not established. Testnet prices are not commercial valuations. No mainnet claim.
+
+**Repeat validation:** [a second hosted zero-USDC payment](evidence/live-multiasset/repeat-usdc-2026-12-28.json) independently settled exactly 1 USDC in ledger 6486164; the buyer remained at zero USDC and delivery was recovered byte-identically. The XLM demo selector also passed a [local candidate acceptance test](evidence/live-multiasset/xlm-demo-candidate-2026-12-28.json), ledger 6486286; that test is not a hosted production result. A separately sponsored buyer with **literal zero XLM and zero USDC** paid 0.0000405 EURC to settle exactly 0.06 XLM, with verified delivery in [ledger 6486345](evidence/live-multiasset/zero-native-xlm-candidate-2026-12-28.json). Reserve sponsorship for that account is part of the controlled test setup, not automatic public wallet onboarding.
 
 ### Verified separately: XLM and EURC merchant settlement
 
@@ -81,7 +83,7 @@ npm run test:public
 npm run verify:proof   # optional read-only online verification; Testnet history may reset
 ```
 
-`test:public` runs a named subset of 91 regression tests that passed on a clean checkout without credentials. CI runs that same subset. The original full `npm test` remains intact: 121 tests in the configured suite, reported passing in the release evidence; the clean unconfigured run passed 110 and had 11 failures involving protected catalogue fixtures. A public checkout does not contain the key to the real paid product bundles. See [operator setup](docs/OPERATOR_SETUP.md) for full configured testing, startup, deployment, and private catalogue requirements. Never publish an operator key to make tests pass.
+`test:public` runs a named subset of 93 regression tests that passed on a clean checkout without credentials. CI runs that same subset. The original full `npm test` remains intact: 121 tests in the configured suite, reported passing in the release evidence; the clean unconfigured run passed 110 and had 11 failures involving protected catalogue fixtures. A public checkout does not contain the key to the real paid product bundles. See [operator setup](docs/OPERATOR_SETUP.md) for full configured testing, startup, deployment, and private catalogue requirements. Never publish an operator key to make tests pass.
 
 ## Evidence and integrations
 
