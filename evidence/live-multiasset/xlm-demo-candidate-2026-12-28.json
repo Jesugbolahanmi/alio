@@ -1,0 +1,58 @@
+{
+  "classification": "Local candidate sandbox checkout on actual Stellar Testnet; automated disposable signer; free test assets; production unchanged.",
+  "network": "testnet",
+  "buyer": "GBISAP665PIB3OQ4KGSTXETZZT3RPBF32TR752YIPHXBS4CQEFOJKKRM",
+  "merchant": "GCNTERIOV47PWZRS6D5EZX6IZW6FABWFTQENT7R5ZUIK3RVJDZQLQZ4Z",
+  "sponsor": "GDKMFWG4WBJFPWVKSFEJP4FNVOBEDUYWRERIQMLJEVKVG2ZNOI3UUGB2",
+  "checks": {
+    "legacyUSDC": true,
+    "immutableCurrency": true,
+    "unsupportedRejected": true
+  },
+  "before": {
+    "buyerUSDC": "0.0000000",
+    "merchantXLM": "9999.9999900"
+  },
+  "legs": [
+    {
+      "asset": {
+        "type": "native",
+        "code": "XLM"
+      },
+      "expected": "0.0500000",
+      "max": "0.0500000",
+      "out": "0.0500000",
+      "path": []
+    },
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "expected": "0.0000540",
+      "max": "0.0000540",
+      "out": "0.0100000",
+      "path": [
+        {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        }
+      ]
+    }
+  ],
+  "hash": "95813581b7e548099004aee73f1ae8c80ea959d9d5d43a2d93f0a0a805d688bc",
+  "ledger": 6486286,
+  "after": {
+    "merchantXLM": "10000.0599900",
+    "buyerUSDC": "0.0000000"
+  },
+  "delivery": {
+    "filename": "alio-checkout-field-guide.txt",
+    "sha256": "1c24a3c134f26e3d7c428da0528593938930a16092e6b2f69f8fd5563a78978b",
+    "reDownloadMatches": true,
+    "fulfilment": "FULFILLED"
+  },
+  "status": "PASS"
+}

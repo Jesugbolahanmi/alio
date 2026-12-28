@@ -1,0 +1,60 @@
+{
+  "classification": "Zero-native-XLM sponsored account acceptance on isolated candidate sandbox checkout; actual Stellar Testnet, automated disposable signer, free test assets; production unchanged.",
+  "network": "testnet",
+  "buyer": "GBABG4MUVTACORREY77WWM6AGTOMIDO6BT7JOVVX54K7PIYCJDXYMSTB",
+  "merchant": "GD3UYTO6QJAOQ5XIF27YYNSKOSWIHUQOO5I4CGDCO4HXF32DSXYAAZMI",
+  "sponsor": "GAN4XL7GBWGZGEMENFT7JEGVRXK5Q3244VAO7RYYMFMW2NAX3CLLHMYR",
+  "checks": {
+    "legacyUSDC": true,
+    "immutableCurrency": true,
+    "unsupportedRejected": true
+  },
+  "sponsorship": "842b1a549641e0858f88aff7c5057a7b1bc5e63f301522f543a0c1939c473410",
+  "sponsoredAccount": {
+    "numSponsored": 4,
+    "numSponsoring": 0,
+    "subentryCount": 2,
+    "nativeBalance": "0.0000000"
+  },
+  "funding": "08f6116ec889184efeead93636bb2b768a4e49da4d1eec8fad26df902ac44cf2",
+  "before": {
+    "buyerUSDC": "0.0000000",
+    "buyerXLM": "0.0000000",
+    "buyerEURC": "0.0050000",
+    "merchantXLM": "9999.9999900"
+  },
+  "legs": [
+    {
+      "asset": {
+        "type": "credit_alphanum4",
+        "code": "EURC",
+        "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+      },
+      "expected": "0.0000405",
+      "max": "0.0000405",
+      "out": "0.0600000",
+      "path": [
+        {
+          "type": "credit_alphanum4",
+          "code": "USDC",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        }
+      ]
+    }
+  ],
+  "hash": "321e3e041a92329d87760565386bce0f5adebf45569bb2a482c87831808d94a0",
+  "ledger": 6486345,
+  "after": {
+    "merchantXLM": "10000.0599900",
+    "buyerUSDC": "0.0000000",
+    "buyerXLM": "0.0000000",
+    "buyerEURC": "0.0049595"
+  },
+  "delivery": {
+    "filename": "alio-checkout-field-guide.txt",
+    "sha256": "8b0a62578706d92dd7e3a6ee4868cd07bda845a45739219396a0130d3515a65a",
+    "reDownloadMatches": true,
+    "fulfilment": "FULFILLED"
+  },
+  "status": "PASS"
+}
