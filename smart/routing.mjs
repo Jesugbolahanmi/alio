@@ -18,7 +18,7 @@ export function pathFor(route) {
 
 // The public sandbox offers fixed denominations only for its provisioned receiving assets.
 // This helper is used by both UI and API; the server still pins the receiving account.
-export const sandboxAmounts=Object.freeze({USDC:Object.freeze(['1','5','10']),XLM:Object.freeze(['0.06','1','5','10'])});
+export const sandboxAmounts=Object.freeze({USDC:Object.freeze(['1','5','10']),XLM:Object.freeze(['0.06','1','1.2','5','10'])});
 export function sandboxSelection(value){
  if(!value||typeof value!=='object')return null;
  const settlement=value.settlement===undefined?'USDC':value.settlement;
