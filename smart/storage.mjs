@@ -11,6 +11,8 @@ const scope=new AsyncLocalStorage();
 const databaseName=name=>(process.env.VERCEL_ENV==='preview'?'preview/':'')+name;
 let queue=Promise.resolve();
 const pool=url?new pg.Pool({connectionString:url,max:3,connectionTimeoutMillis:10000,idleTimeoutMillis:10000}):null;
+// Idle pooled connections can fail independently of a request.
+if(pool)pool.on('error',()=>console.warn('Storage connection error'));
 function key(){const v=process.env.ALIO_STORAGE_KEY;if(!/^[a-fA-F0-9]{64}$/.test(v||''))throw Error('Set ALIO_STORAGE_KEY to 32 random bytes encoded as hex');return Buffer.from(v,'hex')}
 export function seal(value,name){const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key(),iv);cipher.setAAD(Buffer.from(name));const data=Buffer.concat([cipher.update(JSON.stringify(value),'utf8'),cipher.final()]);return Buffer.concat([iv,cipher.getAuthTag(),data]).toString('base64')}
 export function unseal(value,name){const data=Buffer.from(value,'base64');if(data.length<29)throw Error('Invalid stored record');const cipher=createDecipheriv('aes-256-gcm',key(),data.subarray(0,12));cipher.setAAD(Buffer.from(name));cipher.setAuthTag(data.subarray(12,28));return JSON.parse(Buffer.concat([cipher.update(data.subarray(28)),cipher.final()]).toString('utf8'))}
@@ -20,6 +22,9 @@ export async function locked(fn, meta){
  try{
   if(pool){
    key();const client=await pool.connect();let held=false,discard=false;
+   // A checked-out pg client can emit an error independently of a query. Keep
+   // it observed until release, and never return a failed session to the pool.
+   const onClientError=()=>{discard=true};client.on('error',onClientError);
    try{
     try{held=await acquireRequestLock(client)}catch(e){discard=true;throw e}
     if(!held){outcome='conflict';throw Error('Another request is being checked. Try its status shortly.')}
@@ -28,7 +33,7 @@ export async function locked(fn, meta){
     try{const value=await scope.run({client},fn);outcome='ok';return value}finally{
      try{const {rows}=await client.query('SELECT pg_advisory_unlock(470019, 4319) AS released');if(!rows[0]?.released)discard=true}catch{discard=true}
     }
-   }finally{client.release(discard)}
+   }finally{client.release(discard);if(!discard)client.removeListener('error',onClientError)}
   }
   const prior=queue;let done;queue=new Promise(r=>done=r);await prior;acquiredAt=Date.now();
   try{const value=await scope.run({local:true},fn);outcome='ok';return value}finally{done()}

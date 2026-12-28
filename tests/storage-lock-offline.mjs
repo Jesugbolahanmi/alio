@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createContext,SourceTextModule,SyntheticModule} from 'node:vm';
 import {AsyncLocalStorage} from 'node:async_hooks';
+import {EventEmitter} from 'node:events';
 import {randomBytes,createCipheriv,createDecipheriv} from 'node:crypto';
 import {acquireRequestLock} from '../smart/lock-acquire.mjs';
 async function fixture(){
- let owner=null,next=0,records=new Map(),failKey=null;const releases=[],logs=[];
- class Pool{async connect(){const id=++next;let staged;return {query:async (sql,args)=>{
+ let owner=null,next=0,records=new Map(),failKey=null;const releases=[],logs=[],clients=[];
+ class Pool{on(){} async connect(){const id=++next;let staged;const events=new EventEmitter();clients.push(events);return {on:(...a)=>events.on(...a),removeListener:(...a)=>events.removeListener(...a),query:async (sql,args)=>{
   if(sql.includes('pg_try_advisory_lock')){if(owner===null){owner=id;return {rows:[{acquired:true}]}}return {rows:[{acquired:false}]}}
   if(sql.includes('pg_advisory_unlock')){const released=owner===id;if(released)owner=null;return {rows:[{released}]}}
   if(sql==='BEGIN'){staged=new Map(records);return {rows:[]}}
@@ -26,7 +27,7 @@ async function fixture(){
   './lock-acquire.mjs':{acquireRequestLock:client=>acquireRequestLock(client,{timeoutMs:100,intervalMs:5})}
  };
  await module.link(name=>{const values=deps[name];assert(values,name);return new SyntheticModule(Object.keys(values),function(){for(const [k,v] of Object.entries(values))this.setExport(k,v)},{context:ctx})});
- await module.evaluate();return {storage:module.namespace,releases,logs,getOwner:()=>owner,fail:key=>{failKey=key},getRecords:()=>records};
+ await module.evaluate();return {storage:module.namespace,releases,logs,getOwner:()=>owner,fail:key=>{failKey=key},getRecords:()=>records,emitClientError:()=>clients.at(-1).emit('error',Error('connection lost'))};
 }
 test('storage contention waits, executes once and logs correlated acquisition and release',async()=>{
  const f=await fixture();let unlock,entered;const held=new Promise(r=>entered=r),gate=new Promise(r=>unlock=r);
@@ -47,4 +48,8 @@ test('transaction rolls back all writes when the second record fails',async()=>{
  assert.equal(f.getRecords().size,0);assert.equal(f.getOwner(),null);
  f.fail(null);await f.storage.transaction(async()=>{await f.storage.writeState('intent',{id:'one'});await f.storage.writeState('index',{id:'one'})});
  assert.equal(f.getRecords().size,2);
+});
+test('checked-out client errors are observed and the connection is discarded',async()=>{
+ const f=await fixture();await f.storage.locked(async()=>{f.emitClientError()});
+ assert.equal(f.releases.at(-1).discard,true);
 });
