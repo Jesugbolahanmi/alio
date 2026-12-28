@@ -221,10 +221,18 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
   }
   if(action==='balances'){
     requireThat(st,'Connect a wallet first.');
-    const [a,ls]=await Promise.all([account(b),get(host+'/ledgers?order=desc&limit=1')]);
-    const l=ls._embedded.records[0];requireThat(Math.abs(Date.now()-Date.parse(l.closed_at))<45000,'Network data is stale');
-    const rows=discover(a,l.base_reserve_in_stroops,policy()).filter(r=>policy().some(p=>(p.type==='native'?'native':p.type+':'+p.code+':'+p.issuer)===(r.asset.type==='native'?'native':r.asset.type+':'+r.asset.code+':'+r.asset.issuer)));
-    return {discovered:rows,mode:st.mode||'demo'};
+    const authority={owner:st.owner,mode:st.mode,expires:st.sessionExpires};
+    return async()=>{
+      const [a,ls]=await Promise.all([account(b),get(host+'/ledgers?order=desc&limit=1')]);
+      return locked(async()=>{
+        const current=await readState(file);
+        requireThat(current&&current.owner===hash(token)&&current.owner===authority.owner&&current.mode===authority.mode&&current.sessionExpires===authority.expires,'Wallet session changed. Reconnect to check balances.');
+        if(current.mode==='external')requireThat(current.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+        const l=ls._embedded.records[0];requireThat(Math.abs(Date.now()-Date.parse(l.closed_at))<45000,'Network data is stale');
+        const rows=discover(a,l.base_reserve_in_stroops,policy()).filter(r=>policy().some(p=>(p.type==='native'?'native':p.type+':'+p.code+':'+p.issuer)===(r.asset.type==='native'?'native':r.asset.type+':'+r.asset.code+':'+r.asset.issuer)));
+        return {discovered:rows,mode:current.mode||'demo'};
+      });
+    };
   }
   if(action==="pass"||action==="rotatePass")return issue(dir,st,action==="rotatePass");
   if (action === "reveal") {
@@ -306,21 +314,28 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
       st.status === "ready" && !st.orders.some((e) => e.o.sku === sku),
       "Open the existing order instead.",
     );
-    let card;
-    if (typeof sku === "string" && sku.startsWith("gift-")) {
-      if(!offers.length&&vendor.enabled)offers=await vendor.list();
-      card = st.vendor?.[sku]?.card || offers.find((o) => o.sku === sku);
-      requireThat(
-        vendor.enabled && card,
-        "Connect Reloadly and reload the gift cards first.",
-      );
-      if (!st.vendor?.[sku]) await vendor.match(card);
-    }
-    const o = await quote(st.pub, b, sku, limit, card, preferences, st.mode||'demo');
-    st.active = { hash: o.hash, xdr: o.xdr, o };
-    st.reason = null;
-    await writeState(file, st);
-    return o;
+    const snapshot=JSON.stringify(st),cachedOffers=offers;
+    return async()=>{
+      let card,listed;
+      if (typeof sku === "string" && sku.startsWith("gift-")) {
+        if(!cachedOffers.length&&vendor.enabled)listed=await vendor.list();
+        card = st.vendor?.[sku]?.card || (listed||cachedOffers).find((o) => o.sku === sku);
+        requireThat(vendor.enabled && card,"Connect Reloadly and reload the gift cards first.");
+        if (!st.vendor?.[sku]) await vendor.match(card);
+      }
+      const o = await quote(st.pub, b, sku, limit, card, preferences, st.mode||'demo');
+      return locked(async()=>{
+        const current=await readState(file);
+        requireThat(current&&JSON.stringify(current)===snapshot&&current.owner===hash(token),'Wallet session changed. Request a fresh quote.');
+        if(current.mode==='external')requireThat(current.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+        requireThat(Number(o.expires)>Date.now()/1000+3,'Quote expired. Request a fresh quote.');
+        if(listed)offers=listed;
+        current.active = { hash: o.hash, xdr: o.xdr, o };
+        current.reason = null;
+        await writeState(file, current);
+        return o;
+      });
+    };
   }
   requireThat(
     action === "sign" && st.active?.hash === id,

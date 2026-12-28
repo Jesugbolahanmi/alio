@@ -31,4 +31,5 @@ jobs:
       - run: node --experimental-vm-modules tests/postgres-journal-actions.mjs
       - run: node --experimental-vm-modules --test tests/customer-recovery-offline.mjs tests/payment-concurrency-offline.mjs tests/payment-http-lock-offline.mjs tests/intent-atomic-offline.mjs tests/storage-lock-offline.mjs
       - run: node --test tests/checkout-lock.test.mjs
+      - run: node --test tests/server-contention.test.mjs
       - run: npm run test:public
