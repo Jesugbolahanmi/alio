@@ -1,7 +1,7 @@
 import {paymentCommitment,reviewPayment} from '../payment/review.mjs';
 import {externalRegistry,pinExternal} from './external-policy.mjs';
 import {inspect} from './xreview.mjs';
-import {deliveryStatus} from './delivery.mjs';
+import {deliveryStatus,paymentAvailabilityMessage} from './delivery.mjs';
 import {formatUSDC,formatAsset} from './amounts.mjs';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const link=(text,href)=>{const a=el('a',text,'btn light');a.href=href;if(href==='/#wallet')a.dataset.walletReturn=location.pathname;return a};
@@ -17,7 +17,7 @@ export async function renderServices(root,ctx){
  const header=el('section',undefined,'product-section');root.append(header);
  const message=el('p','','service-status');message.setAttribute('role','status');
  let busy=false;
- const action=(parent,text,fn)=>{const b=el('button',text);b.onclick=async()=>{if(busy)return;busy=true;b.disabled=true;message.textContent='';try{await fn()}catch(e){message.textContent=e.message}finally{busy=false;if(b.isConnected)b.disabled=false}};parent.append(b);return b};
+ const action=(parent,text,fn)=>{const b=el('button',text);b.onclick=async()=>{if(busy)return;busy=true;b.disabled=true;message.textContent='';try{await fn()}catch(e){message.textContent=paymentAvailabilityMessage(e.message)}finally{busy=false;if(b.isConnected)b.disabled=false}};parent.append(b);return b};
  const loading=el('div','Checking service availability...','loading-placeholder');loading.setAttribute('role','status');header.append(loading);let catalogue;
  try{const r=await fetch('/service-catalogue');if(!r.ok)throw Error();catalogue=await r.json()}catch{loading.remove();header.append(el('h1','Services temporarily unavailable'),el('p','No payment has been started. Try again later or browse the Store.'),link('Explore the Store','/store'));return}
  loading.remove();if(generationId!==generation||!root.isConnected)return;
@@ -153,7 +153,8 @@ export async function renderServices(root,ctx){
    header.replaceChildren(card,message);message.textContent='';return;
   }
   if(!q.terms){
-    header.replaceChildren(el('p',q.error||'Check your existing order before continuing.'),message,link('Check order',receipt));
+    message.textContent='';
+    header.replaceChildren(el('p',paymentAvailabilityMessage(q.error||'Check your existing order before continuing.')),message,link('Check order',receipt));
     if(q.status==='FUNDING_UNAVAILABLE')action(header,'Retry with all eligible assets',()=>{preferences.excluded=[];preferences.limits={};return prepare(true)});
     return;
   }
