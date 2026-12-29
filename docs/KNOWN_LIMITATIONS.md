@@ -12,3 +12,13 @@
 - Fee sponsorship has policy bounds and daily limits; reserve/account setup limits and broader public abuse resistance still need review before production. Quote expiry, live pool liquidity, ledger freshness and Testnet resets can make previously valid quotes or receipts unavailable.
 - The credential-free test suite is a named subset. Fully configured catalogue validation needs private operator credentials; do not publish them. Offline tests are not ledger evidence.
 - Testnet success is not Mainnet readiness or commercial pricing proof. No real-funds capability is claimed.
+
+## Isolated Judge Demo candidate
+
+- `/demo` exists only on `feat/judge-demo` until separately approved. No branch push, deployment, production configuration or database change was made.
+- Zero-USDC and two-source checks are presentation constraints layered on the existing v2 engine. A current account observation is point-in-time; live liquidity and fresh executable quotes are still required. A one-source payment cannot pass as this multi-asset demo.
+- Safe automatic EURC acquisition is unavailable through the existing wallet-setup API. Friendbot gives XLM; Circle EURC availability is external. The no-wallet historical proof path is available regardless of these services.
+- Fresh live preparation, physical Freighter/Varial acceptance, real delivery recovery for this branch, and an empty-profile under-three-minute timing are not verified. Synthetic browser timing must not be presented as a real-user live duration.
+- The five historical receipts were independently rechecked via read-only Horizon. Source ownership, historic absolute merchant balance snapshots, and private application delivery cannot all be independently reconstructed from the transaction alone. The EURC merchant example records a fulfilment acknowledgement, not a file-download digest.
+- A plain automated HTTP request to Stellar Expert returned 403; fresh Chromium navigation returned HTTP 200 with the correct transaction/network title. Full ledger data was independently verified through Horizon. Explorer route availability is separate from ledger verification.
+- Existing global storage/advisory-lock behavior and any separate checkout-lock patch remain outside this UI branch. Persistent hosted state and production recovery were not retested by these mocked browser journeys.

@@ -45,6 +45,7 @@ function restoreStore(){let saved=history.state?.storeUI;try{saved??=JSON.parse(
 async function resumeWalletContext(){
  if(state.status!=='ready')return false;
  if(activeWalletContext?.kind==='demo'){history.pushState({checkoutAmount:activeWalletContext.amount,checkoutSettlement:activeWalletContext.settlement||'USDC'},'','/checkout');await route(true);return true}
+ if(activeWalletContext?.kind==='return'&&['/demo','/judge'].includes(activeWalletContext.path)){location.assign(activeWalletContext.path);return true}
  if(activeWalletContext?.kind==='return'){history.pushState({},'',activeWalletContext.path);await route(true);return true}
  return false;
 }
@@ -848,7 +849,7 @@ async function route(force=false){
  if(location.pathname==='/checkout'&&/^#[a-f0-9-]{36}\/[a-f0-9]{64}$/.test(location.hash)){const [id,token]=location.hash.slice(1).split('/');location.replace('/pay/'+id+'#'+token);return}
  const parts=routeFor(location.pathname,location.hash).split('/'),[page,sku]=parts;
  if(page==='not-found'||(['product','order'].includes(page)&&(parts.length!==2||!products.some(p=>p.sku===sku)))){view='not-found';tab='books';renderView();window.scrollTo({top:0});return}
- activeWalletContext=page==='wallet'?validateWalletContext(sku?{kind:'store',sku}:history.state?.walletContext,products):null;
+ activeWalletContext=page==='wallet'?validateWalletContext(sku?{kind:'store',sku}:history.state?.walletContext??(['demo','judge'].includes(new URLSearchParams(location.search).get('return'))?{kind:'return',path:new URLSearchParams(location.search).get('return')==='demo'?'/demo':'/judge'}:null),products):null;
  if(sku&&products.some(p=>p.sku===sku))$('#sku').value=sku;
  view=page==='product'?'detail':['home','store','wallet','purchases','api','services','external-service','external-order','gifts','help','order','checkout-landing','merchants','developers','payment','receipt'].includes(page)?page:'home';
  tab=view==='api'?'api':view==='gifts'?'gifts':'books';

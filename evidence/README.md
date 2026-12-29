@@ -14,3 +14,7 @@ Start with current, dated evidence rather than browsing the entire archive. Each
 | [Merchant API verification](phase-2/completion/MERCHANT-VERIFICATION.md) | Historical sample merchant settlement, notification and retry evidence |
 
 The new acceptance proof has no private key, session token, checkout capability or real-funds movement. The earlier INK transactions preserve their genuine original asset identities and are historical only. Do not imply that INK is currently supported, that a successful historical receipt proves current liquidity, or that the separate unfinished four-asset engine is deployed. The screenshots and logs are retained for provenance, not required downloads for judging.
+
+## Judge Demo candidate (not deployed)
+
+See [Judge Demo report](judge-demo/REPORT.md) for the isolated baseline, 110 public regressions, synthetic browser journeys and their limitations, and the [read-only five-payment ledger recheck](judge-demo/historical-verification.json). The gallery uses the original `live-multiasset` records without changing them. Live wallet approval and empty-profile completion timing remain gated on authorized funding and personal approval.

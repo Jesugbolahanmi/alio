@@ -26,6 +26,7 @@ test('hosted checkout submits untouched displayed caps and preserves edits and e
  const dataModule=source=>'data:text/javascript;base64,'+Buffer.from(source).toString('base64');
  const pure=async file=>dataModule(await readFile(new URL(file,import.meta.url),'utf8'));
  const imports={
+  '/judge-core.mjs':dataModule((await readFile(new URL('../smart/judge-core.mjs',import.meta.url),'utf8')).replace("'./planner.mjs'",JSON.stringify(await pure('../smart/planner.mjs')))),
   '/review.mjs':dataModule('export function reviewSetup(){throw Error("Unexpected setup")}'),
   '/ambient.mjs':dataModule('export function mountAmbient(){return {setView(){}}}'),
   '/freighter.mjs':dataModule('export function requestAccess(){throw Error("Wallet access forbidden")}'),

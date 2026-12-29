@@ -6,6 +6,26 @@ Built for Stellar Hacks: Full Orbit. **Stellar Testnet only** — test tokens ha
 
 [Try Alio Checkout](https://alio-sage.vercel.app/checkout) · [Live Store](https://alio-sage.vercel.app/store) · [Integration guide](https://alio-sage.vercel.app/developers#integration) · [Source quickstart](docs/INTEGRATION_GUIDE.md) · [Fieldwork merchant demo](https://alio-fieldwork-sample.vercel.app/)
 
+## Judges - experience Alio in three minutes
+
+**[Try the live demo](http://127.0.0.1:4347/demo)** | **[Read-only proof gallery](http://127.0.0.1:4347/demo#proofs)**
+
+These links target the local branch preview. This branch has **not** been deployed; after an approved deployment, use `/demo` on that deployment's origin. The existing public checkout above remains unchanged.
+
+- Start with a Testnet wallet holding **zero official USDC** and eligible **EURC + XLM**. The demo reads actual balances, including reserves/authorization, and checks zero total USDC again before quoting.
+- Set source maximums, consent, and review the actual executable split for **exactly 1 USDC**. If a single source covers it, an optional smaller cap is derived from that live quote; accept it explicitly and request another quote. No split, rate, liquidity or success is manufactured.
+- Approve once in the existing hosted checkout; one transaction contains the two strict-receive operations. Follow the verified Stellar Explorer receipt and download the field guide. Recovery reuses the original order; do not approve again while its status is uncertain.
+- Optional: use **USDC + EURC to 1.2 XLM**, if current routes and balances allow. Public Testnet prices have no real-world FX guarantee.
+- No prepared wallet? Setup can exceed three minutes. The page links Friendbot for XLM and Circle's faucet for EURC if Stellar Testnet is offered. New disposable wallets add trustlines, not EURC balances. Do not request USDC for the zero-USDC example or send real money. The historical gallery needs no wallet and remains readable when live payment APIs fail.
+
+Preview, test commands, synthetic/live evidence boundaries and release risks: [Judge Demo verification report](evidence/judge-demo/REPORT.md).
+
+### What we built during Stellar Hacks: Full Orbit
+
+The public repository history available here starts on **26 December 2026** with release packaging/security commit `786602a`; it is not evidence of when every underlying prototype feature was originally authored. The existing product catalogue, wallet primitives and Stellar payment foundation are reused work; the supplied prototype's pre-repository development dates are not independently established.
+
+The recorded hackathon iteration includes durable hosted merchant checkout and signed events (`f22c61a`), Fieldwork purchase recovery (`5e1f922`), documented zero-USDC settlement and merchant integration (`f26e18c`), alternate XLM settlement (`a544c80`), and persisted displayed spending caps (`9474691`). This isolated branch adds judge guidance, stricter two-source presentation, offline browser coverage and a public evidence gallery. See `git log --reverse --oneline` and the pinned evidence; no claim is made that Alio invented Stellar path payments. No demo video was supplied for this branch.
+
 ## Judge start here
 
 1. Open [Alio Checkout](https://alio-sage.vercel.app/checkout), select **USDC** and **1 Testnet USDC** for the Alio Sandbox Studio field guide, or choose **XLM** and an allowed native XLM amount to exercise alternate settlement. EURC is verified separately but requires a merchant receiving trustline and is not available in the public sandbox.
@@ -91,7 +111,7 @@ npm run test:public
 npm run verify:proof   # optional read-only online verification; Testnet history may reset
 ```
 
-`test:public` runs a named subset of 95 regression tests that passed on a clean checkout without credentials. CI runs that same subset. The original full `npm test` remains intact: 121 tests in the configured suite, reported passing in the release evidence; the clean unconfigured run passed 110 and had 11 failures involving protected catalogue fixtures. A public checkout does not contain the key to the real paid product bundles. See [operator setup](docs/OPERATOR_SETUP.md) for full configured testing, startup, deployment, and private catalogue requirements. Never publish an operator key to make tests pass.
+`test:public` runs the existing named public suite plus 14 Judge Demo regressions: **110 tests passed** in this isolated branch with credentials removed. CI uses the same command. This run reused the existing installed dependencies; a fresh `npm ci` was not run against the shared dependency junction. The original full `npm test` remains intact: 121 tests in the configured suite, reported passing in the release evidence; the clean unconfigured run passed 110 and had 11 failures involving protected catalogue fixtures. A public checkout does not contain the key to the real paid product bundles. See [operator setup](docs/OPERATOR_SETUP.md) for full configured testing, startup, deployment, and private catalogue requirements. Never publish an operator key to make tests pass.
 
 ## Evidence and integrations
 

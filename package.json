@@ -8,7 +8,7 @@
     "auditnet": "node smart/audit.mjs --online",
     "reloadly": "node --env-file-if-exists=.env smart/health.mjs",
     "build:wallet": "esbuild ./smart/freighter-entry.mjs --bundle --format=esm --platform=browser --outfile=smart/freighter.mjs",
-    "test:public": "node --test tests/auth.test.mjs tests/checkout-ux.test.mjs tests/cobalt.test.mjs tests/external-services.test.mjs tests/fieldwork-recovery.test.mjs tests/fieldwork.test.mjs tests/funding.test.mjs tests/intents.test.mjs tests/market.test.mjs tests/outbox.test.mjs tests/payment-engine.test.mjs tests/platform.test.mjs tests/retired-asset.test.mjs tests/routing.test.mjs tests/ui-final.test.mjs",
+    "test:public": "node --test tests/auth.test.mjs tests/checkout-ux.test.mjs tests/cobalt.test.mjs tests/external-services.test.mjs tests/fieldwork-recovery.test.mjs tests/fieldwork.test.mjs tests/funding.test.mjs tests/intents.test.mjs tests/market.test.mjs tests/outbox.test.mjs tests/payment-engine.test.mjs tests/platform.test.mjs tests/retired-asset.test.mjs tests/routing.test.mjs tests/ui-final.test.mjs tests/judge-demo.test.mjs",
     "verify:proof": "node scripts/verify-zero-usdc-proof.mjs"
   },
   "keywords": [],

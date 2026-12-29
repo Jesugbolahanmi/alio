@@ -15,7 +15,7 @@ export async function renderPlatform(view,ctx){
  if(view==='home'){
   const hero=section();hero.className='platform-hero';const copy=el('div',undefined,'platform-hero-copy'),headline=el('h1');headline.append(document.createTextNode('Pay with what'),el('span','you have.'));
   copy.append(el('span','ALIO CHECKOUT · STELLAR TESTNET','eyebrow'),headline,el('p','Combine your wallet balances into one payment. The merchant receives the asset they accept.','hero-description'));
-  const buttons=el('div',undefined,'hero-actions');buttons.append(link('Try Alio Checkout '+String.fromCodePoint(0x2197),'/checkout'),link('Explore the Store','/store','btn light'));copy.append(buttons,link('Integrate Alio','/developers#integration','text-link'));hero.append(copy);
+  const buttons=el('div',undefined,'hero-actions');buttons.append(link('Try Alio Checkout','/checkout'),link('Try the live demo','/demo','btn light'));copy.append(buttons,el('p','Start with zero USDC. Combine two assets. Complete one Stellar payment.'),link('Integrate Alio','/developers#integration','text-link'));hero.append(copy);
   const column=el('div',undefined,'hero-payment-column'),wallet=el('section',undefined,'wallet-summary');wallet.setAttribute('aria-label',ctx.wallet?'Connected wallet summary':'Supported payment assets');column.append(wallet);hero.append(column);
   const heading=el('div',undefined,'wallet-summary-heading');heading.append(el('h2',ctx.wallet?'Your wallet':'Your assets. One payment.'),el('span',ctx.wallet?'Connected':'Testnet','badge success'));wallet.append(heading);
   if(ctx.wallet){const rows=el('div',undefined,'summary-balances');wallet.append(rows);rows.append(el('p','Reading spendable balances...','skeleton-copy'));

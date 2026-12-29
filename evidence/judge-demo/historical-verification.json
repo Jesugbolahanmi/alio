@@ -1,0 +1,204 @@
+{
+  "checkedAt": "2026-12-29T19:16:47.425Z",
+  "network": "testnet",
+  "method": "Read-only Horizon transaction, operations, effects and current merchant account; historical absolute before/after snapshots are not independently reconstructed.",
+  "results": [
+    {
+      "hash": "868e13583cc751fe30ac0fcb7754178f7a949008a66d5c1eb1980bd493eb634c",
+      "ledger": 6482805,
+      "closedAt": "2026-12-28T06:01:26Z",
+      "feeStroops": "300",
+      "feePayer": "GCJURHTDAZXGUEWRMC674LUHH5O4H4BYD66AHGEIAOTHS2KGTGKKKU3T",
+      "operationTypes": [
+        "path_payment_strict_receive",
+        "path_payment_strict_receive"
+      ],
+      "sources": [
+        {
+          "asset": {
+            "type": "credit_alphanum4",
+            "code": "EURC",
+            "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+          },
+          "amount": "0.0050000",
+          "out": "0.2885925"
+        },
+        {
+          "asset": {
+            "type": "native",
+            "code": "XLM"
+          },
+          "amount": "0.4424188",
+          "out": "0.7114075"
+        }
+      ],
+      "successful": true,
+      "atomicOperations": 2,
+      "verifiedMerchantCredit": "1.0000000",
+      "asset": "USDC",
+      "merchantBalanceNow": "86.0000000",
+      "recordedBefore": "48.0000000",
+      "recordedAfter": "49.0000000",
+      "recordedDeltaMatches": true,
+      "deliveryDigest": "d48e756c5e33c59a591df0fd71254f8dbc0cbba36063ba4596aa5b2c74985b02",
+      "deliveryVerification": "Recorded application re-download evidence only; not independently recoverable without buyer authorization.",
+      "receiptDigest": "42326efdd85185df09f52a009d018c374d5483479f4168fc18e3957a11c82c02"
+    },
+    {
+      "hash": "045bf91bc47dd28e856084077abef00e840316b1132276afd3bc1b398274f451",
+      "ledger": 6486671,
+      "closedAt": "2026-12-28T11:23:36Z",
+      "feeStroops": "300",
+      "feePayer": "GAWT4XQR62ECPYU7MOMV43HX2VFQLCMHKFMITJA227R6YPYH74SI35ZM",
+      "operationTypes": [
+        "path_payment_strict_receive",
+        "path_payment_strict_receive"
+      ],
+      "sources": [
+        {
+          "asset": {
+            "type": "credit_alphanum4",
+            "code": "USDC",
+            "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+          },
+          "amount": "0.9654590",
+          "out": "0.6000000"
+        },
+        {
+          "asset": {
+            "type": "credit_alphanum4",
+            "code": "EURC",
+            "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+          },
+          "amount": "0.0006495",
+          "out": "0.6000000"
+        }
+      ],
+      "successful": true,
+      "atomicOperations": 2,
+      "verifiedMerchantCredit": "1.2000000",
+      "asset": "XLM",
+      "merchantBalanceNow": "10001.1999900",
+      "recordedBefore": "9999.9999900",
+      "recordedAfter": "10001.1999900",
+      "recordedDeltaMatches": true,
+      "deliveryDigest": "813d88c6cfd0dc4d631ed205b25048725192ba942d06d735a76b413d093eabad",
+      "deliveryVerification": "Recorded application re-download evidence only; not independently recoverable without buyer authorization.",
+      "receiptDigest": "79bee09924fc6f195c52941aa338d7ba04f5f6effd5bd6d4b5d0634abe5d79e6"
+    },
+    {
+      "hash": "3f68a9ea5cf2faf86613eb35391707d06fe57b06d4d7b301eef06d7105200eaf",
+      "ledger": 6486164,
+      "closedAt": "2026-12-28T10:41:21Z",
+      "feeStroops": "300",
+      "feePayer": "GCJURHTDAZXGUEWRMC674LUHH5O4H4BYD66AHGEIAOTHS2KGTGKKKU3T",
+      "operationTypes": [
+        "path_payment_strict_receive",
+        "path_payment_strict_receive"
+      ],
+      "sources": [
+        {
+          "asset": {
+            "type": "credit_alphanum4",
+            "code": "EURC",
+            "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+          },
+          "amount": "0.0050000",
+          "out": "0.8757368"
+        },
+        {
+          "asset": {
+            "type": "native",
+            "code": "XLM"
+          },
+          "amount": "0.0776282",
+          "out": "0.1242632"
+        }
+      ],
+      "successful": true,
+      "atomicOperations": 2,
+      "verifiedMerchantCredit": "1.0000000",
+      "asset": "USDC",
+      "merchantBalanceNow": "86.0000000",
+      "recordedBefore": "49.0000000",
+      "recordedAfter": "50.0000000",
+      "recordedDeltaMatches": true,
+      "deliveryDigest": "ee891627411fa804882c4c8e3ec61bdcf81e4c89ccdf3df7aec5e3c06ebdceb4",
+      "deliveryVerification": "Recorded application re-download evidence only; not independently recoverable without buyer authorization.",
+      "receiptDigest": "07defc7aa245f99517bcbbeffb58ddfc0da17cd18429c0f1b8ad906631f089b3"
+    },
+    {
+      "hash": "9026fe2f3588af984b0d4a52c654e18ee8a6e5298a430707df0f2fb15eccc7dc",
+      "ledger": 6484736,
+      "closedAt": "2026-12-28T08:42:21Z",
+      "feeStroops": "300",
+      "feePayer": "GB4RSCJRMMOFTJUHVMN66X3CUPBFAMJN37XPWIRKYU3V4UGLOWWZVN4X",
+      "operationTypes": [
+        "payment",
+        "path_payment_strict_receive"
+      ],
+      "sources": [
+        {
+          "asset": {
+            "type": "credit_alphanum4",
+            "code": "EURC",
+            "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+          },
+          "amount": "0.0010000",
+          "out": "0.0010000"
+        },
+        {
+          "asset": {
+            "type": "native",
+            "code": "XLM"
+          },
+          "amount": "0.0531834",
+          "out": "0.0040000"
+        }
+      ],
+      "successful": true,
+      "atomicOperations": 2,
+      "verifiedMerchantCredit": "0.0050000",
+      "asset": "EURC",
+      "merchantBalanceNow": "0.0050000",
+      "recordedBefore": "0.0000000",
+      "recordedAfter": "0.0050000",
+      "recordedDeltaMatches": true,
+      "deliveryDigest": null,
+      "deliveryVerification": "Recorded merchant fulfilment acknowledgement only; file download not established.",
+      "receiptDigest": "14afc735878656a8407b82f846db923e9ca1e1bc7c6c3204e9898e0d661ce396"
+    },
+    {
+      "hash": "321e3e041a92329d87760565386bce0f5adebf45569bb2a482c87831808d94a0",
+      "ledger": 6486345,
+      "closedAt": "2026-12-28T10:56:26Z",
+      "feeStroops": "200",
+      "feePayer": "GAN4XL7GBWGZGEMENFT7JEGVRXK5Q3244VAO7RYYMFMW2NAX3CLLHMYR",
+      "operationTypes": [
+        "path_payment_strict_receive"
+      ],
+      "sources": [
+        {
+          "asset": {
+            "type": "credit_alphanum4",
+            "code": "EURC",
+            "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+          },
+          "amount": "0.0000405",
+          "out": "0.0600000"
+        }
+      ],
+      "successful": true,
+      "atomicOperations": 1,
+      "verifiedMerchantCredit": "0.0600000",
+      "asset": "XLM",
+      "merchantBalanceNow": "10000.0599900",
+      "recordedBefore": "9999.9999900",
+      "recordedAfter": "10000.0599900",
+      "recordedDeltaMatches": true,
+      "deliveryDigest": "8b0a62578706d92dd7e3a6ee4868cd07bda845a45739219396a0130d3515a65a",
+      "deliveryVerification": "Recorded application re-download evidence only; not independently recoverable without buyer authorization.",
+      "receiptDigest": "41f5fd1a4d6bcd6d3be1f0de9c10092530453d6d9460f849e28c4c2f936f8a41"
+    }
+  ]
+}

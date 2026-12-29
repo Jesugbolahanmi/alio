@@ -32,6 +32,6 @@ export function walletContext(value,products=[]){
  if(!value||typeof value!=='object')return null;
  if(value.kind==='demo'){const selection=sandboxSelection(value);if(!selection)return null;return {kind:'demo',amount:selection.amount,...(value.settlement!==undefined?{settlement:selection.settlement}:{})}}
  if(value.kind==='store'&&products.some(p=>p.sku===value.sku))return {kind:'store',sku:value.sku};
- if(value.kind==='return'&&/^\/(?:services(?:\/(?:fortune|portrait|orders\/[a-f0-9-]{36}))?|receipt\/(?:[a-f0-9-]{36}|[a-f0-9]{64})|activity\/[a-f0-9-]{36})$/.test(value.path))return {kind:'return',path:value.path};
+ if(value.kind==='return'&&/^\/(?:demo|judge|services(?:\/(?:fortune|portrait|orders\/[a-f0-9-]{36}))?|receipt\/(?:[a-f0-9-]{36}|[a-f0-9]{64})|activity\/[a-f0-9-]{36})$/.test(value.path))return {kind:'return',path:value.path};
  return null;
 }

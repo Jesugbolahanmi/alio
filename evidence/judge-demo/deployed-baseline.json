@@ -1,0 +1,11 @@
+{
+  "network": "testnet",
+  "storage": "postgresql",
+  "build": {
+    "commit": "9474691b234ff32c4bd32d1e778959c75cbf6499",
+    "builtAt": "2026-12-28T12:29:58.124Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  },
+  "expectedBaseline": "9474691b234ff32c4bd32d1e778959c75cbf6499"
+}

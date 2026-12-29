@@ -6,6 +6,22 @@ Alio lets a customer pay with their eligible wallet assets while your business r
 
 **Try first:** [Alio Checkout](https://alio-sage.vercel.app/checkout) · [Fieldwork sample merchant](https://alio-fieldwork-sample.vercel.app/) · [Developer reference](https://alio-sage.vercel.app/developers). The live release is Testnet only; test tokens have no monetary value. Fieldwork is an Alio-operated separate application, not an independent commercial customer.
 
+## Judge Demo and reproducibility
+
+The isolated Judge Demo branch adds `/demo` and a homepage **Try the live demo** entry point. Use the [local preview](http://127.0.0.1:4347/demo) until deployment is separately approved. The production origin is not automatically updated by this branch.
+
+The primary example checks zero official USDC and eligible XLM/EURC source balances. Its merchant is still the existing, server-pinned **Alio Sandbox Studio**, receiving exactly **1 USDC**. The optional example receives **1.2 XLM** from USDC/EURC. It does not provision another merchant, modify the engine, seed liquidity, or permit new asset issuers. The fixed amount and destination come from the unchanged `demoCheckout` server action.
+
+The browser retains an order UUID in session storage before creation. Retrying identical terms reuses the existing idempotency key. It carries only public identity, selected source caps and presentation mode to the hosted checkout; wallet session credentials are not copied to query strings or stored in that presentation context. Existing wallet ownership, signature, balance, settlement, attribution and delivery checks remain authoritative. A zero-USDC check is a point-in-time account observation, not a guarantee that no concurrent transfer can occur afterward.
+
+A quote must actually contain both selected sources before the Judge Demo offers approval. If it uses one source, the UI can propose a **smaller** cap from that quote's estimated source debit; accepting that cap only requests another quote. It never submits a payment or guarantees another source has liquidity. Changing caps cannot raise the server's spendable balance or bypass signed send maxima.
+
+Pending/uncertain payments offer status recovery with at most three automatic checks and no submission retry. After signature refusal, review another quote for the same order. Only a definitively failed or expired-unused payment may be retried through the existing backend. Delivery remains entitlement-protected; a redirect, gallery receipt or public hash grants no access. If the tab/session is lost, connect the same wallet and use Activity.
+
+The read-only gallery distinguishes historical hosted USDC acceptance from an isolated XLM sandbox test. It links pinned sanitized source evidence, ledger operations and Testnet Stellar Explorer. Delivery SHA-256 and re-download results are application evidence, separate from blockchain settlement. Run `node scripts/verify-judge-proofs.mjs` for read-only public ledger rechecks; historical absolute before/after snapshots are not reconstructed from today's account balance.
+
+See [verification, preview and remaining release gates](../evidence/judge-demo/REPORT.md). Faucet availability, public liquidity and upstream latency can prevent a three-minute live completion; the no-wallet proof path remains available without claiming new success.
+
 ## 1. Provision a Testnet merchant
 
 Merchant accounts are provisioned by the Alio operator today; self-service merchant signup is not implemented. Prepare:

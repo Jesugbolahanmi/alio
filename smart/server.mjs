@@ -44,6 +44,12 @@ const port = Number(process.env.PORT || 4319),
 if(process.env.VERCEL_ENV==='preview')process.env.ALIO_ORIGIN=origin;
 const files = new Map([
   ['/ui.css','smart/ui.css'],
+  ['/demo','smart/judge.html'],
+  ['/judge','smart/judge.html'],
+  ['/judge.css','smart/judge.css'],
+  ['/judge-app.mjs','smart/judge-app.mjs'],
+  ['/judge-core.mjs','smart/judge-core.mjs'],
+  ['/judge-proofs.mjs','smart/judge-proofs.mjs'],
   ['/cobalt.css','smart/cobalt.css'],
   ['/ambient.mjs','smart/ambient.mjs'],
   ['/checkout-demo.mjs','smart/checkout-demo.mjs'],
