@@ -6,6 +6,7 @@ evidence
 tests
 scripts/**
 !scripts/build-release.mjs
+!scripts/check-hosted-readiness.mjs
 examples
 node_modules
 __pycache__

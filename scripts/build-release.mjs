@@ -32,4 +32,4 @@ export function buildRelease(root=process.cwd()){
  writeFileSync(join(root,'smart/build-version.json'),JSON.stringify(metadata)+'\n');
  return metadata;
 }
-if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))console.log(JSON.stringify(buildRelease()));
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){console.log(JSON.stringify(buildRelease()));if(process.env.ALIO_VERIFY_HOSTED==='1')await import('./check-hosted-readiness.mjs');}
