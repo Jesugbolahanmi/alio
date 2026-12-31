@@ -1,0 +1,146 @@
+{
+  "checkedAt": "2026-12-31T19:40:53.931014+00:00",
+  "passed": true,
+  "scope": "independent real hosted Testnet settlement and delivery verification; browser test recorded a resource-load error",
+  "payment": {
+    "network": "testnet",
+    "paymentId": "0370e323-4941-4c18-bed1-084090298d8e",
+    "buyer": "GDGDDO6KEYUCX54IDTUFIOX3O3653SZVST4VFPGGUO6DNFTOX3SQJ5DQ",
+    "merchant": "GAMTKB6THRKUKEKAFUEM4K6YHPESFCW5HOQ2E52VWW4G2U3CZ2GE3SOC",
+    "settlement": {
+      "type": "credit_alphanum4",
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "amount": "1.0000000",
+    "spent": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "EURC",
+          "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+        },
+        "amount": "0.0000017",
+        "maximum": "0.0000017",
+        "delivered": "0.5139347",
+        "claims": [
+          {
+            "venue": "pool",
+            "source": {
+              "type": "credit_alphanum4",
+              "code": "EURC",
+              "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+            },
+            "destination": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "sourceAmount": "0.0000017",
+            "destinationAmount": "0.5139347",
+            "poolId": "9ef4c440a71739db7d79f13b1be9815e6ac9be6cd94f1ef93e7917c60d916b7f"
+          }
+        ],
+        "path": []
+      },
+      {
+        "asset": {
+          "type": "native",
+          "code": "XLM"
+        },
+        "amount": "0.3634212",
+        "maximum": "0.3634213",
+        "delivered": "0.4860653",
+        "claims": [
+          {
+            "venue": "order_book",
+            "source": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "destination": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "sourceAmount": "0.0813020",
+            "destinationAmount": "0.1103923",
+            "offerId": "1536474"
+          },
+          {
+            "venue": "order_book",
+            "source": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "destination": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "sourceAmount": "0.2821192",
+            "destinationAmount": "0.3756730",
+            "offerId": "1536212"
+          }
+        ],
+        "path": []
+      }
+    ],
+    "hash": "3755702eb3174b60e9a6b9556293d751007d65ad540d329a4d7f350792410846",
+    "innerHash": "f5bdea90bed3ecd799ea11b681b25b2bd35400cfc816b03f672ed1e0d04e908c",
+    "ledger": 6544447,
+    "at": "2026-12-31T19:38:17Z",
+    "fee": "300",
+    "feePayer": "GD7UTC74LLBEWU6WPNRH4ZDY6ZVBLWPDYYXIRK7YQV2UCIQZK7OY4I4F",
+    "verified": true,
+    "settled": true
+  },
+  "preparation": {
+    "network": "testnet",
+    "verified": true,
+    "hash": "91514b7bb066f99df721b48a757d830e80554eba4680accaea9621d9a969d030",
+    "ledger": 6544428,
+    "at": "2026-12-31T19:36:42Z",
+    "buyer": "GDGDDO6KEYUCX54IDTUFIOX3O3653SZVST4VFPGGUO6DNFTOX3SQJ5DQ",
+    "spentXLM": "2.3332803",
+    "receivedEURC": "0.0000100",
+    "fee": "100"
+  },
+  "merchantUSDCBefore": "0.0000000",
+  "merchantUSDCAfter": "1.0000000",
+  "buyerStartingUSDC": "0",
+  "buyerEndingUSDC": "0.0000000",
+  "oneMerchantPaymentTransaction": true,
+  "download": {
+    "filename": "alio-checkout-field-guide.txt",
+    "sha256": "6535ad52f2a7d2de4e97bd7f1756ddc634f1fa3ed68d05d34637f428350870e2",
+    "bytes": 531,
+    "reDownloadMatches": true
+  },
+  "dispatchCounts": {
+    "sign": 1,
+    "judgePreparationSubmit": 1,
+    "checkoutSubmit": 1
+  },
+  "browserHarnessPassed": false,
+  "browserErrors": [
+    "console: Failed to load resource: net::ERR_FAILED"
+  ],
+  "redeploymentVerified": true,
+  "recoveryOrigin": "https://alio-frsxpu2po-jesugbolahanmis-projects.vercel.app",
+  "recoveredDownloadSHA256": "6535ad52f2a7d2de4e97bd7f1756ddc634f1fa3ed68d05d34637f428350870e2",
+  "redeploymentBuildChecks": [
+    "2026-12-31T19:41:19.025Z  PASS: confirmed hosted payment and fulfilment retained across redeployment",
+    "2026-12-31T19:41:19.033Z  PASS: isolated encrypted preview persistence, rollback, prior deployment state"
+  ],
+  "snapshot": "406e54ce41af29baed598fcb6f273bc112f376cf",
+  "readOnlyBrowserRecovery": {
+    "scope": "read-only hosted browser recovery; signed actions forbidden",
+    "passed": true,
+    "downloadSHA256": "6535ad52f2a7d2de4e97bd7f1756ddc634f1fa3ed68d05d34637f428350870e2",
+    "signedDispatches": 0,
+    "failedRequests": [],
+    "pageErrors": []
+  },
+  "latestPreviewPreparationEnabled": false
+}

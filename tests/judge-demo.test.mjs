@@ -1,7 +1,8 @@
 import test from 'node:test';
+import {sharedJudgeOrder} from '../smart/judge-core.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {judgeAssets as assets,judgeAssetId as key,judgePlan,judgeReadiness,judgePreferences,checkJudgeQuote,checkJudgeReceipt,judgeError,judgeOrder,saveJudgeCheckout,loadJudgePreferences,releaseCancelledJudgeOrder} from '../smart/judge-core.mjs';
+import {judgeAssets as assets,judgeAssetId as key,judgePlan,judgeReadiness,judgePreferences,checkJudgeQuote,checkJudgeReceipt,judgeError,judgeOrder,saveJudgeCheckout,loadJudgePreferences,persistJudgePreferences,releaseCancelledJudgeOrder} from '../smart/judge-core.mjs';
 import {judgeProofs} from '../smart/judge-proofs.mjs';
 import {policy} from '../payment/assets.mjs';
 import {walletContext} from '../smart/routing.mjs';
@@ -101,4 +102,28 @@ test('receipt summary requires two verified sources bound to one order and exact
  assert.equal(checkJudgeReceipt(proof,intent,'USDC',buyer).length,2);
  for(const change of [{buyer:'other'},{merchant:'other'},{paymentId:'other'},{verified:false},{network:'pubnet'},{hash:''},{ledger:0},{amount:'2'},{settlement:assets.EURC},{spent:[proof.spent[0]]},{spent:[proof.spent[0],proof.spent[0]]}])assert.throws(()=>checkJudgeReceipt({...proof,...change},intent,'USDC',buyer));
  for(const change of [{amount:'0'},{amount:'1'},{delivered:'0'},{delivered:'2'}])assert.throws(()=>checkJudgeReceipt({...proof,spent:[{...proof.spent[0],...change},proof.spent[1]]},intent,'USDC',buyer));
+});
+
+test('Judge cap updates survive reload with exclusions and order, and reject mismatched ownership',()=>{
+ const storage=memory(),prefs=judgePreferences(rows(),'USDC');
+ saveJudgeCheckout(storage,'/pay/'+id+'#'+'a'.repeat(64),buyer,'USDC',prefs);
+ prefs.limits[key(assets.EURC)]='0.0020000';
+ prefs.excluded.push('native');prefs.order.reverse();
+ persistJudgePreferences(storage,id,buyer,'USDC',prefs);
+ assert.deepEqual(loadJudgePreferences(storage,id,buyer,'USDC'),prefs);
+ const before=storage.getItem('alio.judge.intent.'+id);
+ assert.throws(()=>persistJudgePreferences(storage,id,'OTHER','USDC',prefs));
+ assert.throws(()=>persistJudgePreferences(storage,id,buyer,'USDC',{...prefs,limits:{native:'0'}}));
+ assert.equal(storage.getItem('alio.judge.intent.'+id),before);
+});
+
+
+test('Judge tabs share an id and preserve legacy lost-response orders without guessing',()=>{
+ const store=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}};
+ const shared=store(),first=store(),second=store(),buyer='G'.repeat(56),id='00000000-0000-4000-8000-000000000001';
+ first.setItem('alio.judge.order.'+buyer+'.USDC',id);
+ assert.equal(sharedJudgeOrder(shared,first,buyer,'USDC',()=>{throw Error('must reuse')}),id);
+ assert.equal(sharedJudgeOrder(shared,second,buyer,'USDC',()=>{throw Error('must reuse')}),id);
+ second.setItem('alio.judge.order.'+buyer+'.USDC','00000000-0000-4000-8000-000000000002');
+ assert.throws(()=>sharedJudgeOrder(shared,second,buyer,'USDC',()=>id),/Another demo order/);
 });

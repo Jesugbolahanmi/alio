@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-31T18:48:00.727063+00:00",
+  "preview": "https://alio-3772i5cjn-jesugbolahanmis-projects.vercel.app",
+  "snapshot": "47e1a68de47918e4eaab969770d46cee0921eea9",
+  "isolatedNamespace": "judge-20261231-8bc9d0",
+  "preparationEnabled": false,
+  "buildStorageCheckPassed": true,
+  "runtimeRecordSurvivedRedeployment": true,
+  "productionObservedBuild": {
+    "commit": "9474691b234ff32c4bd32d1e778959c75cbf6499",
+    "builtAt": "2026-12-28T12:29:58.124Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  },
+  "productionDeploymentPerformed": false,
+  "latestBuildChecks": [
+    "2026-12-31T18:50:01.717Z  PASS: isolated encrypted preview persistence, rollback, prior deployment state, runtime challenge retained",
+    "status\t\u25cf Ready"
+  ]
+}

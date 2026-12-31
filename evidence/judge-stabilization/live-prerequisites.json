@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-31T18:38:38.647814+00:00",
+  "scope": "public read-only Testnet prerequisites",
+  "checks": [
+    {
+      "label": "network",
+      "status": 200,
+      "testnet": true
+    },
+    {
+      "label": "sponsor",
+      "status": 200,
+      "balances": [
+        {
+          "balance": "9999.9999700",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "asset_type": "native"
+        }
+      ]
+    },
+    {
+      "label": "merchant",
+      "status": 200,
+      "balances": [
+        {
+          "balance": "1.0000000",
+          "limit": "1000.0000000",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "last_modified_ledger": 6511368,
+          "is_authorized": true,
+          "is_authorized_to_maintain_liabilities": true,
+          "asset_type": "credit_alphanum4",
+          "asset_code": "USDC",
+          "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        },
+        {
+          "balance": "9999.9999900",
+          "buying_liabilities": "0.0000000",
+          "selling_liabilities": "0.0000000",
+          "asset_type": "native"
+        }
+      ]
+    },
+    {
+      "label": "historical-payment",
+      "status": 200,
+      "successful": true,
+      "hash": "efc95125acaae13ad08888558ccd60225c5c2fc952044c9bb8175c1e9b360d28",
+      "ledger": 6511368,
+      "operationCount": 2
+    }
+  ]
+}

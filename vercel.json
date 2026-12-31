@@ -1,6 +1,7 @@
 {
   "version": 2,
   "framework": null,
+  "git": {"deploymentEnabled": {"feat/judge-demo": false}},
   "buildCommand": "node scripts/build-release.mjs",
   "outputDirectory": "public",
   "crons": [{"path":"/api/worker","schedule":"17 3 * * *"}],

@@ -7,21 +7,27 @@ import { requireThat } from "./review.mjs";
 import { save, txId } from "../network.mjs";
 
 // Check an existing intent without ever initiating a new transaction.
-export async function reconcile(st, file) {
+export async function reconcile(st, file, authorize = async()=>{}) {
   const t = st.active;
   if (!t?.signed) return;
   const signed = decode(t.signed);
   requireThat(txId(signed) === t.hash, "Local payment reference mismatch");
   const r = await lookup("/transactions/" + t.hash);
+  const unused=!r&&await expiredUnused(t.signed);
+  return locked(async()=>{
+  const current=await readState(file);
+  await authorize(current);
+  if(!current || JSON.stringify(current.active)!==JSON.stringify(t))return current;
+  st=current;
   if (!r) {
-    if (await expiredUnused(t.signed)) {
+    if (unused) {
       st.reason =
         "Expired without a debit. Request a fresh quote before signing.";
       st.status = t.o ? "ready" : "new";
       st.active = null;
     } else st.status = "pending";
     await writeState(file, st);
-    return;
+    return st;
   }
   requireThat(
     r.hash === t.hash && txId(decode(r.envelope_xdr)) === t.hash,
@@ -57,4 +63,6 @@ export async function reconcile(st, file) {
   st.last = { hash: t.hash, success: r.successful };
   st.active = null;
   await writeState(file, st);
+  return st;
+  });
 }

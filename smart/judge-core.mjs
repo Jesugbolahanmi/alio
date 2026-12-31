@@ -73,6 +73,14 @@ export function checkJudgeReceipt(proof,intent,mode,buyer){
  return proof.spent;
 }
 const uuid=/^[a-f0-9-]{36}$/;
+// Called under the browser's shared demo lock. Preserve older per-tab orders;
+// conflicting histories require recovery rather than silently creating an order.
+export function sharedJudgeOrder(shared,session,buyer,mode,makeId){
+ const key='alio.judge.order.'+buyer+'.'+mode,legacy=session.getItem(key),current=shared.getItem(key);
+ if(legacy&&current&&legacy!==current)throw Error('Another demo order exists in this browser. Use Activity to recover it.');
+ const id=judgeOrder(shared,buyer,mode,()=>legacy||makeId());
+ session.setItem(key,id);return id;
+}
 export function judgeOrder(storage,buyer,mode,makeId){
  judgePlan(mode);check(/^[A-Z2-7]{56}$/.test(buyer),'Invalid Testnet account');
  const key='alio.judge.order.'+buyer+'.'+mode;let id=storage.getItem(key);
@@ -88,13 +96,28 @@ export function saveJudgeCheckout(storage,url,buyer,mode,preferences){
 export function loadJudgePreferences(storage,id,buyer,mode){
  const value=JSON.parse(storage.getItem('alio.judge.intent.'+id)||'null');
  check(value&&value.buyer===buyer&&value.mode===mode,'Return to Judge Demo to confirm balances and caps in this browser.');
- const plan=judgePlan(mode),limits=value.preferences?.limits;
+ return validatedJudgePreferences(value.preferences,mode);
+}
+function validatedJudgePreferences(preferences,mode){
+ const plan=judgePlan(mode),limits=preferences?.limits;
  check(limits&&Object.keys(limits).length===2&&plan.sources.every(a=>Object.hasOwn(limits,judgeAssetId(a))&&raw(limits[judgeAssetId(a)])>0n),'Saved demo caps are invalid');
- return {limits:{...limits},excluded:[judgeAssetId(plan.settlement)],order:plan.sources.map(judgeAssetId)};
+ const sources=plan.sources.map(judgeAssetId),settlement=judgeAssetId(plan.settlement);
+ const excluded=preferences.excluded,order=preferences.order;
+ check(Array.isArray(excluded)&&excluded.includes(settlement)&&excluded.every(id=>[settlement,...sources].includes(id)),'Invalid demo exclusions');
+ check(Array.isArray(order)&&order.length===sources.length&&new Set(order).size===sources.length&&order.every(id=>sources.includes(id)),'Invalid demo source order');
+ return {limits:{...limits},excluded:[...excluded],order:[...order]};
 }
 export function releaseCancelledJudgeOrder(storage,intent,buyer,mode){
  judgePlan(mode);check(intent.status==='CANCELLED'&&intent.merchantId==='alio-sandbox','Recover the existing payment instead of replacing it.');
  const key='alio.judge.order.'+buyer+'.'+mode,prior=storage.getItem(key);
  check(prior&&intent.orderReference==='sandbox-'+prior,'Saved order association changed. Use Activity.');
  storage.removeItem(key);
+}
+
+export function persistJudgePreferences(storage,id,buyer,mode,preferences){
+ // Refuse to overwrite a checkout belonging to another wallet or mode.
+ loadJudgePreferences(storage,id,buyer,mode);
+ const validated=validatedJudgePreferences(preferences,mode);
+ storage.setItem('alio.judge.intent.'+id,JSON.stringify({buyer,mode,preferences:validated}));
+ return validated;
 }

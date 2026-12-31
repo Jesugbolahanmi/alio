@@ -1,0 +1,28 @@
+{
+  "scope": "synthetic runtime record only; unfunded account, no wallet key retained",
+  "origin": "https://alio-fr67nc35d-jesugbolahanmis-projects.vercel.app",
+  "buyer": "GAGF4FFHOTRXFQRWVUSPZSHMO3YBBVNBZPQKQFN6KKNUNQVXHBFAM3EG",
+  "challengeHash": "e1ed31b0f9c5912bbd2069f703495b72bba90e585eda0c7117133b6241a1ce2c",
+  "checks": [
+    {
+      "path": "/demo",
+      "status": 200
+    },
+    {
+      "path": "/.env",
+      "status": 404
+    },
+    {
+      "path": "/smart/server.mjs",
+      "status": 404
+    },
+    {
+      "path": "/private/catalogue/qr.enc",
+      "status": 404
+    },
+    {
+      "path": "/api/worker",
+      "status": 401
+    }
+  ]
+}

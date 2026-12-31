@@ -11,3 +11,7 @@ export function deliveryStatus(order){
  if(['delivery_failed','review_required','FAILED'].includes(fulfilment))return {label:'Needs review',ready:false,review:true};
  return {label:'Processing delivery',ready:false,review:true};
 }
+
+// Only classify known upstream 5xx responses; never claim payment failure or retry a submission.
+export function isTestnetUnavailable(message){return /(?:Horizon unavailable 5\d\d|Stellar Testnet request unavailable \(5\d\d\)|GET 5\d\d https:\/\/horizon-testnet\.stellar\.org(?:\/|$))/.test(String(message||''))}
+export function paymentAvailabilityMessage(message){return isTestnetUnavailable(message)?'Stellar Testnet is temporarily unavailable. Keep this wallet and check the existing order before retrying. Do not create a replacement payment.':message}

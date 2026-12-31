@@ -120,3 +120,14 @@ node smart/server.mjs
 Do not push this branch until the Vercel Git integration's branch/preview behavior has been reviewed: a branch push may trigger a deployment. Keep the local branch reviewable, perform the manual gate above, verify the clean install, and obtain approval before creating any hosted preview, merge or promotion. No production configuration/DB migration is required by this UI change. On approved release, deploy the reviewed commit to the correct Alio project and recheck `/config`, `/demo`, existing checkout and recovery. Preserve persistent order state.
 
 Rollback, if separately approved, should promote the known prior deployment `9474691...` without deleting purchase data, then reconcile any existing payments. Do not reset wallets or erase intents. This branch does not change the payment engine or historical evidence, but changes browser integration and user guidance; live onboarding remains the main release risk. Existing global storage/advisory-lock behavior is inherited, not solved here. **Do not call this fully verified, production-ready, or a proven sub-three-minute live journey.**
+
+## Follow-up audit fixes
+
+- Persist validated Judge Demo preferences before requesting quotes. Reload restores reduced caps, source order and explicit exclusions; wallet/mode mismatches fail closed.
+- Refresh untouched balance-derived defaults after funding while retaining explicitly edited caps. Wallet changes clear the previous wallet's defaults.
+- Replace the disconnected-wallet checking message with connection guidance.
+- Reset the checkout wallet marker on disconnect/reconnect so the same wallet reloads its saved preferences.
+- Added synthetic browser regression cases for funding refresh, explicit-cap retention, same-wallet reconnect and reduced-cap reload, plus a pure persistence/ownership regression.
+- `npm run test:public`: 111 passed, 0 failed. Targeted browser checks passed. No real signing, funding, transaction submission or deployment was performed. Live-wallet verification remains outstanding.
+
+Full browser rerun: 38 synthetic cases passed, including nine viewport widths (320 through 1920px). The initial full run stopped on a reused synthetic quote expiring; the harness now generates fresh unsigned fixtures per scenario without changing application expiry enforcement. `git diff --check` passed; no payment engine or server files changed.

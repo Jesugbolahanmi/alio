@@ -1,0 +1,598 @@
+{
+  "dirtySource": true,
+  "files": [
+    {
+      "bytes": 282,
+      "path": ".gitignore",
+      "sha256": "4392422b0f7ed48ee4d351c1cb57e0c2523419838709898f90bbcf8c97ef95ce"
+    },
+    {
+      "bytes": 162,
+      "path": ".vercelignore",
+      "sha256": "745373623d2683b1509f59246676580f7f109c7932d63bc591f4079ce2fd5453"
+    },
+    {
+      "bytes": 62,
+      "path": "api/index.mjs",
+      "sha256": "518fe863ec1478255d5bf8857bbda0c015c1abb601a0d528022e88bfbf67a1f3"
+    },
+    {
+      "bytes": 9695,
+      "path": "catalog.json",
+      "sha256": "32fcc487abee1a8b6a2875329abfebe9fc48810964a034496d3d7ca28dd90ea7"
+    },
+    {
+      "bytes": 87,
+      "path": "checkout.mjs",
+      "sha256": "f3f44c954e4e399d9fcea76b578a823ed978e8914fcfe15cca8efe91593dc64c"
+    },
+    {
+      "bytes": 582,
+      "path": "migrations/001_state.sql",
+      "sha256": "813052e674541088c47dc2e82a4b6164d2e44cdcaffee8d772abbec28f551eed"
+    },
+    {
+      "bytes": 988,
+      "path": "migrations/002_fieldwork.sql",
+      "sha256": "8b6dab12e299ee327f59a668f30896dbf77f896ea4e547a457c9cb1d569a1954"
+    },
+    {
+      "bytes": 2409,
+      "path": "network.mjs",
+      "sha256": "4c5c52398eb67a0b9a3e3517e7baf12c52ebbe67349ec8526214a3bea17a799b"
+    },
+    {
+      "bytes": 76124,
+      "path": "package-lock.json",
+      "sha256": "66d43f7dafc234c64b48e6334ebf7bd6b96a4485e3eb452819bcf5398bb7b135"
+    },
+    {
+      "bytes": 2161,
+      "path": "package.json",
+      "sha256": "6cd79c4d0715c0fe4e4196faa59b4c4a01304bff216808ed0ca3941f6d859eaa"
+    },
+    {
+      "bytes": 2955,
+      "path": "payment/allocation.mjs",
+      "sha256": "dc386873d6f9574f8c8c0b0c515db29f5bdc40b2dbf5809829ded7676c764f7f"
+    },
+    {
+      "bytes": 3517,
+      "path": "payment/assets.mjs",
+      "sha256": "25183d03372e12c2936b703b1580c71dec6a15edd31fd0232a075c40468e8fad"
+    },
+    {
+      "bytes": 1377,
+      "path": "payment/customer.mjs",
+      "sha256": "4b6cdda65e8cf1f6f070c2444c8ec64c3bf0c0be47f1a6f5967ea7b122dd51e7"
+    },
+    {
+      "bytes": 14534,
+      "path": "payment/engine.mjs",
+      "sha256": "c0d682326cc16cb6a678e37575e18779d2e858934fa04f30a31d784d6a6de9a6"
+    },
+    {
+      "bytes": 298,
+      "path": "payment/history/assets.mjs",
+      "sha256": "3aaa273e990841cef93390ffa192d97f8fd9154870aab63ed97b4702dd57118e"
+    },
+    {
+      "bytes": 1721,
+      "path": "payment/history/setup.mjs",
+      "sha256": "fc3c975ad6eef859a974a3cbaa222eb4021cf7d327f63053005e6e54472aa50f"
+    },
+    {
+      "bytes": 3887,
+      "path": "payment/http.mjs",
+      "sha256": "6242d553c204861b51253b0ccd38200f7dada334875fb888810256354db5798c"
+    },
+    {
+      "bytes": 9521,
+      "path": "payment/intents.mjs",
+      "sha256": "ae7fe70e02788a2ce0d46da6ea46ca02d03443520891bdbed3d7e6cf70494136"
+    },
+    {
+      "bytes": 900,
+      "path": "payment/network.mjs",
+      "sha256": "38edf068b14134ef22b449f63c3a0dd64291bc14921b1314f964d1af96045b49"
+    },
+    {
+      "bytes": 5548,
+      "path": "payment/outbox.mjs",
+      "sha256": "276a4e360349da00df494c9ceaafe5bc79ee0bd354b3da48db9891e8447a945a"
+    },
+    {
+      "bytes": 3207,
+      "path": "payment/review.mjs",
+      "sha256": "8888b3029b5b41a1eb148a1f389260679d90e169ff59d56dd623af18c0d7163a"
+    },
+    {
+      "bytes": 717,
+      "path": "payment/routing/discover.mjs",
+      "sha256": "f447241f71b3021165bb4cb0bf996c6c2abb91fdd7bd358f150719ad68408e71"
+    },
+    {
+      "bytes": 5031,
+      "path": "payment/routing/optimizer.mjs",
+      "sha256": "b827fcdba72cbd14c3dd9af3847d6493b2e973d8ad2f3b4d23395d519b0a9cba"
+    },
+    {
+      "bytes": 1973,
+      "path": "payment/routing/paths.mjs",
+      "sha256": "c33cbc6dba21bea632b8541e499425e72215d05bad337e0542261255695262bc"
+    },
+    {
+      "bytes": 7892,
+      "path": "payment/routing/shared-pool.mjs",
+      "sha256": "5f45d1bebb8525dd4dc70ae53185dc1d39a25b5cbc5e41d4cfc19f1061b4f28c"
+    },
+    {
+      "bytes": 2022,
+      "path": "payment/routing/verification.mjs",
+      "sha256": "85d4487157aacddf3166142187d55b5f1458c2d2955c6214b48567538090b2a1"
+    },
+    {
+      "bytes": 1067,
+      "path": "payment/sponsorship.mjs",
+      "sha256": "31094bb875bd5f3f68271241d137899fa31d7e6e5517b181e290fd7ca95ce1db"
+    },
+    {
+      "bytes": 597764,
+      "path": "private/catalogue/a-christmas-carol.enc",
+      "sha256": "9bc97c088e2be0bf0decd2588857f0125f4e72c59e8e8b8d1acec67f39149637"
+    },
+    {
+      "bytes": 1855,
+      "path": "private/catalogue/deck.enc",
+      "sha256": "b5dc45bf7170733b78f89f786971c00bb97f49f41b79ba84ac9e7592f9cebd07"
+    },
+    {
+      "bytes": 683065,
+      "path": "private/catalogue/dracula.enc",
+      "sha256": "5def052c6338a9cd702eec619e4f0a39ccdc01e83230ef4b0a9a4dcc54f710b5"
+    },
+    {
+      "bytes": 847874,
+      "path": "private/catalogue/emma.enc",
+      "sha256": "3a0e90229a1ac36a79b3a23a35b88fb6d3971fa9675b5f4926e06a2c1a1eb9f7"
+    },
+    {
+      "bytes": 1868,
+      "path": "private/catalogue/focus.enc",
+      "sha256": "f6642d1e6a7900aaa8335f69549a0fabb0c735d84abfe31c798b4d6fd1a44e63"
+    },
+    {
+      "bytes": 2097,
+      "path": "private/catalogue/folio.enc",
+      "sha256": "c5c31b98420557917eb469e9dc952223a6619e0ec6ff5df61765e487febc0605"
+    },
+    {
+      "bytes": 734876,
+      "path": "private/catalogue/frankenstein.enc",
+      "sha256": "21a3ab8d375abbd6e6ee61d6dd6485253b0ab0dfd0b825eb201d9636fe90f595"
+    },
+    {
+      "bytes": 2202,
+      "path": "private/catalogue/invoice.enc",
+      "sha256": "82a5af479c7b5b93f7fbe60f96fd124340a3c223a6eeffea642719ab445a78c7"
+    },
+    {
+      "bytes": 982565,
+      "path": "private/catalogue/jane-eyre.enc",
+      "sha256": "fc84f979d5adc1bf00b38ae19cf209a8602c53da9ba296395da22fa89975be85"
+    },
+    {
+      "bytes": 1786,
+      "path": "private/catalogue/json.enc",
+      "sha256": "07d43cb7f14a0af6f708096f1bbcde6b37acb425387dfb3f192d48dd3c163662"
+    },
+    {
+      "bytes": 2100,
+      "path": "private/catalogue/launch.enc",
+      "sha256": "357f25b748ebdd4383ba29de900078b38b37b5d4bd59092d4332d5221828b4e5"
+    },
+    {
+      "bytes": 1214674,
+      "path": "private/catalogue/moby-dick.enc",
+      "sha256": "af437f40e3ad45d422d2c736097815c272a8ae60f3da739d64c6516d487b42a5"
+    },
+    {
+      "bytes": 8230,
+      "path": "private/catalogue/outline.enc",
+      "sha256": "0969e367398a3f3f15db9084446b5008c2c20792cde4ac75ca16d591a998c430"
+    },
+    {
+      "bytes": 881099,
+      "path": "private/catalogue/pride-and-prejudice.enc",
+      "sha256": "15952ab1c5ec43a24624da2763c6f63e12fb62dbdddab1f0b80bcf85ba2ccc77"
+    },
+    {
+      "bytes": 1701,
+      "path": "private/catalogue/qr-studio.enc",
+      "sha256": "9019c2c830fe6d63921b7da993d6f1e0c4dd4cd1c35d3af58e235da33f918efa"
+    },
+    {
+      "bytes": 493508,
+      "path": "private/catalogue/signal.enc",
+      "sha256": "b09d3e81227881f4c28f5f0f5daf3da8f06d0dcafa0e720e3d05bffc8c1b2170"
+    },
+    {
+      "bytes": 791360,
+      "path": "private/catalogue/the-adventures-of-sherlock-holmes.enc",
+      "sha256": "7b7736a09096c0aa2febcda3044dd8d79b383603854d5f2e2c73bc7b17b92a7a"
+    },
+    {
+      "bytes": 683311,
+      "path": "private/catalogue/the-picture-of-dorian-gray.enc",
+      "sha256": "6f3f1b12408e310bc0ef0a5f747e08df49537bcff40fb6de9d978cc1674ef9dc"
+    },
+    {
+      "bytes": 769721,
+      "path": "private/catalogue/treasure-island.enc",
+      "sha256": "95340cf1889789f713de96a4b559d0f0770ea610e68dd6469e1ce763a3826f6a"
+    },
+    {
+      "bytes": 13087,
+      "path": "private/catalogue/wave.enc",
+      "sha256": "8fc196cc0ca3f73c9a093e3983b356e74d1f536e8a6f57db78a43647800e11d0"
+    },
+    {
+      "bytes": 15556,
+      "path": "README.md",
+      "sha256": "93cf8460d3f6c54efa61f6adc84fe00cd9ae4eb2afca21f57390a77c06270f8c"
+    },
+    {
+      "bytes": 2458,
+      "path": "scripts/build-release.mjs",
+      "sha256": "4098514d4a1e10f42d4eef1efa7c78da0218988318e47bc112cd14e00f8b0431"
+    },
+    {
+      "bytes": 2870,
+      "path": "smart/access.mjs",
+      "sha256": "444b2f67de1b1b5f0ed2c68f4fbf3ac475d1c0b88ebcc234645bdd403ff1abf5"
+    },
+    {
+      "bytes": 1540,
+      "path": "smart/ambient.mjs",
+      "sha256": "60d43e36aa90c15d4211aee5c05eb6b9bd311e6921876be63e8299ce3c200940"
+    },
+    {
+      "bytes": 1345,
+      "path": "smart/amounts.mjs",
+      "sha256": "f24fb83a9e0d4f8e479d901367bfdbbe40d27b76d6f08560162ecad95662203e"
+    },
+    {
+      "bytes": 64386,
+      "path": "smart/app.mjs",
+      "sha256": "a3f16b3b304fb9c3765d6487ec6b4475c66a977a4dbb717cee8baed452469f75"
+    },
+    {
+      "bytes": 4183,
+      "path": "smart/apple-touch-icon.png",
+      "sha256": "b77068f2466b7c85d16fa536f3a86c739b0d9756ce4cd25b12883987142e188c"
+    },
+    {
+      "bytes": 24862,
+      "path": "smart/assets/alio-cobalt-small.webp",
+      "sha256": "8bd4bf87c0b5ce68db0ad3dc943d3c51c77bf24648db1b0ce1f7d3a07aef0b57"
+    },
+    {
+      "bytes": 153140,
+      "path": "smart/assets/alio-cobalt.webp",
+      "sha256": "d34cd323b23d748b2cab0d22cd32eea013502362de26f38960ee3e516fec4bf2"
+    },
+    {
+      "bytes": 812626,
+      "path": "smart/assets/frankenstein.png",
+      "sha256": "4535d2ae7eff980b3c4397ae447cd5610f1becb80a5e623c4f10025a8746c95b"
+    },
+    {
+      "bytes": 861521,
+      "path": "smart/assets/moby-dick.png",
+      "sha256": "ab3ef6ef3b48662f81eec26149d0de45339af6b6d31bf22689f180ce146e92bb"
+    },
+    {
+      "bytes": 381267,
+      "path": "smart/assets/outline.png",
+      "sha256": "7433f4ff730a1ecfae8c482eed860463f35378ce9d2127c23aa03ba47b4a6a87"
+    },
+    {
+      "bytes": 918085,
+      "path": "smart/assets/pride-and-prejudice.png",
+      "sha256": "9d49b631610661beba05a70af4baa0b33bb84375276fec1ab9f3271b72331942"
+    },
+    {
+      "bytes": 420050,
+      "path": "smart/assets/qr-studio.png",
+      "sha256": "c9e279b750100767dfd85ba6745f8ba81b31ff2827918cb1ba8530adfa500bea"
+    },
+    {
+      "bytes": 308149,
+      "path": "smart/assets/signal.png",
+      "sha256": "b8734b6000e598fc51c716ca3fd6c8c15380a1bd485bdd234c56778a308835b3"
+    },
+    {
+      "bytes": 378218,
+      "path": "smart/assets/wave.png",
+      "sha256": "8f67ba8e85ae3c0c1dfb06546396a3678b93c711fc7fac1a1dcd164698ad4305"
+    },
+    {
+      "bytes": 3369,
+      "path": "smart/audit.mjs",
+      "sha256": "4378e69fa5d49cae2f106f85dc3f66f81e43216a4d7f619f548a9024a6f09c25"
+    },
+    {
+      "bytes": 1597,
+      "path": "smart/auth.mjs",
+      "sha256": "42724668e9cef474cdb2bb4558b427df8c91e4209e0ee4230928d7b0f63ea294"
+    },
+    {
+      "bytes": 22773,
+      "path": "smart/checkout-app.mjs",
+      "sha256": "91321b1e321f6c5d969eb3f1cd98044a871f18b9b2c49287c722821bbbcd7f5a"
+    },
+    {
+      "bytes": 8244,
+      "path": "smart/checkout-demo.mjs",
+      "sha256": "3b1063f57c7dad2a5a15d3d52866a00b37d17041683f5b79d2e6bb16807ab4d7"
+    },
+    {
+      "bytes": 2042,
+      "path": "smart/checkout.html",
+      "sha256": "8a76ef7d064dabdd5089cb9126720e0b748d0325eadf4efccdc500d69decd2d7"
+    },
+    {
+      "bytes": 20470,
+      "path": "smart/cobalt.css",
+      "sha256": "b53514f09bc85566bf681aa9ca7e18e69efc3428aa1e55f8c73223319b25c887"
+    },
+    {
+      "bytes": 2767261,
+      "path": "smart/covers.png",
+      "sha256": "2b155fdb7f68c1709b6ecf67a1028e14cee3d2a12d3580932c6526753570f0ea"
+    },
+    {
+      "bytes": 1708,
+      "path": "smart/delivery.mjs",
+      "sha256": "19d31e9f9f2b165cf36bb9b19558b380c8c8ef08eb7fb0f4ab7fff28f0cb6403"
+    },
+    {
+      "bytes": 1946,
+      "path": "smart/demo-recovery.mjs",
+      "sha256": "324a53ce07781cdb590adfcbcb879dd7a672f230056f36fc3ac729899544d2d7"
+    },
+    {
+      "bytes": 1805,
+      "path": "smart/downloads.mjs",
+      "sha256": "c99627a035c64be8708ac1fc5a1e1344cbf9399964d1d2cd0ebb3bc723bbd873"
+    },
+    {
+      "bytes": 7887,
+      "path": "smart/engine.mjs",
+      "sha256": "7ca86a7242ce944dd2aeda6f1e7794ff69c71c575381b8db5da3aa09b5d6d8be"
+    },
+    {
+      "bytes": 434,
+      "path": "smart/entitlements.mjs",
+      "sha256": "9d0152d9053cc7afc69e25142ea3eb8e9cbb5e69120f7253278c1185aa36e15d"
+    },
+    {
+      "bytes": 2359,
+      "path": "smart/external-policy.mjs",
+      "sha256": "b4fbb6e20f90620f88108092104d33888fd1f59e1f81df1f314ae70470b2cb4f"
+    },
+    {
+      "bytes": 14465,
+      "path": "smart/external.mjs",
+      "sha256": "12684089fbcab7769e2d97abec5cc83e0b4ff6f2a16f835d277d275f5abc35ad"
+    },
+    {
+      "bytes": 808,
+      "path": "smart/favicon.ico",
+      "sha256": "d612bac58eaeb832fad9267bc1e7a55c899e9b0d7db1364a0e464cd0663fc276"
+    },
+    {
+      "bytes": 261,
+      "path": "smart/favicon.svg",
+      "sha256": "f854ab9347af85a5514a8e5a7b7c81b26930bfddd951b76c108a58eedc1042f7"
+    },
+    {
+      "bytes": 1675,
+      "path": "smart/fortune-fixture.mjs",
+      "sha256": "bd127f364a5230c66b99daef28bf378ebb9a8c06b8f1b983af943e2f2d284540"
+    },
+    {
+      "bytes": 1174,
+      "path": "smart/fortune-setup.mjs",
+      "sha256": "2d8e568386c0e11bc41f7fd136a119cf4eb4694e0d90359440e531198bac6644"
+    },
+    {
+      "bytes": 146,
+      "path": "smart/freighter-entry.mjs",
+      "sha256": "e32c288b69f2f18e7e8ee76728ae9ceec77b7065c304edff982a37de2f9bbc37"
+    },
+    {
+      "bytes": 17745,
+      "path": "smart/freighter.mjs",
+      "sha256": "5ece34a8d8729811ab88e567a3c005489a10876d93a803c75705cec5ed515f9f"
+    },
+    {
+      "bytes": 1087,
+      "path": "smart/fulfilment.mjs",
+      "sha256": "d8454588ead3b8414938fac9924ddc70941bee253694ee96c2c516b36a4879e4"
+    },
+    {
+      "bytes": 3690,
+      "path": "smart/funding.mjs",
+      "sha256": "df500e60427fb0f6dae13503ccab6543db57363f8440f3a1fbcf25f78165cd6f"
+    },
+    {
+      "bytes": 794,
+      "path": "smart/health.mjs",
+      "sha256": "a6646699e88da16b5f23998044b5a671862440960d7bd07152fdd25c95b6b566"
+    },
+    {
+      "bytes": 6989,
+      "path": "smart/index.html",
+      "sha256": "0340dfbec2bef7ac0dc9393bd593e5e65f7f7a4c6af41c800ddca26718a8ad17"
+    },
+    {
+      "bytes": 9681,
+      "path": "smart/judge-app.mjs",
+      "sha256": "ffebf5bd85f013df39d266281d370cf9742bac2c815da1c13a7fadddc193f7e1"
+    },
+    {
+      "bytes": 9748,
+      "path": "smart/judge-core.mjs",
+      "sha256": "932d96f4d05c08967a6f22114f587186d20b4cf4d343d6c1259dccf2b856e94c"
+    },
+    {
+      "bytes": 2627,
+      "path": "smart/judge-preparation-core.mjs",
+      "sha256": "6f4830c0e77c991d75d74b9cdba9549f1a1e39f187e9861bfdec617850876c0c"
+    },
+    {
+      "bytes": 7132,
+      "path": "smart/judge-preparation-ui.mjs",
+      "sha256": "4dc2cb3554a376a067f3727ff9eb61e1c10447a0c759dd5272631e2fdf34cf0b"
+    },
+    {
+      "bytes": 7595,
+      "path": "smart/judge-preparation.mjs",
+      "sha256": "3e0bf29b7b687f8833c982145b17c9b81340390c2536a40940656577f6a546fd"
+    },
+    {
+      "bytes": 18750,
+      "path": "smart/judge-proofs.mjs",
+      "sha256": "3a3dc4fe2c46fad82354ca1e350f1e848d9c98a3f6701fd347a4a5a875157e3f"
+    },
+    {
+      "bytes": 3967,
+      "path": "smart/judge.css",
+      "sha256": "fcaeefb43c6e71a97ef7af3ab5fc9e9090fa7eed45713deea87dbf4973dec471"
+    },
+    {
+      "bytes": 6213,
+      "path": "smart/judge.html",
+      "sha256": "742f8b1337ab6e118806e33c56c1ff1ad21209ac57cbe7f93a4eb0f8e9f9f13b"
+    },
+    {
+      "bytes": 511,
+      "path": "smart/lock-acquire.mjs",
+      "sha256": "eb117390b08d823bbf2bf29f1cc7ee93e16fbca32b276d304142243540234705"
+    },
+    {
+      "bytes": 3305,
+      "path": "smart/market.mjs",
+      "sha256": "964344f2e7696d44213c26dfb354bb94ac147b2c3d71a3028a8fd3709a0a41df"
+    },
+    {
+      "bytes": 3325,
+      "path": "smart/media.mjs",
+      "sha256": "df18f279da73abcd04b11e596ccc3d5af98a2531adbcb67b68acdd375917d71e"
+    },
+    {
+      "bytes": 3579,
+      "path": "smart/planner.mjs",
+      "sha256": "6524cf21dc5f6b26261b14c07bfed5c4a8d7e33ed1a4063c15d04f696f0f0e54"
+    },
+    {
+      "bytes": 10998,
+      "path": "smart/platform.css",
+      "sha256": "128f019d5eab63912a4a3d0f5b46ff765dfd1b0f73bd0d44f68ce29f5ae8919f"
+    },
+    {
+      "bytes": 24967,
+      "path": "smart/platform.mjs",
+      "sha256": "e474c60a3eb08039b6ce3a19864c9ac75ec6878da8c240a8a0bc6c5fd7432146"
+    },
+    {
+      "bytes": 670,
+      "path": "smart/preparation-session.mjs",
+      "sha256": "10527d7b610ccc307c1ee4e9d001d64361f73afd440553fb7f675d383563903b"
+    },
+    {
+      "bytes": 848,
+      "path": "smart/pricing.mjs",
+      "sha256": "07eee06e05c380383e33b874e482e37624338d4a07c4d79c3d518b972a832907"
+    },
+    {
+      "bytes": 1016,
+      "path": "smart/products.mjs",
+      "sha256": "178d42937a0c5209a8b6ab1506b089e843bc3e4503aa236f6dc8b5f8545c9433"
+    },
+    {
+      "bytes": 1928,
+      "path": "smart/provider-http.mjs",
+      "sha256": "0859a19012293c271500f915b0247a636c7fa343f544a9e3f04189e05b6abbe3"
+    },
+    {
+      "bytes": 2603,
+      "path": "smart/reconcile.mjs",
+      "sha256": "81cae5420f4b5abfcf1da232d2e84696933f87e8f7d0c64f1922ed136a91b4f8"
+    },
+    {
+      "bytes": 1308,
+      "path": "smart/recovery.mjs",
+      "sha256": "a135fa0ee57205b03e3ea1810196ac53845d7c37d5374ed8d93021603474e667"
+    },
+    {
+      "bytes": 8295,
+      "path": "smart/reloadly.mjs",
+      "sha256": "8ca1bdd3c387d3b10bb3b389819134bf4b07104b776615f01fa0a98dc8d817b3"
+    },
+    {
+      "bytes": 3472,
+      "path": "smart/review.mjs",
+      "sha256": "8609ad03dad66bcec59bceaf9c42ca1c8fd6993041fa29a783f36de358f009ff"
+    },
+    {
+      "bytes": 2718,
+      "path": "smart/routing.mjs",
+      "sha256": "e1c598481ac522c7d5337119055da13ab47f1fead2b139c1bb7b6f34e33c033a"
+    },
+    {
+      "bytes": 32323,
+      "path": "smart/server.mjs",
+      "sha256": "e659e5a336156ec3004130cf978f9ef43393ef6ea0316738ff38d9aefdf26d72"
+    },
+    {
+      "bytes": 17709,
+      "path": "smart/services-ui.mjs",
+      "sha256": "512d94031d0df58541d1fe3cc19618ebc0606d36bff63abccd292f5f683bd82c"
+    },
+    {
+      "bytes": 5886,
+      "path": "smart/storage.mjs",
+      "sha256": "09cef81a2ab30010fc17a25546a696b9967b6353b17b6e0eb5cfa743f408e63b"
+    },
+    {
+      "bytes": 17669,
+      "path": "smart/styles.css",
+      "sha256": "020d4aeee1fe677c8338ed291366188538db7f03f976670ab3951e1ab0b06da2"
+    },
+    {
+      "bytes": 28291,
+      "path": "smart/ui.css",
+      "sha256": "36e77c6558874e179ff1adf1306436f7245cf3721fc779b1a35c87ec4fc13e2f"
+    },
+    {
+      "bytes": 9571,
+      "path": "smart/x402.mjs",
+      "sha256": "44fc9f59ab13ee287bf35f3e6b28fa45f9a6a5e0f2e4e88fd5ecece1c630848a"
+    },
+    {
+      "bytes": 2055,
+      "path": "smart/xreview.mjs",
+      "sha256": "289160d169fafa64e534cae08e5d50d9e068b4f7bfc405a9612069edad18960c"
+    },
+    {
+      "bytes": 575,
+      "path": "vercel.json",
+      "sha256": "d5ca1a2b358e3b5cb8c59b9e52c518081c136d5f499f5694e0deaf7d3ca06d30"
+    }
+  ],
+  "scope": "normal application package; not deployed or committed",
+  "sourceBaseHead": "0da562a1fa48b3ea077f25a0cd2bc4e52fdaef79",
+  "sourceBranch": "feat/judge-demo"
+}

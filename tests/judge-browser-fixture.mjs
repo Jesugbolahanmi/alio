@@ -5,7 +5,9 @@ import {createHash} from 'node:crypto';
 import {raw,fmt} from '../smart/planner.mjs';
 import {judgeAssets as a,judgeAssetId as key} from '../smart/judge-core.mjs';
 import {paymentCommitment,reviewPayment} from '../payment/review.mjs';
-const buyer=Keypair.random().publicKey(),merchant=Keypair.random().publicKey();
+import * as S from '@stellar/stellar-sdk';
+import {preparationTransaction} from '../smart/judge-preparation-core.mjs';
+const syntheticBuyer=Keypair.random(),buyer=syntheticBuyer.publicKey(),merchant=Keypair.random().publicKey();
 const id='00000000-0000-4000-8000-000000000001',token='a'.repeat(64);
 const sdk=asset=>asset.type==='native'?Asset.native():new Asset(asset.code,asset.issuer);
 function fixture(kind){
@@ -26,4 +28,6 @@ function fixture(kind){
  for(const leg of legs)builder.addOperation(Operation.pathPaymentStrictReceive({destination:merchant,sendAsset:sdk(leg.asset),sendMax:leg.max,destAsset:sdk(q.settlement),destAmount:leg.out,path:leg.path.map(sdk)}));
  const tx=builder.addMemo(Memo.hash(memo)).build();reviewPayment(q,tx,memo);q.xdr=tx.toXDR();q.hash=Buffer.from(tx.hash()).toString('hex');return q;
 }
-console.log(JSON.stringify({buyer,merchant,id,token,split:fixture('split'),capped:fixture('capped'),single:fixture('single'),singleEurc:fixture('single-eurc'),expired:fixture('expired'),xlm:fixture('xlm')}));
+const preparation={network:'testnet',buyer,amount:'0.0010000',cap:'5.0000000',expected:'2.0000000',path:[],sequence:'10',fee:'100',expires:Math.floor(Date.now()/1000)+120};
+const preparationTx=preparationTransaction(S,preparation,buyer);preparation.xdr=preparationTx.toXDR();preparation.id=Buffer.from(preparationTx.hash()).toString('hex');
+console.log(JSON.stringify({buyer,merchant,id,token,preparation,preparationSignature:Buffer.from(syntheticBuyer.sign(preparationTx.hash())).toString('base64'),split:fixture('split'),capped:fixture('capped'),single:fixture('single'),singleEurc:fixture('single-eurc'),expired:fixture('expired'),xlm:fixture('xlm')}));

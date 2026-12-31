@@ -1,0 +1,21 @@
+{
+  "namespace": "judge-20261231-8bc9d0",
+  "public": {
+    "sponsor": "GD7UTC74LLBEWU6WPNRH4ZDY6ZVBLWPDYYXIRK7YQV2UCIQZK7OY4I4F",
+    "merchant": "GAMTKB6THRKUKEKAFUEM4K6YHPESFCW5HOQ2E52VWW4G2U3CZ2GE3SOC"
+  },
+  "funding": [
+    {
+      "role": "sponsor",
+      "successful": true,
+      "hash": "e51f12fc1db2c53a82295e9f9bc2d395a0db273f12a9292314d742cbaaa5198b"
+    },
+    {
+      "role": "merchant",
+      "successful": true,
+      "hash": "f850012049ecb7af6a4a217b01b10efa32552df28b22a097650693b1c3b4f298"
+    }
+  ],
+  "keysGeneratedInsideEncryptedPreviewStorage": true,
+  "localKeyExportPerformed": false
+}

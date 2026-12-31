@@ -1,0 +1,37 @@
+{
+  "classification": "Synthetic browser integration; no on-chain payment claimed",
+  "checks": [
+    "One autoplay demo with explicit pause/resume",
+    "Home responsive and Testnet visible at 320/390/430/1440",
+    "Plain-language wallet debit, spending caps and merchant credit; compact review at 320/390/430/1440; readable optional details",
+    "Split source maximums and exact settlement before Pay; no asset editor in recommendation; mobile action reachable",
+    "Advanced source controls, caps and fresh review available beneath primary action",
+    "Simulated extension rejection exits waiting state and submits no payment",
+    "Synthetic signing, single submit, confirmation, receipt and refresh without resubmission",
+    "Confirmed receipt uses readable payment facts without raw JSON",
+    "Uncertain payment offers status check, never a second payment",
+    "Zero spendable balance performs no route search and offers funding/reconnect",
+    "Single USDC review has one debit and explains that no conversion is needed; no further submit",
+    "Expired quote disables payment"
+  ],
+  "errors": [],
+  "actions": [
+    "checkoutInfo",
+    "balances",
+    "checkoutQuote",
+    "checkoutInfo",
+    "balances",
+    "checkoutInfo",
+    "balances",
+    "checkoutQuote",
+    "checkoutSubmit",
+    "checkoutInfo",
+    "checkoutInfo",
+    "checkoutInfo",
+    "checkoutInfo",
+    "balances",
+    "checkoutInfo",
+    "balances",
+    "checkoutQuote"
+  ]
+}

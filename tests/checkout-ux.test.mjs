@@ -33,6 +33,8 @@ test('hosted checkout submits untouched displayed caps and preserves edits and e
   '/payment/review.mjs':dataModule('export function paymentCommitment(){throw Error("Unexpected quote review")} export function reviewPayment(){throw Error("Unexpected transaction review")}'),
   '/planner.mjs':await pure('../smart/planner.mjs'),
   '/amounts.mjs':await pure('../smart/amounts.mjs'),
+  '/demo-recovery.mjs':await pure('../smart/demo-recovery.mjs'),
+  '/delivery.mjs':await pure('../smart/delivery.mjs'),
  };
  const source=(await readFile(new URL('../smart/checkout-app.mjs',import.meta.url),'utf8'))
   .replace(/from\s*(['"])(\/[^'"]+)\1/g,(_,quote,path)=>{assert.ok(Object.hasOwn(imports,path),'Unexpected UI import: '+path);return 'from '+JSON.stringify(imports[path])});
@@ -53,7 +55,7 @@ test('hosted checkout submits untouched displayed caps and preserves edits and e
   {asset:eurc,eligible:true,balance:'0.5',spendable:'0.5000000'},
   {asset:{type:'credit_alphanum4',code:'USDC',issuer:'SYNTHETIC-USDC-ISSUER'},eligible:false,balance:'0',spendable:'0'},
  ];
- const captures=[];
+ const captures=[];let quoteError='Synthetic quote capture; no transaction constructed';
  const replacements={
   document:{querySelector:selector=>selector==='#checkout-actions button'?flatten(nodes.get('#checkout-actions')).find(n=>n.tag==='button'):nodes.get(selector),createElement:tag=>new Element(tag),createTextNode:value=>({textContent:value,children:[]})},
   window:{addEventListener(){}},location:{pathname:'/pay/synthetic-checkout',hash:'#synthetic-token'},
@@ -69,7 +71,7 @@ test('hosted checkout submits untouched displayed caps and preserves edits and e
    assert.equal(url,'/api');const body=JSON.parse(options.body);
    if(body.action==='checkoutInfo')return {ok:true,json:async()=>({id:'synthetic-checkout',merchantName:'Fixture merchant',merchant:'SYNTHETIC-SELLER',description:'Synthetic purchase',amount:'1',settlement:discovered[2].asset,orderReference:'fixture',status:'CREATED'})};
    if(body.action==='balances')return {ok:true,json:async()=>({discovered})};
-   if(body.action==='checkoutQuote'){captures.push(body.preferences);return {ok:false,json:async()=>({error:'Synthetic quote capture; no transaction constructed'})}}
+   if(body.action==='checkoutQuote'){captures.push(body.preferences);return {ok:false,json:async()=>({error:quoteError})}}
    assert.fail('Unexpected wallet/payment action: '+body.action);
   },
  };
@@ -92,4 +94,9 @@ test('hosted checkout submits untouched displayed caps and preserves edits and e
  assert.deepEqual(captures.at(-1).limits,{native:'0',[eurcId]:'0.5000000'});
  assert.deepEqual(captures.at(-1).excluded,[eurcId]);
  assert.equal(captures.at(-1).diagnostic,undefined);
+ const priorCaptures=captures.length;quoteError='Stellar Testnet request unavailable (500)';
+ await button('Review payment').onclick();
+ assert.match(nodes.get('#checkout-status').textContent,/Stellar Testnet is temporarily unavailable/);
+ assert.match(nodes.get('#checkout-status').textContent,/check the existing order/);
+ assert.equal(captures.length,priorCaptures+1);
 });

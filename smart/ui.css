@@ -30,3 +30,24 @@ html{scroll-padding-top:100px}body{background:var(--soft);color:var(--ink)}main,
 .order-row{grid-template-columns:72px minmax(0,1fr) auto auto auto;align-items:center}.order-row .artwork{width:72px;height:72px;aspect-ratio:1}.order-row>div>b,.order-row>div>code{display:block;margin-top:6px}.order-row>div>code{font-size:11px;color:var(--muted)}.order-row>a{min-height:44px;align-content:center}@media(max-width:640px){.order-row{grid-template-columns:52px minmax(0,1fr)}.order-row .artwork{width:52px;height:52px}.order-row>.badge,.order-row>a{grid-column:2}}
 .order-row .artwork{min-height:0;max-height:72px}@media(max-width:640px){.order-row .artwork{max-height:52px}}
 .documentation .integration-steps{display:grid;gap:18px;padding-inline-start:24px;margin:24px 0 32px}.documentation .integration-steps li{padding:0 0 14px 8px;border-bottom:1px solid var(--border);min-width:0}.documentation .integration-steps h3,.documentation .integration-proof h3{font-size:18px;margin:0 0 8px}.documentation .integration-steps p{margin:0 0 8px}.documentation .integration-env,.documentation .integration-proof ul{padding-inline-start:24px}.documentation .integration-env code{overflow-wrap:anywhere;word-break:break-word}.documentation .integration-proof{margin-top:28px;padding:20px;border:1px solid var(--border);border-radius:var(--radius);overflow-wrap:anywhere}.documentation #integration>.text-link{display:block;margin-top:12px}.documentation #integration>.btn{max-width:100%;white-space:normal;margin:12px 0}
+
+/* Hosted review stays readable when technical disclosures are expanded. */
+.hosted-checkout .header{background:#fff}
+.hosted-checkout .payment-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px 16px;margin:12px 0 18px;padding:16px;background:var(--soft);border-radius:var(--radius-sm);font-size:13px;line-height:1.55}
+.hosted-checkout .payment-facts dt{color:var(--muted)}
+.hosted-checkout .payment-facts dd{margin:0;min-width:0;overflow-wrap:anywhere;color:var(--ink)}
+@media(max-width:600px){.hosted-checkout .payment-facts{grid-template-columns:minmax(0,1fr);gap:4px}.hosted-checkout .payment-facts dd:not(:last-child){margin-bottom:10px}}
+
+/* Checkout hierarchy: wallet debit, merchant credit, then explicit consent. */
+.hosted-checkout .checkout-guidance{font-size:15px!important;margin:0 0 20px!important}
+.hosted-checkout .payment-source-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hosted-checkout .payment-source-heading>span{font-weight:600;font-size:14px;color:var(--muted)}
+.hosted-checkout .payment-source-heading>b{font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hosted-checkout .quote-leg{padding:14px 0;gap:6px}
+.hosted-checkout .checkout-fee{font-size:13px!important}
+.hosted-checkout .checkout-consent{font-size:13px!important;padding-top:12px;border-top:1px solid var(--border)}
+.hosted-checkout .payment-technical{margin:12px 0}
+.hosted-checkout .payment-technical-leg h3{font-size:15px;margin:12px 0 0}
+.hosted-checkout .checkout-product{font-size:14px;line-height:1.6}
+.hosted-checkout #checkout-status:not(:empty){background:var(--lavender);padding:14px;border-radius:var(--radius-sm)}
+.hosted-checkout .header{position:relative}

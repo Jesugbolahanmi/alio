@@ -1,0 +1,8 @@
+{
+  "scope": "read-only hosted browser recovery; signed actions forbidden",
+  "passed": true,
+  "downloadSHA256": "6535ad52f2a7d2de4e97bd7f1756ddc634f1fa3ed68d05d34637f428350870e2",
+  "signedDispatches": 0,
+  "failedRequests": [],
+  "pageErrors": []
+}

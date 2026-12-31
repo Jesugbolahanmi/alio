@@ -1,0 +1,1 @@
+PASS: disposable encrypted 20-product build fixture; commit 0da562a1fa48b3ea077f25a0cd2bc4e52fdaef79

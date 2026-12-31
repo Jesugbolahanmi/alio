@@ -1,0 +1,40 @@
+
+> alio@1.0.0 test:recovery
+> node --experimental-vm-modules --test tests/customer-recovery-offline.mjs tests/intent-atomic-offline.mjs tests/payment-concurrency-offline.mjs tests/payment-http-lock-offline.mjs tests/storage-lock-offline.mjs tests/store-reconcile-offline.mjs
+
+(node:13064) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+âœ” customer reconciliation revalidates authorization before returning protected data (19.1675ms)
+(node:3052) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+âœ” failure writing the index rolls back the intent and event (34.3057ms)
+âœ” concurrent retries and a lost response use the same intent and capability (18.0588ms)
+(node:10804) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+âœ” quote network wait does not hold the lock and a changed intent rejects the stale quote (56.0151ms)
+âœ” reconciliation releases the lock and never overwrites a newer settlement (15.774ms)
+âœ” revoked authorization prevents reconciliation from committing after network wait (10.0044ms)
+âœ” ambiguous submission releases the lock and concurrent retries send one journaled envelope (27.7185ms)
+(node:26468) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+âœ” merchant quote, submit and reconciliation leave the outer lock before external work (24.4179ms)
+(node:22164) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+âœ” storage contention waits, executes once and logs correlated acquisition and release (42.0088ms)
+âœ” storage unlocks and releases after protected operation fails (8.8552ms)
+âœ” transaction rolls back all writes when the second record fails (26.1672ms)
+âœ” checked-out client errors are observed and the connection is discarded (5.6326ms)
+âœ” isolated preview prefix cannot read or enumerate another preview or production record (10.1021ms)
+âœ” preview namespace fails closed outside preview and with ambiguous paths (14.2077ms)
+(node:16348) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+âœ” concurrent Store receipt lookups settle the journal once (17.9332ms)
+âœ” revoked authorization during Store receipt lookup cannot commit (6.8977ms)
+â„¹ tests 16
+â„¹ suites 0
+â„¹ pass 16
+â„¹ fail 0
+â„¹ cancelled 0
+â„¹ skipped 0
+â„¹ todo 0
+â„¹ duration_ms 579.6895

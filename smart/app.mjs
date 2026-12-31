@@ -9,7 +9,7 @@ import { renderPlatform,disposePlatform } from './platform.mjs';
 import {assetIcon} from './checkout-demo.mjs';
 import {mountAmbient} from './ambient.mjs';
 const ambient=mountAmbient();
-import {deliveryStatus} from './delivery.mjs';
+import {deliveryStatus,paymentAvailabilityMessage} from './delivery.mjs';
 import {renderServices,externalCall} from './services-ui.mjs';
 const $ = (s) => document.querySelector(s),
   { Networks, StrKey, TransactionBuilder } = StellarSdk;
@@ -21,7 +21,7 @@ const hex = (buf) =>
 const digest = async (x) =>
   new Uint8Array(await crypto.subtle.digest("SHA-256", x));
 const decode = (x) => TransactionBuilder.fromXDR(x, Networks.TESTNET);
-const msg = (s) => { $("#status").textContent = s; $('#global-status').textContent = view==='home'||view==='store'||view==='detail'||view==='purchases'?s:''; };
+const msg = (s) => { s=paymentAvailabilityMessage(s); $("#status").textContent = s; $('#global-status').textContent = view==='home'||view==='store'||view==='detail'||view==='purchases'?s:''; };
 const capabilitiesPromise=fetch('/config').then(r=>r.ok?r.json():{}).catch(()=>({}));
 const products = await (async()=>{try{const r=await fetch('/products',{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error();return await r.json()}catch{document.querySelector('#boot-state').textContent='Alio could not load. Check your connection and refresh this page.';throw Error('Product catalogue unavailable')}})();
 const capabilities=await capabilitiesPromise;
@@ -55,6 +55,7 @@ function walletChoices(body){
  const demo=textBlock(body,'','div');demo.className='wallet-choice';demo.append(button('Create a test wallet',setup,true));textBlock(demo,'Try Alio with free Testnet XLM.','small');textBlock(demo,'Disposable keys stay in this browser. Clearing site data can remove access.','p');
  const details=textBlock(demo,'','details');textBlock(details,'Test wallet details','summary');textBlock(details,'Friendbot provides Testnet XLM. Setup adds official USDC/EURC trustlines, which do not fund token balances. No real funds are used. A purchase requires separate review and approval.');
  if(savedDemo)button('Use saved test wallet',useSavedDemo,true);
+ if(activeWalletContext?.kind==='return'&&['/demo','/judge'].includes(activeWalletContext.path)){body.prepend(demo);const alternative=textBlock(body,'','details');textBlock(alternative,'Use an existing wallet instead','summary');alternative.append(freighter)}
 }
 function neutralWalletBody(){
  $('#title').textContent=state.status==='new'?'Choose your wallet':state.status==='pending'?'Checking wallet setup':'Wallet connected';$('#address').textContent=wallet?walletName(wallet):'Stellar Testnet';$('#description').hidden=true;const body=$('#body');body.replaceChildren();
@@ -196,19 +197,19 @@ async function walletSignature(tx, id) {
   }else{const sig=await crypto.subtle.sign('Ed25519',wallet.key,tx.hash());signature=btoa(String.fromCharCode(...new Uint8Array(sig)))}
   return signature;
 }
-async function sign(tx,id) {
+async function sign(tx,id,purpose='payment') {
   const signature=await walletSignature(tx,id);
-  msg('Submitting the approved payment and checking Stellar confirmation…');
+  msg(purpose==='setup'?'Submitting wallet trustline setup and checking Stellar confirmation. No purchase payment is being submitted.':'Submitting the approved payment and checking Stellar confirmation…');
   state = await call("sign", { id, signature });
   display();
 }
 async function setup() {
-  msg("Funding a fresh test wallet. This may take a minute…");
+  msg("Requesting free test XLM for your wallet. This may take a minute. No purchase is being made…");
   wallet ??= await create();
   const w = await call("setup"),
     tx = decode(w.xdr);
   reviewSetup(tx, wallet.b, w.pub);
-  await sign(tx, w.id);
+  await sign(tx, w.id, 'setup');
   await resumeWalletContext();
 }
 async function sync(render=true) {

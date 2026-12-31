@@ -6,7 +6,7 @@ Built for Stellar Hacks: Full Orbit. **Stellar Testnet only** — test tokens ha
 
 [Try Alio Checkout](https://alio-sage.vercel.app/checkout) · [Live Store](https://alio-sage.vercel.app/store) · [Integration guide](https://alio-sage.vercel.app/developers#integration) · [Source quickstart](docs/INTEGRATION_GUIDE.md) · [Fieldwork merchant demo](https://alio-fieldwork-sample.vercel.app/)
 
-## Judges - experience Alio in three minutes
+## Judges - guided multi-asset demo
 
 **[Try the live demo](http://127.0.0.1:4347/demo)** | **[Read-only proof gallery](http://127.0.0.1:4347/demo#proofs)**
 
@@ -16,9 +16,11 @@ These links target the local branch preview. This branch has **not** been deploy
 - Set source maximums, consent, and review the actual executable split for **exactly 1 USDC**. If a single source covers it, an optional smaller cap is derived from that live quote; accept it explicitly and request another quote. No split, rate, liquidity or success is manufactured.
 - Approve once in the existing hosted checkout; one transaction contains the two strict-receive operations. Follow the verified Stellar Explorer receipt and download the field guide. Recovery reuses the original order; do not approve again while its status is uncertain.
 - Optional: use **USDC + EURC to 1.2 XLM**, if current routes and balances allow. Public Testnet prices have no real-world FX guarantee.
-- No prepared wallet? Setup can exceed three minutes. The page links Friendbot for XLM and Circle's faucet for EURC if Stellar Testnet is offered. New disposable wallets add trustlines, not EURC balances. Do not request USDC for the zero-USDC example or send real money. The historical gallery needs no wallet and remains readable when live payment APIs fail.
+- No prepared wallet? Create a disposable Testnet wallet, then explicitly review and approve EURC preparation on an enabled instance. Setup adds XLM and trustlines; preparation separately converts a capped amount of XLM into official EURC. A fresh-wallet run under three minutes is a target, not yet verified for this combined release. Do not request USDC for the zero-USDC example or send real money. The historical gallery needs no wallet and remains readable when live payment APIs fail.
 
-Preview, test commands, synthetic/live evidence boundaries and release risks: [Judge Demo verification report](evidence/judge-demo/REPORT.md).
+The current candidate has also passed a bounded local Testnet purchase using EURC + XLM, with independently checked merchant credit and matching re-download. A protected hosted Preview also completed one real two-source payment, matching downloads and recovery across redeployment without repayment. Its final recovery deployment has preparation disabled and is not a public payment demo. Uninterrupted three-minute completion remains unverified. See the report for exact evidence.
+
+Current integration results and remaining release gates: [stabilization report](evidence/judge-stabilization/REPORT.md). Earlier results remain in the [historical Judge Demo report](evidence/judge-demo/REPORT.md).
 
 ### What we built during Stellar Hacks: Full Orbit
 
@@ -111,7 +113,7 @@ npm run test:public
 npm run verify:proof   # optional read-only online verification; Testnet history may reset
 ```
 
-`test:public` runs the existing named public suite plus 14 Judge Demo regressions: **110 tests passed** in this isolated branch with credentials removed. CI uses the same command. This run reused the existing installed dependencies; a fresh `npm ci` was not run against the shared dependency junction. The original full `npm test` remains intact: 121 tests in the configured suite, reported passing in the release evidence; the clean unconfigured run passed 110 and had 11 failures involving protected catalogue fixtures. A public checkout does not contain the key to the real paid product bundles. See [operator setup](docs/OPERATOR_SETUP.md) for full configured testing, startup, deployment, and private catalogue requirements. Never publish an operator key to make tests pass.
+`npm run test:public` runs public regressions including Judge preparation, checkout locking and synthetic concurrency checks. `npm run test:recovery` exercises isolated storage, intent and recovery fixtures. Current counts and browser results are recorded in the [stabilization report](evidence/judge-stabilization/REPORT.md). These do not establish live settlement or configured paid-catalogue acceptance. The existing dependency junction was reused; no dependency installation was performed. See [operator setup](docs/OPERATOR_SETUP.md) for protected catalogue requirements.
 
 ## Evidence and integrations
 

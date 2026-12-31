@@ -1,0 +1,423 @@
+[
+  {
+    "scenario": "preparation",
+    "width": 1280,
+    "passed": true,
+    "mockPreparationSubmits": 1,
+    "realTransactions": 0,
+    "note": "Actual preparation UI with unsigned synthetic envelope and mocked signer/API."
+  },
+  {
+    "scenario": "preparation-lost",
+    "width": 1280,
+    "passed": true,
+    "mockPreparationSubmits": 1,
+    "realTransactions": 0,
+    "note": "Actual preparation UI with unsigned synthetic envelope and mocked signer/API."
+  },
+  {
+    "scenario": "preparation-cancel",
+    "width": 1280,
+    "passed": true,
+    "mockPreparationSubmits": 0,
+    "realTransactions": 0,
+    "note": "Actual preparation UI with unsigned synthetic envelope and mocked signer/API."
+  },
+  {
+    "scenario": "preparation-outage",
+    "width": 1280,
+    "passed": true,
+    "mockPreparationSubmits": 0,
+    "realTransactions": 0,
+    "note": "Actual preparation UI with unsigned synthetic envelope and mocked signer/API."
+  },
+  {
+    "scenario": "funding-refresh",
+    "passed": true,
+    "realTransactions": 0
+  },
+  {
+    "scenario": "reconnect",
+    "width": 1280,
+    "syntheticSeconds": 2.444,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 2,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "home-before",
+    "width": 1280,
+    "passed": true,
+    "realTransactions": 0,
+    "note": "Actual homepage; before uses deployed-baseline platform module. All API responses synthetic."
+  },
+  {
+    "scenario": "home-after",
+    "width": 1280,
+    "passed": true,
+    "realTransactions": 0,
+    "note": "Actual homepage; before uses deployed-baseline platform module. All API responses synthetic."
+  },
+  {
+    "scenario": "no-wallet",
+    "width": 1280,
+    "syntheticSeconds": 2.437,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 0,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "nonzero-usdc",
+    "width": 1280,
+    "syntheticSeconds": 2.029,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 0,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "missing-eurc",
+    "width": 1280,
+    "syntheticSeconds": 1.464,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 0,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "outage",
+    "width": 1280,
+    "syntheticSeconds": 1.448,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 0,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "wallet-return",
+    "passed": true,
+    "realTransactions": 0,
+    "note": "Actual wallet return route with synthetic saved session; extension authorization not exercised."
+  },
+  {
+    "scenario": "happy",
+    "width": 1280,
+    "syntheticSeconds": 3.002,
+    "passed": true,
+    "apiSubmits": 1,
+    "quoteRequests": 2,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "lost-create",
+    "width": 1280,
+    "syntheticSeconds": 3.463,
+    "passed": true,
+    "apiSubmits": 1,
+    "quoteRequests": 2,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "lost-submit",
+    "width": 1280,
+    "syntheticSeconds": 2.918,
+    "passed": true,
+    "apiSubmits": 1,
+    "quoteRequests": 2,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "delivery-outage",
+    "width": 1280,
+    "syntheticSeconds": 3.118,
+    "passed": true,
+    "apiSubmits": 1,
+    "quoteRequests": 2,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "single",
+    "width": 1280,
+    "syntheticSeconds": 1.94,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 2,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "single-eurc",
+    "width": 1280,
+    "syntheticSeconds": 2.483,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 3,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "liquidity",
+    "width": 1280,
+    "syntheticSeconds": 1.555,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 1,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "quote-outage",
+    "width": 1280,
+    "syntheticSeconds": 1.775,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 1,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "expired",
+    "width": 1280,
+    "syntheticSeconds": 1.813,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 1,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "pending",
+    "width": 1280,
+    "syntheticSeconds": 14.882,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 0,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "cancelled",
+    "width": 1280,
+    "syntheticSeconds": 3.621,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 0,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "failed",
+    "width": 1280,
+    "syntheticSeconds": 2.412,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 1,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "optional-xlm",
+    "width": 1280,
+    "syntheticSeconds": 3.266,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 1,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "no-wallet",
+    "width": 320,
+    "syntheticSeconds": 1.176,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 0,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "happy",
+    "width": 320,
+    "syntheticSeconds": 3.216,
+    "passed": true,
+    "apiSubmits": 1,
+    "quoteRequests": 2,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "preparation",
+    "width": 320,
+    "passed": true,
+    "mockPreparationSubmits": 1,
+    "realTransactions": 0,
+    "note": "Actual preparation UI with unsigned synthetic envelope and mocked signer/API."
+  },
+  {
+    "scenario": "no-wallet",
+    "width": 375,
+    "syntheticSeconds": 1.08,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 0,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "happy",
+    "width": 375,
+    "syntheticSeconds": 2.948,
+    "passed": true,
+    "apiSubmits": 1,
+    "quoteRequests": 2,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "no-wallet",
+    "width": 390,
+    "syntheticSeconds": 1.039,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 0,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "happy",
+    "width": 390,
+    "syntheticSeconds": 2.964,
+    "passed": true,
+    "apiSubmits": 1,
+    "quoteRequests": 2,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "preparation",
+    "width": 390,
+    "passed": true,
+    "mockPreparationSubmits": 1,
+    "realTransactions": 0,
+    "note": "Actual preparation UI with unsigned synthetic envelope and mocked signer/API."
+  },
+  {
+    "scenario": "no-wallet",
+    "width": 430,
+    "syntheticSeconds": 0.976,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 0,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "happy",
+    "width": 430,
+    "syntheticSeconds": 2.726,
+    "passed": true,
+    "apiSubmits": 1,
+    "quoteRequests": 2,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "preparation",
+    "width": 430,
+    "passed": true,
+    "mockPreparationSubmits": 1,
+    "realTransactions": 0,
+    "note": "Actual preparation UI with unsigned synthetic envelope and mocked signer/API."
+  },
+  {
+    "scenario": "no-wallet",
+    "width": 768,
+    "syntheticSeconds": 0.988,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 0,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "happy",
+    "width": 768,
+    "syntheticSeconds": 2.888,
+    "passed": true,
+    "apiSubmits": 1,
+    "quoteRequests": 2,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "no-wallet",
+    "width": 1024,
+    "syntheticSeconds": 3.412,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 0,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "happy",
+    "width": 1024,
+    "syntheticSeconds": 7.428,
+    "passed": true,
+    "apiSubmits": 1,
+    "quoteRequests": 2,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "no-wallet",
+    "width": 1440,
+    "syntheticSeconds": 1.52,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 0,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "happy",
+    "width": 1440,
+    "syntheticSeconds": 4.342,
+    "passed": true,
+    "apiSubmits": 1,
+    "quoteRequests": 2,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "no-wallet",
+    "width": 1920,
+    "syntheticSeconds": 2.072,
+    "passed": true,
+    "apiSubmits": 0,
+    "quoteRequests": 0,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  },
+  {
+    "scenario": "happy",
+    "width": 1920,
+    "syntheticSeconds": 5.595,
+    "passed": true,
+    "apiSubmits": 1,
+    "quoteRequests": 2,
+    "realTransactions": 0,
+    "note": "Actual browser UI with mocked API/extension; no real signing or payment."
+  }
+]

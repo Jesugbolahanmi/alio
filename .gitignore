@@ -18,3 +18,9 @@ private/products/
 
 # Private Cobalt reference comparisons and test artifacts
 evidence/alio-cobalt/
+
+# Private acceptance sessions and authenticated transport captures
+evidence/judge-preparation/
+evidence/judge-stabilization/hosted-readonly-*/
+**/browser-profile/
+**/transport/

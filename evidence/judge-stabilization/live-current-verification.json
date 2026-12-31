@@ -1,0 +1,190 @@
+{
+  "checkedAt": "2026-12-31T18:50:34.387620+00:00",
+  "passed": true,
+  "scope": "real isolated local Testnet journey with independent public ledger verification; resumed after harness correction",
+  "buyer": "GCM2SS3AAMCZXLB6P4SNYFPNGAHAPLNQYSMWCU7RREQN6ARQDBZ36EDN",
+  "merchant": "GCF4IQPJAENDYQ7SOFOLH5UXVG5ABTJJHIL72CVQDU3YKL6AKSVLYEWY",
+  "merchantUSDCBefore": "1.0000000",
+  "merchantUSDCAfter": "2.0000000",
+  "startingUSDC": "0",
+  "endingUSDC": "0.0000000",
+  "payment": {
+    "network": "testnet",
+    "paymentId": "5a9730ae-3e56-42d7-bda2-04fff2d08453",
+    "buyer": "GCM2SS3AAMCZXLB6P4SNYFPNGAHAPLNQYSMWCU7RREQN6ARQDBZ36EDN",
+    "merchant": "GCF4IQPJAENDYQ7SOFOLH5UXVG5ABTJJHIL72CVQDU3YKL6AKSVLYEWY",
+    "settlement": {
+      "type": "credit_alphanum4",
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+    },
+    "amount": "1.0000000",
+    "spent": [
+      {
+        "asset": {
+          "type": "credit_alphanum4",
+          "code": "EURC",
+          "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+        },
+        "amount": "0.0000017",
+        "maximum": "0.0000017",
+        "delivered": "0.5135092",
+        "claims": [
+          {
+            "venue": "pool",
+            "source": {
+              "type": "credit_alphanum4",
+              "code": "EURC",
+              "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+            },
+            "destination": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "sourceAmount": "0.0000017",
+            "destinationAmount": "0.5135092",
+            "poolId": "9ef4c440a71739db7d79f13b1be9815e6ac9be6cd94f1ef93e7917c60d916b7f"
+          }
+        ],
+        "path": []
+      },
+      {
+        "asset": {
+          "type": "native",
+          "code": "XLM"
+        },
+        "amount": "0.3731968",
+        "maximum": "0.3731968",
+        "delivered": "0.4864908",
+        "claims": [
+          {
+            "venue": "pool",
+            "source": {
+              "type": "native",
+              "code": "XLM"
+            },
+            "destination": {
+              "type": "credit_alphanum4",
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            },
+            "sourceAmount": "0.3731968",
+            "destinationAmount": "0.4864908",
+            "poolId": "4cd1f6defba237eecbc5fefe259f89ebc4b5edd49116beb5536c4034fc48d63f"
+          }
+        ],
+        "path": []
+      }
+    ],
+    "hash": "0cfca71ade692325fb0cd7d0ca64db1158df7febee443e22e222283341fdef5c",
+    "innerHash": "c70bc51e62bc8f6078fa0053238ee4a57204521b9149c75f3d9a818559273db8",
+    "ledger": 6543859,
+    "at": "2026-12-31T18:49:17Z",
+    "fee": "300",
+    "feePayer": "GDAG7PMWPQ4NHI7SNMANEZZKOG2ZWJN62U2RA72LH2S74GAJRBFZKZNO",
+    "verified": true,
+    "settled": true
+  },
+  "preparation": {
+    "network": "testnet",
+    "verified": true,
+    "hash": "b4c3ef0af9697e381def63e943f5216d48af021f078d884753b571ee009b806b",
+    "ledger": 6543841,
+    "at": "2026-12-31T18:47:47Z",
+    "buyer": "GCM2SS3AAMCZXLB6P4SNYFPNGAHAPLNQYSMWCU7RREQN6ARQDBZ36EDN",
+    "spentXLM": "2.3301608",
+    "receivedEURC": "0.0000100",
+    "fee": "100"
+  },
+  "oneMerchantPaymentTransaction": true,
+  "download": {
+    "filename": "alio-checkout-field-guide.txt",
+    "sha256": "a7037996410525f23fe1d1d360afc34dd49d8bfaf0a0bc0a1d2e5c6c31deddad",
+    "bytes": 531,
+    "reDownloadMatches": true
+  },
+  "uninterruptedThreeMinutesVerified": false,
+  "operations": [
+    {
+      "_links": {
+        "self": {
+          "href": "https://horizon-testnet.stellar.org/operations/28105660394643457"
+        },
+        "transaction": {
+          "href": "https://horizon-testnet.stellar.org/transactions/0cfca71ade692325fb0cd7d0ca64db1158df7febee443e22e222283341fdef5c"
+        },
+        "effects": {
+          "href": "https://horizon-testnet.stellar.org/operations/28105660394643457/effects"
+        },
+        "succeeds": {
+          "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28105660394643457"
+        },
+        "precedes": {
+          "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28105660394643457"
+        }
+      },
+      "id": "28105660394643457",
+      "paging_token": "28105660394643457",
+      "transaction_successful": true,
+      "source_account": "GCM2SS3AAMCZXLB6P4SNYFPNGAHAPLNQYSMWCU7RREQN6ARQDBZ36EDN",
+      "type": "path_payment_strict_receive",
+      "type_i": 2,
+      "created_at": "2026-12-31T18:49:17Z",
+      "transaction_hash": "0cfca71ade692325fb0cd7d0ca64db1158df7febee443e22e222283341fdef5c",
+      "asset_type": "credit_alphanum4",
+      "asset_code": "USDC",
+      "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "from": "GCM2SS3AAMCZXLB6P4SNYFPNGAHAPLNQYSMWCU7RREQN6ARQDBZ36EDN",
+      "to": "GCF4IQPJAENDYQ7SOFOLH5UXVG5ABTJJHIL72CVQDU3YKL6AKSVLYEWY",
+      "amount": "0.5135092",
+      "path": [],
+      "source_amount": "0.0000017",
+      "source_max": "0.0000017",
+      "source_asset_type": "credit_alphanum4",
+      "source_asset_code": "EURC",
+      "source_asset_issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+    },
+    {
+      "_links": {
+        "self": {
+          "href": "https://horizon-testnet.stellar.org/operations/28105660394643458"
+        },
+        "transaction": {
+          "href": "https://horizon-testnet.stellar.org/transactions/0cfca71ade692325fb0cd7d0ca64db1158df7febee443e22e222283341fdef5c"
+        },
+        "effects": {
+          "href": "https://horizon-testnet.stellar.org/operations/28105660394643458/effects"
+        },
+        "succeeds": {
+          "href": "https://horizon-testnet.stellar.org/effects?order=desc&cursor=28105660394643458"
+        },
+        "precedes": {
+          "href": "https://horizon-testnet.stellar.org/effects?order=asc&cursor=28105660394643458"
+        }
+      },
+      "id": "28105660394643458",
+      "paging_token": "28105660394643458",
+      "transaction_successful": true,
+      "source_account": "GCM2SS3AAMCZXLB6P4SNYFPNGAHAPLNQYSMWCU7RREQN6ARQDBZ36EDN",
+      "type": "path_payment_strict_receive",
+      "type_i": 2,
+      "created_at": "2026-12-31T18:49:17Z",
+      "transaction_hash": "0cfca71ade692325fb0cd7d0ca64db1158df7febee443e22e222283341fdef5c",
+      "asset_type": "credit_alphanum4",
+      "asset_code": "USDC",
+      "asset_issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "from": "GCM2SS3AAMCZXLB6P4SNYFPNGAHAPLNQYSMWCU7RREQN6ARQDBZ36EDN",
+      "to": "GCF4IQPJAENDYQ7SOFOLH5UXVG5ABTJJHIL72CVQDU3YKL6AKSVLYEWY",
+      "amount": "0.4864908",
+      "path": [],
+      "source_amount": "0.3731968",
+      "source_max": "0.3731968",
+      "source_asset_type": "native"
+    }
+  ],
+  "sourceRuns": [
+    "fresh-bounded-e6_759mi",
+    "fresh-bounded-kpyrndav"
+  ]
+}

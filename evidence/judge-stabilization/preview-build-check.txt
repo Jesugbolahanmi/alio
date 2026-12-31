@@ -1,0 +1,2 @@
+2026-12-31T18:42:40.258Z  PASS: isolated encrypted preview persistence, rollback
+status	● Ready

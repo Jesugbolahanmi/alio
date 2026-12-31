@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "filesVerified": 118,
+  "syntaxCheckedModules": 68,
+  "relativeImportsChecked": 198,
+  "failures": [],
+  "scope": "offline package integrity, syntax and relative module availability only"
+}

@@ -1,0 +1,41 @@
+{
+  "network": "testnet",
+  "x402": false,
+  "legacyX402": false,
+  "externalServices": [
+    {
+      "id": "fortune",
+      "name": "Daily Fortune",
+      "provider": "Stellar Fortunes",
+      "price": "0.01",
+      "asset": "test USDC",
+      "category": "Entertainment",
+      "state": "UNDER_REVIEW",
+      "setup": false,
+      "directAssetOnly": true,
+      "external": true,
+      "recovery": "Confirmed results are saved privately. An uncertain provider response requires review; Alio never automatically retries payment."
+    },
+    {
+      "id": "portrait",
+      "name": "Pet Portrait Studio",
+      "provider": "Pet Pen Portraits",
+      "price": "0.25",
+      "asset": "test USDC",
+      "category": "Creative services",
+      "state": "UNDER_REVIEW",
+      "setup": false,
+      "directAssetOnly": true,
+      "external": true,
+      "recovery": "Confirmed results are saved privately. An uncertain provider response requires review; Alio never automatically retries payment."
+    }
+  ],
+  "giftCards": false,
+  "storage": "postgresql",
+  "build": {
+    "commit": "8bc9d0df733e5e3fee86135720b842263ec45e4b",
+    "builtAt": "2026-12-31T18:42:39.514Z",
+    "engine": "executable-path-v2",
+    "release": "2.1"
+  }
+}

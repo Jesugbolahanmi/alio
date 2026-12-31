@@ -63,21 +63,71 @@ test('public sandbox renders asset choice and sends the selected fixed amount to
   get textContent(){return this._text+this.children.map(x=>x.textContent).join(' ')}
  }
  const root=new E('main'),old={document:globalThis.document,history:globalThis.history,location:globalThis.location};
+ const originals=Object.fromEntries(['localStorage','navigator'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
+ const data=new Map();Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)}});
+ Object.defineProperty(globalThis,'navigator',{configurable:true,value:{locks:{request:(_name,fn)=>Promise.resolve().then(fn)}}});
  const flatten=n=>[n,...n.children.flatMap(flatten)];
  globalThis.document={createElement:t=>new E(t),createTextNode:s=>{const n=new E('#text');n.textContent=s;return n},querySelector:s=>s==='#platform-view'?root:null};
  globalThis.history={state:{checkoutSettlement:'XLM',checkoutAmount:'0.06'},replaceState(v){this.state=v}};
  globalThis.location={href:''};
  let calls=[];
  try{
-  await renderPlatform('checkout-landing',{wallet:true,call:async(action,payload)=>{calls.push({action,payload});return{checkoutURL:'/pay/example#private'}}});
+  const checkoutURL='/pay/22222222-2222-4222-8222-222222222222#'+'a'.repeat(64);
+  await renderPlatform('checkout-landing',{wallet:{b:'wallet'},call:async(action,payload)=>{calls.push({action,payload});return{checkoutURL}}});
   const nodes=flatten(root),currency=nodes.find(n=>n.attrs['aria-label']==='Sandbox settlement asset'),amount=nodes.find(n=>n.attrs['aria-label']==='Sandbox payment amount');
   assert.deepEqual(currency.children.map(n=>n.value),['USDC','XLM']);assert.equal(currency.value,'XLM');assert.equal(amount.value,'0.06');assert.ok(amount.children.some(n=>n.textContent==='0.06 Testnet XLM'));assert.ok(amount.children.some(n=>n.textContent==='1.2 Testnet XLM'));
   currency.value='USDC';currency.onchange();assert.equal(amount.value,'1');assert.deepEqual(globalThis.history.state,{checkoutSettlement:'USDC',checkoutAmount:'1'});
   currency.value='XLM';currency.onchange();amount.value='0.06';amount.onchange();
   await nodes.find(n=>n.tag==='button'&&n.textContent==='Continue to payment').onclick();
-  assert.equal(calls[0].action,'demoCheckout');assert.equal(calls[0].payload.settlement,'XLM');assert.equal(calls[0].payload.limit,'0.06');assert.equal(globalThis.location.href,'/pay/example#private');
+  assert.equal(calls[0].action,'demoCheckout');assert.equal(calls[0].payload.settlement,'XLM');assert.equal(calls[0].payload.limit,'0.06');assert.equal(globalThis.location.href,checkoutURL);
   await renderPlatform('checkout-landing',{wallet:false});
   const link=flatten(root).find(n=>n.tag==='a'&&n.textContent==='Try with a test wallet');link.onclick();
   assert.deepEqual(walletContext({kind:'demo',amount:link.dataset.amount,settlement:link.dataset.settlement},products),{kind:'demo',amount:'0.06',settlement:'XLM'});
+ }finally{for(const [k,v] of Object.entries(old)){if(v===undefined)delete globalThis[k];else globalThis[k]=v}for(const [k,v] of Object.entries(originals)){if(v)Object.defineProperty(globalThis,k,v);else delete globalThis[k]}}
+});
+
+test('upstream failures preserve payment recovery text and do not mislabel other errors',async()=>{
+ const {isTestnetUnavailable,paymentAvailabilityMessage}=await import('../smart/delivery.mjs');
+ for(const err of ['Horizon unavailable 500','Stellar Testnet request unavailable (503)','GET 502 https://horizon-testnet.stellar.org/accounts/G...']){
+  assert.equal(isTestnetUnavailable(err),true);
+  assert.match(paymentAvailabilityMessage(err),/Keep this wallet and check the existing order/);
+  assert.match(paymentAvailabilityMessage(err),/Do not create a replacement payment/);
+ }
+ for(const err of ['Horizon unavailable 404','Wallet changed','Insufficient executable liquidity','Payment pending','']){
+  assert.equal(isTestnetUnavailable(err),false);assert.equal(paymentAvailabilityMessage(err),err);
+ }
+});
+test('Fortune provider preparation failure clears busy message and preserves same-order recovery',async()=>{
+ const {renderServices}=await import('../smart/services-ui.mjs');
+ class E{
+  constructor(tag,text=''){this.tag=tag;this.children=[];this.attrs={};this.dataset={};this._text=text;this.isConnected=true;this.value='';}
+  append(...nodes){this.children.push(...nodes)}
+  add(n){this.append(n)}
+  remove(){this.isConnected=false}
+  replaceChildren(...nodes){this.children=nodes}
+  setAttribute(k,v){this.attrs[k]=v}
+  set textContent(v){this._text=v;this.children=[]}
+  get textContent(){return this._text+this.children.filter(n=>n.isConnected).map(n=>n.textContent).join(' ')}
+ }
+ const root=new E('main'),old={document:globalThis.document,location:globalThis.location,Option:globalThis.Option,fetch:globalThis.fetch};
+ const flatten=n=>[n,...n.children.filter(x=>x.isConnected).flatMap(flatten)];
+ globalThis.document={createElement:t=>new E(t),createTextNode:s=>new E('#text',s)};
+ globalThis.location={search:'',pathname:'/services/fortune'};
+ globalThis.Option=class extends E{constructor(t,v){super('option',t);this.value=v}};
+ let requests=[];
+ globalThis.fetch=async(url,opts)=>{
+  requests.push({url,opts});
+  if(url==='/service-catalogue')return {ok:true,json:async()=>({services:[{id:'fortune',name:'Daily Fortune',provider:'Test provider',category:'Entertainment',price:'0.01',state:'AVAILABLE',directAssetOnly:true}]})};
+  assert.equal(url,'/api/external');assert.equal(JSON.parse(opts.body).action,'prepare');
+  return {ok:true,json:async()=>({status:'FAILED',error:'Provider preparation unavailable. No service payment was sent.'})};
+ };
+ try{
+  await renderServices(root,{serviceId:'fortune',wallet:{b:'test-buyer',token:'test-token'}});
+  await flatten(root).find(n=>n.tag==='button'&&n.textContent==='Get my fortune').onclick();
+  assert.match(root.textContent,/Provider preparation unavailable. No service payment was sent/);
+  assert.doesNotMatch(root.textContent,/Checking the provider and your payment options/);
+  const recovery=flatten(root).find(n=>n.tag==='a'&&n.textContent==='Check order');
+  assert.equal(recovery.href,'/services/orders/'+JSON.parse(requests[1].opts.body).id);
+  assert.equal(requests.length,2,'no payment or retry submitted');
  }finally{for(const [k,v] of Object.entries(old)){if(v===undefined)delete globalThis[k];else globalThis[k]=v}}
 });

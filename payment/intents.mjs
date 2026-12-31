@@ -33,7 +33,7 @@ export function publicIntent(i){
 }
 async function persist(i){return transaction(async()=>{i.updatedAt=new Date().toISOString();if(i.merchantId!=='alio-sandbox')await queueEvents(i);await writeState(name(i.id),i);return i})}
 export async function createIntent(m,{amount:total,orderReference,description,idempotencyKey}){
-  return locked(async()=>{
+  return transaction(async()=>{
     check(amount(total)>0n&&amount(total)<=amount('100'),'Invalid Testnet order amount');
     check(typeof orderReference==='string'&&orderReference.length>0&&orderReference.length<=120&&typeof description==='string'&&description.length<=200,'Invalid merchant order');
     check(typeof idempotencyKey==='string'&&idempotencyKey.length>=8&&idempotencyKey.length<=120,'Supply an idempotency key');
@@ -47,40 +47,63 @@ export async function createIntent(m,{amount:total,orderReference,description,id
 }
 export async function loadIntent(id,m){const i=await readState(name(id));check(i&&i.merchantId===m.id,'Payment intent not found');return i}
 export async function checkoutIntent(id,token){const i=await readState(name(id));check(i&&exact(i.checkoutToken,token),'Checkout access refused');return i}
-export async function quoteIntent(i,buyer,ctx,preferences={}) {
+// External reads occur outside the persistence lock. Commit only the snapshot that
+// was reviewed; a concurrent quote, cancellation or submission invalidates it.
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const currentIntent=async id=>{const i=await readState(name(id));check(i,'Payment intent not found');return i};
+export async function quoteIntent(i,buyer,ctx,preferences={},validate=async()=>{}) {
   check(['CREATED','QUOTED','EXPIRED','FAILED'].includes(i.status),'Check the existing payment before requesting another quote');
   const q=await createQuote({buyer,merchant:i.merchant,settlement:i.settlement,total:i.amount,sponsor:ctx.pub.s,approved:policy(ctx.pub.i),preferences,slippageBps:i.merchantId==='alio-sandbox'?0:50});
-  i.quote=q;i.status='QUOTED';await persist(i);return q;
+  return transaction(async()=>{
+    const current=await currentIntent(i.id);check(same(current,i),'Checkout changed while preparing the quote. Reload.');
+    check(q.expires>Math.floor(Date.now()/1000)+3,'Quote expired. Review a new quote.');
+    await validate();current.quote=q;current.status='QUOTED';await persist(current);return q;
+  });
 }
-export async function submitIntent(i,signed,ctx,transport=submit){
+export async function submitIntent(i,signed,ctx,transport=submit,validate=async()=>{}){
   if(i.signed)return reconcileIntent(i);
   check(i.status==='QUOTED'&&i.quote,'Request a payment quote first');
   await preflightPayment(i.quote,policy(ctx.pub.i));
-  const tx=sponsorPayment(i.quote,signed,ctx.sponsor);
-  await reserveSponsorship(ctx.pub.s,i.quote.buyer,i.quote.hash);
-  i.quote.outer=txId(tx);i.signed=tx.toXDR();i.status='SUBMITTED';
-  // Persist the authorized exact envelope before calling an external service.
-  await persist(i);
-  try{await transport(tx)}catch{i.status='RECOVERY_REQUIRED';await persist(i)}
-  return reconcileIntent(i);
+  const tx=sponsorPayment(i.quote,signed,ctx.sponsor),outer=txId(tx),envelope=tx.toXDR();
+  const claim=await transaction(async()=>{
+    const current=await currentIntent(i.id);
+    if(current.signed){check(current.quote?.hash===i.quote.hash,'Checkout changed. Check the existing payment.');return {intent:current,send:false}}
+    check(same(current,i),'Checkout changed while checking payment. Reload.');
+    check(current.quote.expires>Math.floor(Date.now()/1000)+3,'Quote expired. Review a new quote.');
+    await validate();await reserveSponsorship(ctx.pub.s,current.quote.buyer,current.quote.hash);
+    current.quote.outer=outer;current.signed=envelope;current.status='SUBMITTED';
+    await persist(current);return {intent:current,send:true};
+  });
+  if(!claim.send)return reconcileIntent(claim.intent);
+  try{await transport(tx)}catch{
+    await transaction(async()=>{const current=await currentIntent(i.id);if(current.signed===envelope&&current.status!=='SETTLED'){current.status='RECOVERY_REQUIRED';await persist(current)}});
+  }
+  return reconcileIntent(claim.intent);
 }
-export async function reconcileIntent(i){
+export async function reconcileIntent(snapshot,validate=async()=>{}){
+  const i=await locked(async()=>{await validate();return currentIntent(snapshot.id)});
   if(!i.signed||i.status==='SETTLED')return i;
   const r=await fetch(TESTNET.horizon+'/transactions/'+i.quote.outer,{signal:AbortSignal.timeout(15000)});
-  if(r.status===404){
-    if(await expiredUnused(i.signed)){i.status='EXPIRED';i.signed=null;i.failure='Expired with unused buyer sequence. A new quote is permitted.'}
-    else i.status='RECOVERY_REQUIRED';
-    return persist(i);
-  }
-  check(r.ok,'Testnet verification temporarily unavailable');const receipt=await r.json();
-  if(!receipt.successful){verifySettlement(i.quote,receipt,{successful:false});i.status='FAILED';i.signed=null;i.failure='Ledger rejected the payment; network fee may have been charged to sponsor';return persist(i)}
-  const proof=verifySettlement(i.quote,receipt);
-  const txKey='.alio-market/attribution/'+proof.innerHash+'.json',prior=await readState(txKey);
-  check(!prior||prior.intent===i.id,'Transaction already belongs to another payment intent');
-  await writeState(txKey,{intent:i.id,hash:proof.hash});
-  i.proof=proof;i.receipt=receipt;i.status='SETTLED';i.fulfilment='AWAITING_MERCHANT';
-  i.webhook??={id:randomUUID(),status:'pending',attempts:0,next:0};
-  return persist(i);
+  let receipt,unused=false;
+  if(r.status===404)unused=await expiredUnused(i.signed);
+  else {check(r.ok,'Testnet verification temporarily unavailable');receipt=await r.json()}
+  return transaction(async()=>{
+    await validate();
+    const current=await currentIntent(i.id);
+    if(current.status==='SETTLED'||current.signed!==i.signed||!same(current.quote,i.quote))return current;
+    if(!receipt){
+      if(unused){current.status='EXPIRED';current.signed=null;current.failure='Expired with unused buyer sequence. A new quote is permitted.'}
+      else current.status='RECOVERY_REQUIRED';
+      return persist(current);
+    }
+    if(!receipt.successful){verifySettlement(current.quote,receipt,{successful:false});current.status='FAILED';current.signed=null;current.failure='Ledger rejected the payment; network fee may have been charged to sponsor';return persist(current)}
+    const proof=verifySettlement(current.quote,receipt);
+    const txKey='.alio-market/attribution/'+proof.innerHash+'.json',prior=await readState(txKey);
+    check(!prior||prior.intent===current.id,'Transaction already belongs to another payment intent');
+    await writeState(txKey,{intent:current.id,hash:proof.hash});
+    current.proof=proof;current.receipt=receipt;current.status='SETTLED';current.fulfilment='AWAITING_MERCHANT';
+    current.webhook??={id:randomUUID(),status:'pending',attempts:0,next:0};return persist(current);
+  });
 }
 export async function cancelIntent(i){check(!i.signed&&['CREATED','QUOTED','EXPIRED'].includes(i.status),'A submitted payment must be reconciled');i.status='CANCELLED';return persist(i)}
 export async function acknowledgeFulfilment(i,reference){check(i.status==='SETTLED','Payment is not settled');check(typeof reference==='string'&&reference.length>0&&reference.length<=200,'Invalid fulfilment reference');if(i.fulfilmentReference)check(i.fulfilmentReference===reference,'Fulfilment already recorded with another reference');i.fulfilmentReference=reference;i.fulfilment='FULFILLED';return persist(i)}

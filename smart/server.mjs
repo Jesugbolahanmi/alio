@@ -1,4 +1,4 @@
-import { readState, writeState, locked, durable } from './storage.mjs';
+import { readState, writeState, locked, transaction, durable } from './storage.mjs';
 import { challenge, authenticate } from './auth.mjs';
 import { available } from './planner.mjs';
 import { discover, policy, NATIVE, USDC } from '../payment/assets.mjs';
@@ -6,7 +6,10 @@ import { sandboxSelection } from './routing.mjs';
 import { sponsorPayment, verifySettlement } from '../payment/engine.mjs';
 import { merchantHTTP } from '../payment/http.mjs';
 import { checkoutIntent, publicIntent, quoteIntent, submitIntent, reconcileIntent, createIntent, acknowledgeFulfilment } from '../payment/intents.mjs';
-import { customerPayments, customerPayment } from '../payment/customer.mjs';
+import { customerPayments, customerPayment, reconcileCustomerPayment } from '../payment/customer.mjs';
+import {preparationEnabled,quotePreparation,submitPreparation,reconcilePreparation} from './judge-preparation.mjs';
+import {preparationPending} from './judge-preparation-core.mjs';
+import {preparationSession} from './preparation-session.mjs';
 import { fulfilGift } from './fulfilment.mjs';
 import { issueDownload, consumeDownload } from './downloads.mjs';
 import { settledFulfilment } from './entitlements.mjs';
@@ -24,9 +27,10 @@ let offers = [];
 import { club, prepareX, payX, reconcileX } from "./x402.mjs";
 import { reconcile } from "./reconcile.mjs";
 import { createServer } from "node:http";
+import { randomUUID } from 'node:crypto';
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { StrKey, TransactionBuilder, Networks } from "@stellar/stellar-sdk";
-import { market, welcome } from "./market.mjs";
+import { market, marketIdentity, verifyMarket, welcome } from "./market.mjs";
 import { load, save, hash, submit, txId } from "../network.mjs";
 import { catalogue } from "../checkout.mjs";
 import {
@@ -49,6 +53,8 @@ const files = new Map([
   ['/judge.css','smart/judge.css'],
   ['/judge-app.mjs','smart/judge-app.mjs'],
   ['/judge-core.mjs','smart/judge-core.mjs'],
+  ['/judge-preparation-core.mjs','smart/judge-preparation-core.mjs'],
+  ['/judge-preparation-ui.mjs','smart/judge-preparation-ui.mjs'],
   ['/judge-proofs.mjs','smart/judge-proofs.mjs'],
   ['/cobalt.css','smart/cobalt.css'],
   ['/ambient.mjs','smart/ambient.mjs'],
@@ -80,6 +86,7 @@ const files = new Map([
 files.set('/styles.css','smart/styles.css');
 files.set('/platform.css','smart/platform.css');
 files.set('/platform.mjs','smart/platform.mjs');
+files.set('/demo-recovery.mjs','smart/demo-recovery.mjs');
 files.set('/routing.mjs','smart/routing.mjs');
 for(const path of ['/store','/services','/gift-cards','/merchants','/developers','/activity','/help'])files.set(path,'smart/index.html');
 for (const name of readdirSync('smart/assets')) if (/^[a-zA-Z0-9.-]+\.png$/.test(name)) files.set('/assets/'+name,'smart/assets/'+name);
@@ -122,7 +129,10 @@ function summary(state) {
 }
 async function api({ action, b, token, sku, limit, id, signature, preferences, checkoutToken, signedXdr, downloadToken, ...extra }, res) {
   if(action==='quote')requireThat(!['price','amount','total','unit'].some(k=>Object.hasOwn(extra,k)),'Store price is determined by the product SKU');
-  if(action==='checkoutInfo')return publicIntent(await reconcileIntent(await checkoutIntent(id,checkoutToken)));
+  if(action==='checkoutInfo'){
+    const intent=await checkoutIntent(id,checkoutToken);
+    return async()=>publicIntent(await reconcileIntent(intent));
+  }
   requireThat(
     typeof token === "string" &&
       /^[0-9a-f]{64}$/.test(token) &&
@@ -149,6 +159,30 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
       "This browser does not own that session.",
     );
   if(st?.mode==='external')requireThat(st.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+  if(['judgePreparationStatus','judgePreparationQuote','judgePreparationSubmit','judgePreparationCancel'].includes(action)){
+    requireThat(st,'Connect a disposable wallet first');
+    const recovering=action==='judgePreparationStatus'&&Boolean(st.preparation);
+    if(action==='judgePreparationStatus'&&!preparationEnabled()&&!recovering)return {enabled:false,status:'NONE'};
+    if(action==='judgePreparationStatus'&&st.mode==='external')return {enabled:false,status:'NONE'};
+    requireThat(st.mode!=='external','Use a disposable browser wallet for Judge preparation');
+    if(action==='judgePreparationCancel'){
+      requireThat(st.preparation?.quote.id===id&&st.preparation.status==='QUOTED'&&!st.preparation.signed,'Check the existing preparation before cancelling');
+      st.preparation.status='CANCELLED';await writeState(file,st);return {enabled:preparationEnabled(),status:'CANCELLED'};
+    }
+    requireThat(preparationEnabled()||recovering,'Judge preparation is not enabled with safe persistent storage on this instance');
+    const validate=async(current,next)=>{
+      requireThat(current.owner===hash(token),'Wallet session changed. Reconnect.');
+      if(!current.preparation?.signed&&['QUOTED','SUBMITTED'].includes(next.preparation?.status)){
+        requireThat(current.status==='ready'&&!current.active?.signed&&!current.apiPending,'Resolve the existing payment before preparing assets');
+        requireThat(!(await customerPayments(current,b)).some(i=>['SUBMITTED','RECOVERY_REQUIRED'].includes(i.status)),'Resolve the existing checkout before preparing assets');
+      }
+    };
+    return async()=>preparationSession(st,{locked,read:()=>readState(file),write:value=>writeState(file,value),validate},async(current,persist)=>({enabled:preparationEnabled(),...await (
+      action==='judgePreparationStatus'?reconcilePreparation(current,persist):
+      action==='judgePreparationQuote'?quotePreparation(current,extra.cap,persist):submitPreparation(current,id,signedXdr,persist)
+    )}));
+  }
+  if(preparationPending(st?.preparation)&&['setup','sign','quote','demoCheckout','checkoutQuote','checkoutSubmit','xquote','xpay'].includes(action))throw Error('Check the existing EURC preparation on Judge Demo before approving another transaction');
   if(action==='disconnect'){
     requireThat(st,'No connected session');
     if(st.mode==='external'){st.sessionExpires=0;await writeState(file,st)}
@@ -168,39 +202,72 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
       return {id:o.id||o.outer,kind:'store',sku:o.sku,merchantName:'Alio Store',merchant:o.pub.v,description:catalogue.find(p=>p.sku===o.sku)?.title||o.card?.title||o.sku,amount:settledStorePrice(o),settlement:{code:'USDC'},status:'SETTLED',fulfilment:fulfilment||'ready',createdAt:r.created_at,orderReference:o.sku,proof};
     }
     const intent=await customerPayment(st,b,id);
-    if(action==='paymentDetails')return publicIntent(intent);
-    requireThat(intent.merchantId==='alio-sandbox'&&intent.status==='SETTLED'&&intent.proof,'This resource requires a verified sandbox payment');
-    await acknowledgeFulfilment(intent,'sandbox-resource-v1');
-    return {filename:'alio-checkout-field-guide.txt',content:'ALIO CHECKOUT FIELD GUIDE\n\nYour payment was independently verified on Stellar Testnet.\n\n1. Discover approved spendable assets.\n2. Review an executable quote and maximum spending.\n3. Approve one atomic payment.\n4. Verify exact merchant settlement before delivering.\n5. Reconcile uncertain payments without charging again.\n\nThis is a controlled Alio demonstration resource. Testnet assets have no cash value.\nPayment: '+intent.id+'\nTransaction: '+intent.proof.hash+'\n'};
+    const authority={owner:st.owner,mode:st.mode,expires:st.sessionExpires};
+    return async()=>reconcileCustomerPayment(intent,{buyer:b,id,readSession:()=>readState(file),
+      authorize:async current=>{
+        requireThat(current&&current.owner===hash(token)&&current.owner===authority.owner&&current.mode===authority.mode&&current.sessionExpires===authority.expires,'Wallet session changed. Reconnect to check this payment.');
+        if(current.mode==='external')requireThat(current.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+      },
+      finish:async current=>{
+        if(action==='paymentDetails')return publicIntent(current);
+        requireThat(current.merchantId==='alio-sandbox'&&current.status==='SETTLED'&&current.proof,'This resource requires a verified sandbox payment');
+        await acknowledgeFulfilment(current,'sandbox-resource-v1');
+        return {filename:'alio-checkout-field-guide.txt',content:'ALIO CHECKOUT FIELD GUIDE\n\nYour payment was independently verified on Stellar Testnet.\n\n1. Discover approved spendable assets.\n2. Review an executable quote and maximum spending.\n3. Approve one atomic payment.\n4. Verify exact merchant settlement before delivering.\n5. Reconcile uncertain payments without charging again.\n\nThis is a controlled Alio demonstration resource. Testnet assets have no cash value.\nPayment: '+current.id+'\nTransaction: '+current.proof.hash+'\n'};
+      }});
   }
   if(action==='demoCheckout'){
     requireThat(st&&st.status==='ready'&&!st.active?.signed&&!st.apiPending,'Connect a wallet and resolve pending payments first');
     const choice=sandboxSelection({amount:limit,settlement:extra.settlement});
     requireThat(choice&&/^[a-f0-9-]{36}$/.test(id),'Choose an allowed sandbox asset and amount');
-    session??=await market(dir);
+    const identity=await marketIdentity(dir),authority={owner:st.owner,mode:st.mode,expires:st.sessionExpires};
     // Fixed server-side identity and receiving account. Distinct description binds the currency to the idempotency request without invalidating historic USDC keys.
     const settlement=choice.settlement==='XLM'?NATIVE:USDC;
     const description='Alio Checkout field guide · controlled Testnet demonstration'+(choice.settlement==='XLM'?' · XLM settlement':'');
-    const result=await createIntent({id:'alio-sandbox',name:'Alio Sandbox Studio',destination:session.pub.v,settlement},{amount:choice.amount,orderReference:'sandbox-'+id,description,idempotencyKey:b+':'+id});
-    return {checkoutURL:'/pay/'+result.intent.id+'#'+result.checkoutToken};
+    return async()=>{
+      await verifyMarket(identity);
+      return locked(async()=>{
+        const current=await readState(file),latest=await marketIdentity(dir);
+        requireThat(current&&current.status==='ready'&&!current.active?.signed&&!current.apiPending&&!preparationPending(current.preparation)&&current.owner===hash(token)&&current.owner===authority.owner&&current.mode===authority.mode&&current.sessionExpires===authority.expires,'Wallet session changed or has a pending payment. Reconnect and check its status.');
+        if(current.mode==='external')requireThat(current.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+        requireThat(JSON.stringify(latest.pub)===JSON.stringify(identity.pub),'Merchant configuration changed. Retry checkout.');
+        const result=await createIntent({id:'alio-sandbox',name:'Alio Sandbox Studio',destination:identity.pub.v,settlement},{amount:choice.amount,orderReference:'sandbox-'+id,description,idempotencyKey:b+':'+id});
+        return {checkoutURL:'/pay/'+result.intent.id+'#'+result.checkoutToken};
+      });
+    };
   }
   if(action==='checkoutQuote'||action==='checkoutSubmit'){
     requireThat(st&&st.status==='ready'&&!st.active?.signed&&!st.apiPending,'Connect a wallet and resolve pending payments first.');
-    const intent=await checkoutIntent(id,checkoutToken);session??=await market(dir);
-    if(action==='checkoutQuote'){
-      const q=await quoteIntent(intent,b,session,preferences);
-      st.paymentIds=[...new Set([...(st.paymentIds||[]),intent.id])];await writeState(file,st);
-      return q;
-    }
-    requireThat(intent.quote?.buyer===b,'This wallet did not approve the checkout quote');
-    return publicIntent(await submitIntent(intent,signedXdr,session));
+    const intent=await checkoutIntent(id,checkoutToken),identity=await marketIdentity(dir);
+    const authority={owner:st.owner,mode:st.mode,expires:st.sessionExpires};
+    if(action==='checkoutSubmit')requireThat(intent.quote?.buyer===b,'This wallet did not approve the checkout quote');
+    const validate=async()=>{
+      const current=await readState(file),latest=await marketIdentity(dir);
+      requireThat(current&&current.status==='ready'&&!current.active?.signed&&!current.apiPending&&!preparationPending(current.preparation)&&current.owner===hash(token)&&current.owner===authority.owner&&current.mode===authority.mode&&current.sessionExpires===authority.expires,'Wallet session changed or has a pending payment. Reconnect and check its status.');
+      if(current.mode==='external')requireThat(current.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+      requireThat(JSON.stringify(identity.pub)===JSON.stringify(latest.pub),'Merchant configuration changed. Retry checkout.');
+      await checkoutIntent(id,checkoutToken);
+      if(action==='checkoutQuote'){current.paymentIds=[...new Set([...(current.paymentIds||[]),intent.id])];await writeState(file,current)}
+    };
+    return async()=>{
+      await verifyMarket(identity);
+      if(action==='checkoutQuote')return quoteIntent(intent,b,identity,preferences,validate);
+      return publicIntent(await submitIntent(intent,signedXdr,identity,undefined,validate));
+    };
   }
   if(action==='balances'){
     requireThat(st,'Connect a wallet first.');
-    const [a,ls]=await Promise.all([account(b),get(host+'/ledgers?order=desc&limit=1')]);
-    const l=ls._embedded.records[0];requireThat(Math.abs(Date.now()-Date.parse(l.closed_at))<45000,'Network data is stale');
-    const rows=discover(a,l.base_reserve_in_stroops,policy()).filter(r=>policy().some(p=>(p.type==='native'?'native':p.type+':'+p.code+':'+p.issuer)===(r.asset.type==='native'?'native':r.asset.type+':'+r.asset.code+':'+r.asset.issuer)));
-    return {discovered:rows,mode:st.mode||'demo'};
+    const authority={owner:st.owner,mode:st.mode,expires:st.sessionExpires};
+    return async()=>{
+      const [a,ls]=await Promise.all([account(b),get(host+'/ledgers?order=desc&limit=1')]);
+      return locked(async()=>{
+        const current=await readState(file);
+        requireThat(current&&current.owner===hash(token)&&current.owner===authority.owner&&current.mode===authority.mode&&current.sessionExpires===authority.expires,'Wallet session changed. Reconnect to check balances.');
+        if(current.mode==='external')requireThat(current.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+        const l=ls._embedded.records[0];requireThat(Math.abs(Date.now()-Date.parse(l.closed_at))<45000,'Network data is stale');
+        const rows=discover(a,l.base_reserve_in_stroops,policy()).filter(r=>policy().some(p=>(p.type==='native'?'native':p.type+':'+p.code+':'+p.issuer)===(r.asset.type==='native'?'native':r.asset.type+':'+r.asset.code+':'+r.asset.issuer)));
+        return {discovered:rows,mode:current.mode||'demo'};
+      });
+    };
   }
   if(action==="pass"||action==="rotatePass")return issue(dir,st,action==="rotatePass");
   if (action === "reveal") {
@@ -237,19 +304,23 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
     st = { owner: hash(token), pub: session.pub, status: "new", b, orders: [] };
   }
   if (action === "status") {
-    if (st.apiPending)
-      try {
-        await reconcileX(st, file);
-      } catch {}
-    if (st.grant?.pending) {
-      const r = await lookup("/transactions/" + st.grant.hash);
-      if (r?.hash === st.grant.hash && r.successful) {
-        st.grant.pending = false;
-        await writeState(file, st);
+    const authority={owner:st.owner,mode:st.mode,expires:st.sessionExpires};
+    const authorize=async current=>{
+      requireThat(current&&current.owner===hash(token)&&current.owner===authority.owner&&current.mode===authority.mode&&current.sessionExpires===authority.expires,'Wallet session changed. Reconnect to check its status.');
+      if(current.mode==='external')requireThat(current.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+    };
+    return async()=>{
+      if(st.apiPending)try{await reconcileX(st,file,authorize)}catch{}
+      if(st.grant?.pending){
+        const r=await lookup('/transactions/'+st.grant.hash);
+        if(r?.hash===st.grant.hash&&r.successful)await locked(async()=>{
+          const current=await readState(file);await authorize(current);
+          if(JSON.stringify(current.grant)===JSON.stringify(st.grant)){current.grant.pending=false;await writeState(file,current)}
+        });
       }
-    }
-    if (st.active?.signed) await reconcile(st, file);
-    return summary(st);
+      if(st.active?.signed)await reconcile(st,file,authorize);
+      return locked(async()=>{const current=await readState(file);await authorize(current);return summary(current)});
+    };
   }
   if (st.active?.signed) return summary(st);
   if(action==='grant')throw Error('Treasury funding is retired. Use the official Testnet faucet.');
@@ -282,28 +353,41 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
       st.status === "ready" && !st.orders.some((e) => e.o.sku === sku),
       "Open the existing order instead.",
     );
-    let card;
-    if (typeof sku === "string" && sku.startsWith("gift-")) {
-      if(!offers.length&&vendor.enabled)offers=await vendor.list();
-      card = st.vendor?.[sku]?.card || offers.find((o) => o.sku === sku);
-      requireThat(
-        vendor.enabled && card,
-        "Connect Reloadly and reload the gift cards first.",
-      );
-      if (!st.vendor?.[sku]) await vendor.match(card);
-    }
-    const o = await quote(st.pub, b, sku, limit, card, preferences, st.mode||'demo');
-    st.active = { hash: o.hash, xdr: o.xdr, o };
-    st.reason = null;
-    await writeState(file, st);
-    return o;
+    const snapshot=JSON.stringify(st),cachedOffers=offers;
+    return async()=>{
+      let card,listed;
+      if (typeof sku === "string" && sku.startsWith("gift-")) {
+        if(!cachedOffers.length&&vendor.enabled)listed=await vendor.list();
+        card = st.vendor?.[sku]?.card || (listed||cachedOffers).find((o) => o.sku === sku);
+        requireThat(vendor.enabled && card,"Connect Reloadly and reload the gift cards first.");
+        if (!st.vendor?.[sku]) await vendor.match(card);
+      }
+      const o = await quote(st.pub, b, sku, limit, card, preferences, st.mode||'demo');
+      return locked(async()=>{
+        const current=await readState(file);
+        requireThat(current&&JSON.stringify(current)===snapshot&&current.owner===hash(token),'Wallet session changed. Request a fresh quote.');
+        if(current.mode==='external')requireThat(current.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+        requireThat(Number(o.expires)>Date.now()/1000+3,'Quote expired. Request a fresh quote.');
+        if(listed)offers=listed;
+        current.active = { hash: o.hash, xdr: o.xdr, o };
+        current.reason = null;
+        await writeState(file, current);
+        return o;
+      });
+    };
   }
   requireThat(
     action === "sign" && st.active?.hash === id,
     "Request a fresh quote.",
   );
-  let t = st.active,
-    tx = attach(t.xdr, b, signature);
+  const snapshot=JSON.stringify(st), authority={owner:st.owner,mode:st.mode,expires:st.sessionExpires};
+  const authorize=async current=>{
+    requireThat(current&&current.owner===hash(token)&&current.owner===authority.owner&&current.mode===authority.mode&&current.sessionExpires===authority.expires,'Wallet session changed. Reconnect and check payment status.');
+    if(current.mode==='external')requireThat(current.sessionExpires>Date.now(),'Wallet session expired. Reconnect to verify ownership.');
+  };
+  const identity=st.active.o?await marketIdentity(dir):null;
+  return async()=>{
+  let t = st.active, tx = attach(t.xdr, b, signature);
   requireThat(
     Number(tx.timeBounds.maxTime) > Date.now() / 1000 + 3,
     "Quote expired. Request a fresh quote.",
@@ -311,37 +395,45 @@ async function api({ action, b, token, sku, limit, id, signature, preferences, c
   if (t.o) {
     inventory(t.o);
     await preflight(t.o);
-    session ??= await market(dir);
-    requireThat(session.pub.s === st.pub.s);
+    await verifyMarket(identity);
+    requireThat(identity.pub.s === st.pub.s);
     if (t.o.card) {
       // Recheck catalogue before payment; do not place a supplier order yet.
       await vendor.match(t.o.card);
     }
-    tx = t.o.payment ? sponsorPayment(t.o.payment,tx.toXDR(),session.sponsor) : TransactionBuilder.buildFeeBumpTransaction(
+    tx = t.o.payment ? sponsorPayment(t.o.payment,tx.toXDR(),identity.sponsor) : TransactionBuilder.buildFeeBumpTransaction(
       st.pub.s,
       "1000000",
       tx,
       Networks.TESTNET,
     );
-    if(!t.o.payment)tx.sign(session.sponsor);
-    await reserveSponsorship(st.pub.s,b,t.o.hash);
+    if(!t.o.payment)tx.sign(identity.sponsor);
     t.hash = t.o.outer = txId(tx);
   }
   if(!t.o)reviewSetup(tx,b,st.pub);
-  t.signed = tx.toXDR();
-  st.status = "pending";
-  await writeState(file, st);
+  const envelope=tx.toXDR();
+  const claim=await transaction(async()=>{
+    const current=await readState(file);await authorize(current);
+    if(current.active?.signed){
+      requireThat(current.active.xdr===t.xdr&&current.active.o?.hash===t.o?.hash,'Payment changed. Check its status.');
+      return {state:current,send:false};
+    }
+    requireThat(JSON.stringify(current)===snapshot,'Wallet session changed. Request a fresh quote.');
+    requireThat(Number((tx.innerTransaction||tx).timeBounds.maxTime)>Date.now()/1000+3,'Quote expired. Request a fresh quote.');
+    if(identity){const latest=await marketIdentity(dir);requireThat(JSON.stringify(latest.pub)===JSON.stringify(identity.pub),'Merchant configuration changed. Retry.');await reserveSponsorship(st.pub.s,b,t.o.hash)}
+    current.active=t;current.active.signed=envelope;current.status='pending';await writeState(file,current);
+    return {state:current,send:true};
+  });
+  if(!claim.send){await reconcile(claim.state,file,authorize);return locked(async()=>{const current=await readState(file);await authorize(current);return summary(current)})}
   try {
     await submit(tx);
   } catch (e) {
     // Even after a timeout the submission could have reached a ledger.
     console.warn("Checking submitted hash", id, e.message);
   }
-  await reconcile(st, file);
-  if(t.o?.card&&st.orders.some(o=>o.o.hash===t.o.hash)){
-    try{await fulfilGift(st,file,t.o.sku,vendor)}catch{/* Paid, delivery pending is explicit in the order. */}
-  }
-  return summary(st);
+  await reconcile(claim.state, file,authorize);
+  return locked(async()=>{const current=await readState(file);await authorize(current);return summary(current)});
+  };
 }
 export async function handler(req, res) {
   const reply = (code, v) => {
@@ -437,7 +529,9 @@ export async function handler(req, res) {
       if (text.length > 4096) throw Error("Request too large");
     }
     const body=JSON.parse(text);
-    const result = await locked(()=>api(body, res));
+    const lockMeta={requestId:randomUUID(),action:typeof body.action==='string'&&/^[A-Za-z]{1,40}$/.test(body.action)?body.action:'invalid'};
+    let result = await locked(()=>api(body, res),lockMeta);
+    if(typeof result==='function')result=await result();
     if(body.action==='checkoutSubmit')try{await dispatchOutbox({limit:5})}catch{console.warn('Webhook delivery deferred');}
     if (!res.writableEnded) reply(200, result);
   } catch (e) {
