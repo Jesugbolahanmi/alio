@@ -8,9 +8,9 @@ Built for Stellar Hacks: Full Orbit. **Stellar Testnet only** — test tokens ha
 
 ## Judges - guided multi-asset demo
 
-**[Try the live demo](http://127.0.0.1:4347/demo)** | **[Read-only proof gallery](http://127.0.0.1:4347/demo#proofs)**
+**[Try the live demo](https://alio-sage.vercel.app/demo)** | **[Read-only proof gallery](https://alio-sage.vercel.app/demo#proofs)**
 
-These links target the local branch preview. This branch has **not** been deployed; after an approved deployment, use `/demo` on that deployment's origin. The existing public checkout above remains unchanged.
+The guided demo and updated checkout are live on the submitted public site. Start with a disposable Testnet wallet; wallet setup, EURC preparation and purchase approval are separate steps. See the [published release checks](evidence/judge-release/REPORT.md).
 
 - Start with a Testnet wallet holding **zero official USDC** and eligible **EURC + XLM**. The demo reads actual balances, including reserves/authorization, and checks zero total USDC again before quoting.
 - Set source maximums, consent, and review the actual executable split for **exactly 1 USDC**. If a single source covers it, an optional smaller cap is derived from that live quote; accept it explicitly and request another quote. No split, rate, liquidity or success is manufactured.
@@ -18,7 +18,7 @@ These links target the local branch preview. This branch has **not** been deploy
 - Optional: use **USDC + EURC to 1.2 XLM**, if current routes and balances allow. Public Testnet prices have no real-world FX guarantee.
 - No prepared wallet? Create a disposable Testnet wallet, then explicitly review and approve EURC preparation on an enabled instance. Setup adds XLM and trustlines; preparation separately converts a capped amount of XLM into official EURC. A fresh-wallet run under three minutes is a target, not yet verified for this combined release. Do not request USDC for the zero-USDC example or send real money. The historical gallery needs no wallet and remains readable when live payment APIs fail.
 
-The current candidate has also passed a bounded local Testnet purchase using EURC + XLM, with independently checked merchant credit and matching re-download. A protected hosted Preview also completed one real two-source payment, matching downloads and recovery across redeployment without repayment. Its final recovery deployment has preparation disabled and is not a public payment demo. Uninterrupted three-minute completion remains unverified. See the report for exact evidence.
+The released application has also passed a bounded local Testnet purchase using EURC + XLM, with independently checked merchant credit and matching re-download. A protected hosted Preview also completed one real two-source payment, matching downloads and recovery across redeployment without repayment. That isolated acceptance deployment remains separate from the submitted public site. The public demo now has bounded EURC preparation enabled with durable storage and the existing funded Testnet operator. Uninterrupted three-minute completion remains unverified. See the report for exact evidence.
 
 Current integration results and remaining release gates: [stabilization report](evidence/judge-stabilization/REPORT.md). Earlier results remain in the [historical Judge Demo report](evidence/judge-demo/REPORT.md).
 

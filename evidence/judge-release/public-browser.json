@@ -1,0 +1,68 @@
+{
+  "scope": "fresh public production browser; GET only, no wallet or payment actions",
+  "passed": true,
+  "checks": [
+    {
+      "path": "/",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/demo",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/demo",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/checkout",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/checkout",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/store",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/store",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/developers",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/developers",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    }
+  ],
+  "pageErrors": [],
+  "blockedRequests": []
+}

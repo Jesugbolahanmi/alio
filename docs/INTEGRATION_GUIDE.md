@@ -8,7 +8,7 @@ Alio lets a customer pay with their eligible wallet assets while your business r
 
 ## Judge Demo and reproducibility
 
-The isolated Judge Demo branch adds `/demo` and a homepage **Try the live demo** entry point. Use the [local preview](http://127.0.0.1:4347/demo) until deployment is separately approved. The production origin is not automatically updated by this branch.
+The submitted public site includes `/demo` and a homepage **Try the live demo** entry point. Open the [live Judge Demo](https://alio-sage.vercel.app/demo) or its [read-only proof gallery](https://alio-sage.vercel.app/demo#proofs). Bounded disposable-wallet EURC preparation is enabled; every conversion and purchase still requires explicit approval. See the [release verification](../evidence/judge-release/REPORT.md).
 
 The primary example checks zero official USDC and eligible XLM/EURC source balances. Its merchant is still the existing, server-pinned **Alio Sandbox Studio**, receiving exactly **1 USDC**. The optional example receives **1.2 XLM** from USDC/EURC. It does not provision another merchant, modify the engine, seed liquidity, or permit new asset issuers. The fixed amount and destination come from the unchanged `demoCheckout` server action.
 
